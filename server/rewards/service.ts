@@ -2,7 +2,7 @@ import type { Ctx, StudentRow } from '../context.js';
 import { newId } from '../db.js';
 import { MASTERED } from '../../shared/engine/bkt.js';
 import {
-  BADGES, COSMETICS, DEFAULT_AVATAR, DEFAULT_PALETTE, XP_COMEBACK, XP_DAILY_GOAL, XP_DAILY_START, XP_EXPECTATION_MASTERED, XP_SKILL_MASTERED,
+  BADGES, COSMETICS, DEFAULT_AVATAR, DEFAULT_PALETTE, DEFAULT_PRINTED_BONUS_PERCENT, printedBonusXp, XP_COMEBACK, XP_DAILY_GOAL, XP_DAILY_START, XP_EXPECTATION_MASTERED, XP_SKILL_MASTERED,
   challengesForWeek, cosmeticById, isUnlocked, levelInfo, newBadgeIds, streakStep, streakToShow, xpForAnswer,
   type ChallengeMetric, type Stats, type StreakState, type XpPart,
 } from '../../shared/rewards.js';
@@ -130,13 +130,13 @@ function getState(ctx: Ctx, sid: string): StateRow {
 }
 
 /** Daily goal and session limit in minutes: the student's own setting, else their owner caregiver's default, else 15 and no limit. */
-export function effectiveSettings(ctx: Ctx, student: StudentRow): { dailyGoalMinutes: number; sessionLimitMinutes: number } {
-  const own = JSON.parse(student.settings_json) as { dailyGoalMinutes?: number; sessionLimitMinutes?: number };
+export function effectiveSettings(ctx: Ctx, student: StudentRow): { dailyGoalMinutes: number; sessionLimitMinutes: number; printedBonusPercent: number } {
+  const own = JSON.parse(student.settings_json) as { dailyGoalMinutes?: number; sessionLimitMinutes?: number; printedBonusPercent?: number };
   const owner = ctx.db
     .prepare("SELECT u.defaults_json FROM users u JOIN student_caregivers sc ON sc.caregiver_id = u.id WHERE sc.student_id = ? AND sc.role = 'owner'")
     .get(student.id) as { defaults_json: string } | undefined;
-  const def = owner ? (JSON.parse(owner.defaults_json) as { dailyGoalMinutes?: number; sessionLimitMinutes?: number }) : {};
-  return { dailyGoalMinutes: own.dailyGoalMinutes ?? def.dailyGoalMinutes ?? 15, sessionLimitMinutes: own.sessionLimitMinutes ?? def.sessionLimitMinutes ?? 0 };
+  const def = owner ? (JSON.parse(owner.defaults_json) as { dailyGoalMinutes?: number; sessionLimitMinutes?: number; printedBonusPercent?: number }) : {};
+  return { dailyGoalMinutes: own.dailyGoalMinutes ?? def.dailyGoalMinutes ?? 15, sessionLimitMinutes: own.sessionLimitMinutes ?? def.sessionLimitMinutes ?? 0, printedBonusPercent: own.printedBonusPercent ?? def.printedBonusPercent ?? DEFAULT_PRINTED_BONUS_PERCENT };
 }
 
 /** Milliseconds spent answering today (in the family's time zone). Each answer counts its own thinking time. */
@@ -195,6 +195,8 @@ export interface AnswerFacts {
   recovered: boolean;
   /** XP for finishing a whole worksheet, given with the last answer of the sheet. */
   worksheetBonus?: number;
+  /** Set when the answer was given on a printed sheet: the caregiver's percentage of extra points for it. */
+  printedBonusPercent?: number;
 }
 
 /** Awards XP for one answer and updates the streak, badges, unlocks and caregiver goals. Placement answers earn nothing. */
@@ -210,6 +212,7 @@ export function onAnswered(ctx: Ctx, student: StudentRow, a: AnswerFacts): Rewar
   const beforeUnlocked = new Set(COSMETICS.filter((c) => isUnlocked(c, beforeLevel, beforeBadges, kept)).map((c) => c.id));
 
   const parts: XpPart[] = xpForAnswer(a);
+  if (a.printedBonusPercent) { const extra = printedBonusXp(parts, a.printedBonusPercent); if (extra > 0) parts.push({ kind: 'printed', xp: extra }); }
   if (a.masteredSkill) parts.push({ kind: 'skill', xp: XP_SKILL_MASTERED });
   if (a.masteredExpectation) parts.push({ kind: 'expectation', xp: XP_EXPECTATION_MASTERED });
   if (a.recovered) parts.push({ kind: 'comeback', xp: XP_COMEBACK });

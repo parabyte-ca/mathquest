@@ -3,6 +3,7 @@ import { newId } from './db.js';
 import { isGiven } from '../shared/check.js';
 import { XP_WORKSHEET_FINISH } from '../shared/rewards.js';
 import { answer as recordAnswer } from './learn/service.js';
+import { effectiveSettings } from './rewards/service.js';
 import { generate, hasGenerator } from '../shared/generators/index.js';
 import type { Answer, Item, Text, Visual } from '../shared/items/types.js';
 
@@ -90,6 +91,9 @@ export interface MarkedSheet {
   xp: number;
   finished: boolean;
   bonus: number;
+  /** The extra XP the caregiver's printed-sheet percentage added to the right answers. */
+  printedBonus: number;
+  printedBonusPercent: number;
   results: { n: number; correct: boolean; xp: number }[];
   level: number | null;
   leveledUp: boolean;
@@ -115,15 +119,16 @@ export function markWorksheet(ctx: Ctx, student: StudentRow, input: WorksheetInp
   const items = buildWorksheet(ctx, input);
   if (items.length === 0) throw new WorksheetError('no_content', 404);
   const before = markedSheet(ctx, student.id, input);
-  if (before) return { already: true, total: before.total, answered: before.answered, correct: before.correct, xp: before.xp, finished: before.answered >= before.total, bonus: 0, results: [], level: null, leveledUp: false, newBadges: [] };
+  if (before) return { already: true, total: before.total, answered: before.answered, correct: before.correct, xp: before.xp, finished: before.answered >= before.total, bonus: 0, printedBonus: 0, printedBonusPercent: 0, results: [], level: null, leveledUp: false, newBadges: [] };
 
   const byN = new Map<number, unknown>();
   for (const g of given) if (Number.isInteger(g.n) && g.n >= 1 && g.n <= items.length && !byN.has(g.n) && isGiven(g.given)) byN.set(g.n, g.given);
   if (byN.size === 0) throw new WorksheetError('no_answers');
+  const percent = effectiveSettings(ctx, student).printedBonusPercent; // the caregiver's extra points for right answers on a printed sheet
   const finished = byN.size === items.length;
   const last = Math.max(...byN.keys());
 
-  const out: MarkedSheet = { already: false, total: items.length, answered: byN.size, correct: 0, xp: 0, finished, bonus: finished ? XP_WORKSHEET_FINISH : 0, results: [], level: null, leveledUp: false, newBadges: [] };
+  const out: MarkedSheet = { already: false, total: items.length, answered: byN.size, correct: 0, xp: 0, finished, bonus: finished ? XP_WORKSHEET_FINISH : 0, printedBonus: 0, printedBonusPercent: percent, results: [], level: null, leveledUp: false, newBadges: [] };
   const run = newId().slice(0, 10);
   ctx.db.transaction(() => {
     for (const it of items) {
@@ -133,10 +138,11 @@ export function markWorksheet(ctx: Ctx, student: StudentRow, input: WorksheetInp
       const target = (ctx.db.prepare('SELECT expectation FROM microskill WHERE id = ?').get(it.ref.skill) as { expectation: string } | undefined)?.expectation ?? it.ref.skill;
       const pid = `ws:${run}:${it.n}`;
       ctx.db.prepare('INSERT OR REPLACE INTO pending_item (id, student_id, session_id, kind, target, item_json, hints, issued_at) VALUES (?,?,NULL,?,?,?,?,?)').run(pid, student.id, 'practice', target, JSON.stringify(q), 0, ctx.now());
-      const r = recordAnswer(ctx, student, pid, g, 0, it.n === last && finished ? { worksheetBonus: XP_WORKSHEET_FINISH } : {});
+      const r = recordAnswer(ctx, student, pid, g, 0, { printedBonusPercent: percent, ...(it.n === last && finished ? { worksheetBonus: XP_WORKSHEET_FINISH } : {}) });
       if (r.correct) out.correct += 1;
       const xp = r.reward?.xp ?? 0;
       out.xp += xp;
+      out.printedBonus += r.reward?.parts.filter((x) => x.kind === 'printed').reduce((s, x) => s + x.xp, 0) ?? 0;
       out.results.push({ n: it.n, correct: r.correct, xp });
       if (r.reward) { out.level = r.reward.level; out.leveledUp = out.leveledUp || r.reward.leveledUp; for (const b of r.reward.newBadges) if (!out.newBadges.includes(b)) out.newBadges.push(b); }
     }

@@ -452,6 +452,7 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   expect(db().prepare('SELECT COUNT(*) AS n FROM worksheet_marked WHERE student_id = ?').get(studentId(username))).toEqual({ n: 0 });
 
   // answers can also be typed in one at a time
+  await expect(parent.getByText('Right answers on a printed sheet earn 25% more points than in the app.')).toBeVisible();
   await parent.getByRole('button', { name: 'Enter answers' }).click();
   await expect(parent.getByRole('heading', { name: 'Question 1 of 10' })).toBeVisible();
   await parent.getByLabel('Your answer').fill('1');
@@ -469,6 +470,16 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await parent.getByRole('button', { name: 'Done' }).click();
   await expect(parent.getByText(/This sheet has been marked: \d+ of 10 correct\./)).toBeVisible();
   expect(db().prepare('SELECT answered, total FROM worksheet_marked WHERE student_id = ?').all(studentId(username))).toEqual([{ answered: 1, total: 10 }]);
+
+  // the caregiver chooses how many extra points a printed sheet earns, and it is kept
+  await parent.goto('/app');
+  await expect(parent.getByLabel('Extra points for printed worksheets (%)')).toHaveValue('25');
+  await parent.getByLabel('Extra points for printed worksheets (%)').fill('40');
+  await parent.locator('section[data-tour="defaults"]').getByRole('button', { name: 'Save' }).click();
+  await expect(parent.locator('section[data-tour="defaults"]').getByRole('status').filter({ hasText: '✓' })).toBeVisible();
+  await parent.reload();
+  await expect(parent.getByLabel('Extra points for printed worksheets (%)')).toHaveValue('40');
+  await scanOf(parent, 'caregiver defaults');
 
   // a certificate for the goal the student reached, ready to print
   await parent.goto(`/app/progress?student=${studentId(username)}`);

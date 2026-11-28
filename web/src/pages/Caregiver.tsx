@@ -228,13 +228,14 @@ function FamilyGoals({ students, go }: { students: StudentInfo[]; go: (to: strin
 function Defaults({ me }: { me: Extract<Me, { kind: 'user' }> }) {
   const [goal, setGoal] = useState(Number(me.user.defaults.dailyGoalMinutes ?? 15));
   const [limit, setLimit] = useState(Number(me.user.defaults.sessionLimitMinutes ?? 30));
+  const [printed, setPrinted] = useState(Number(me.user.defaults.printedBonusPercent ?? 25));
   const [weekly, setWeekly] = useState(me.user.weeklyEmail);
   const [weekday, setWeekday] = useState(Number(me.user.defaults.weeklyDay ?? 1));
   const [saved, setSaved] = useState(false);
   const [testMsg, setTestMsg] = useState('');
   const save = async (e: Event) => {
     e.preventDefault();
-    const r = await api('PUT', '/me/defaults', { dailyGoalMinutes: goal, sessionLimitMinutes: limit, weeklyEmail: weekly, weeklyDay: weekday });
+    const r = await api('PUT', '/me/defaults', { dailyGoalMinutes: goal, sessionLimitMinutes: limit, printedBonusPercent: Math.max(0, Math.min(100, Math.round(printed) || 0)), weeklyEmail: weekly, weeklyDay: weekday });
     setSaved(r.ok);
   };
   const sendTest = async () => {
@@ -250,6 +251,9 @@ function Defaults({ me }: { me: Extract<Me, { kind: 'user' }> }) {
         <input id="dg" type="number" min={0} max={240} value={goal} onInput={(e) => setGoal(Number((e.target as HTMLInputElement).value))} />
         <label for="sl">{t('caregiver.sessionLimit')}</label>
         <input id="sl" type="number" min={0} max={240} value={limit} onInput={(e) => setLimit(Number((e.target as HTMLInputElement).value))} />
+        <label for="pb">{t('caregiver.printedBonus')}</label>
+        <input id="pb" type="number" min={0} max={100} step={5} inputmode="numeric" aria-describedby="pb-help" value={printed} onInput={(e) => setPrinted(Number((e.target as HTMLInputElement).value))} />
+        <p class="muted small" id="pb-help">{t('caregiver.printedBonusHelp')}</p>
         <label class="check"><input type="checkbox" checked={weekly} onChange={(e) => setWeekly((e.target as HTMLInputElement).checked)} /> {t('caregiver.weeklyEmail')}</label>
         <label for="wd">{t('caregiver.weeklyDay')}</label>
         <select id="wd" value={weekday} onChange={(e) => setWeekday(Number((e.target as HTMLSelectElement).value))}>

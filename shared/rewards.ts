@@ -13,7 +13,7 @@ export interface XpInput {
   kind: 'practice' | 'review' | 'placement';
 }
 export interface XpPart {
-  kind: 'correct' | 'effort' | 'review' | 'skill' | 'expectation' | 'comeback' | 'daily-start' | 'daily-goal' | 'challenge' | 'worksheet';
+  kind: 'correct' | 'effort' | 'review' | 'skill' | 'expectation' | 'comeback' | 'daily-start' | 'daily-goal' | 'challenge' | 'worksheet' | 'printed';
   xp: number;
 }
 
@@ -34,6 +34,12 @@ export const XP_DAILY_START = 10;
 export const XP_DAILY_GOAL = 25;
 /** A small thank-you for finishing a whole worksheet: every question answered. Each correct answer earns the same as a practice question. */
 export const XP_WORKSHEET_FINISH = 15;
+/** What a caregiver gets for a printed sheet's answers unless they choose otherwise: 25% more than the same question answered in the app. */
+export const DEFAULT_PRINTED_BONUS_PERCENT = 25;
+export const MAX_PRINTED_BONUS_PERCENT = 100;
+/** The extra XP for a right answer given on a printed sheet: a share of what the answer itself paid (not of the other bonuses, and nothing extra for a miss), rounded to a whole point. */
+export const printedBonusXp = (parts: XpPart[], percent: number): number =>
+  Math.round((parts.filter((p) => p.kind === 'correct' || p.kind === 'review').reduce((s, p) => s + p.xp, 0) * Math.max(0, Math.min(MAX_PRINTED_BONUS_PERCENT, percent))) / 100);
 
 // ── levels ────────────────────────────────────────────────────────────────────────
 

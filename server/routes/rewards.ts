@@ -6,6 +6,7 @@ import { audit } from '../audit.js';
 import { access } from './students.js';
 import { listMessages, markMessageRead, sendMessage, setGoalNote, archiveFamilyGoal, archiveGoal, createFamilyGoal, createGoal, listFamilyGoals, listGoals, localDay, redeemFamilyGoal, redeemGoal, RewardError, summary } from '../rewards/service.js';
 import { dashboard } from '../rewards/dashboard.js';
+import { effectiveSettings } from '../rewards/service.js';
 import { buildWorksheet, markedSheet, markWorksheet, MAX_TOPICS, WorksheetError } from '../worksheet.js';
 import { AiError, photoAvailable } from '../ai/anthropic.js';
 import { readSheetPhoto, validImage } from '../ai/photo.js';
@@ -66,6 +67,7 @@ export function rewardRoutes(ctx: Ctx): Router {
       student: { displayName: a.student.display_name, grade: a.student.grade, language: a.student.language }, focus: q.data.focus.join(', '), topic: topics.map((x) => x.text).filter(Boolean).join(' · '), topics, tier: q.data.tier, seed, count: q.data.count,
       marked: marked ? { answered: marked.answered, correct: marked.correct, total: marked.total, xp: marked.xp } : null,
       photo: photoAvailable(ctx),
+      printedBonusPercent: effectiveSettings(ctx, a.student).printedBonusPercent,
       items: items.map(({ ref: _ref, ...it }) => it),
     });
   });
