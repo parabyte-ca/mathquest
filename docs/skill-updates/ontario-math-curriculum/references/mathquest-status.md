@@ -1,6 +1,6 @@
 # MathQuest content status
 
-Snapshot at release 2.9.1 (21 November 2026). To refresh the table, run `python scripts/content_status.py` from the MathQuest repository root (the `mathquest` skill bundles it) and paste the result below. The repository's `docs/BACKLOG.md` is the live to-do list.
+Snapshot of the content as of release 3.29.0 (28 November 2026); the numbers below are unchanged since the Grade 10 to 12 quick checks (3.18.0), and releases 3.19.0 to 3.29.0 added features rather than content, except that about 460 money questions now write amounts with the dollar sign (3.24.0, "$45.50" in English and "45,50 $" in French; generators use `f.D(amount)`, never a literal `$`, and never "45 dollars" for an amount). To refresh the table, run `python scripts/content_status.py` from the MathQuest repository root (the `mathquest` skill bundles it) and paste the result below. The repository's `docs/BACKLOG.md` is the live to-do list.
 
 ## Contents
 1. How ids and files line up
