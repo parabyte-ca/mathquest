@@ -15,12 +15,14 @@ import { Lazy } from './lazy';
 import { startTour, TourHost } from './tour';
 import { InstallButton, OfflineBanner, registerServiceWorker, useOnline } from './pwa';
 import { forgetStudent } from './offlineStore';
+import { rememberReturn, takeReturn } from './returnTo';
 import { Icon } from './icons';
 import { NavMenu } from './NavMenu';
 
 const loadAdmin = () => import('./pages/Admin').then((m) => m.Admin);
 const loadProgress = () => import('./pages/Progress').then((m) => m.Progress);
 const loadWorksheet = () => import('./pages/Worksheet').then((m) => m.Worksheet);
+const loadMark = () => import('./pages/Mark').then((m) => m.Mark);
 const loadCertificate = () => import('./pages/Certificate').then((m) => m.Certificate);
 
 function usePath(): [string, (to: string) => void] {
@@ -89,7 +91,7 @@ function App() {
     return () => { for (const e of events) removeEventListener(e, touch); window.clearInterval(tick); document.removeEventListener('visibilitychange', visible); };
   }, [idleMinutes]);
 
-  if (path === '/app/verify') return <Shell path={path} me={me} signOut={signOut} go={go}><Verify onDone={async () => { await refresh(); go('/app'); }} go={go} /></Shell>;
+  if (path === '/app/verify') return <Shell path={path} me={me} signOut={signOut} go={go}><Verify onDone={async () => { await refresh(); go(takeReturn() ?? '/app'); }} go={go} /></Shell>;
   if (path === '/app/student') {
     return <Shell path={path} me={me} signOut={signOut} go={go}>{me?.kind === 'student' ? <StudentArea me={me} path="/app/learn" go={go} /> : <StudentLogin onDone={refresh} go={go} />}</Shell>;
   }
@@ -97,10 +99,13 @@ function App() {
   if (me?.kind === 'student') return <Shell path={path} me={me} signOut={signOut} go={go}><StudentArea me={me} path={path} go={go} /></Shell>;
   // a child whose sign-in has ended goes back to "who is practising?", not to the caregiver's sign-in
   if (!me && path.startsWith('/app/learn') && childUsedHere()) return <Shell path={path} me={me} signOut={signOut} go={go}><StudentLogin onDone={refresh} go={go} /></Shell>;
+  // a printed sheet's QR code scanned while signed out: sign in, and the link brings you straight back
+  if (!me && path === '/app/mark') { rememberReturn(`/app/mark${location.search}`); return <Shell path={path} me={me} signOut={signOut} go={go}><SignIn go={go} note={t('mark.signIn')} /></Shell>; }
   if (!me) return <Shell path={path} me={me} signOut={signOut} go={go}><SignIn go={go} /></Shell>;
   if (path === '/app/admin' && me.user.role === 'admin') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadAdmin} props={{ go }} /></Shell>;
   if (path === '/app/progress') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadProgress} props={{ go }} /></Shell>;
   if (path === '/app/certificate') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadCertificate} props={{ go }} /></Shell>;
+  if (path === '/app/mark') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadMark} props={{ go }} /></Shell>;
   if (path === '/app/worksheet') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadWorksheet} props={{ go }} /></Shell>;
   return <Shell path={path} me={me} signOut={signOut} go={go}><Caregiver me={me} go={go} /></Shell>;
 }

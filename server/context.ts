@@ -59,6 +59,8 @@ export interface Ctx {
     photo: RateLimiter;
     /** The "who is practising?" list is asked for each time the sign-in page opens. */
     picker: RateLimiter;
+    /** Looking a printed sheet up by its code. */
+    sheetCode: RateLimiter;
   };
 }
 
@@ -74,6 +76,7 @@ export function makeLimits(now: () => number): Ctx['limits'] {
     exportAll: new RateLimiter(5, H, now),
     photo: new RateLimiter(10, H, now),
     picker: new RateLimiter(60, 600_000, now),
+    sheetCode: new RateLimiter(30, 600_000, now),
   };
 }
 

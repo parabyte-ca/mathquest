@@ -518,6 +518,28 @@ const MIGRATIONS: { id: number; name: string; sql: string; rebuildsReferencedTab
     INSERT INTO cosmetic_kept (student_id, cosmetic_id) SELECT student_id, 'palette-candy' FROM reward_state WHERE xp >= 4500;
     `,
   },
+  {
+    id: 18,
+    name: 'printed-sheets',
+    sql: `
+    -- A worksheet that has been opened gets a short code, printed on it with a QR code, so the paper can be taken back to its marking page.
+    CREATE TABLE worksheet_sheet (
+      code TEXT PRIMARY KEY,
+      student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      sheet TEXT NOT NULL,
+      focus TEXT NOT NULL,
+      tier TEXT NOT NULL,
+      count INTEGER NOT NULL,
+      seed INTEGER NOT NULL,
+      created_by TEXT NOT NULL,
+      created_at INTEGER NOT NULL,
+      printed_at INTEGER,
+      dismissed_at INTEGER,
+      UNIQUE (student_id, sheet)
+    );
+    CREATE INDEX idx_sheet_student ON worksheet_sheet(student_id, printed_at);
+    `,
+  },
 ];
 
 export function openDb(path: string): DB {

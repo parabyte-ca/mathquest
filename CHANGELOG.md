@@ -1,5 +1,30 @@
 # Changelog
 
+## [3.30.0] - 2026-11-28
+### Added
+- A QR code and a short code at the top of every printed page of a worksheet (the answer key page too). Scanning the QR code with a phone opens that sheet in MathQuest, ready to mark, with the choices first: enter the answers yourself, or take a photo of the finished sheet. If you are signed out, you sign in and come straight back to the sheet.
+- The short code (for example K7QM-4TX9) is printed under the QR code. If the camera will not read it, type it into the new "Mark a printed sheet" box on the caregiver home page.
+- A list of printed sheets still waiting to be marked on each student's progress page, with Mark and Put away buttons. A sheet joins the list when it is printed, and leaves it when it is marked or put away; sheets printed more than 60 days ago drop off.
+- A sheet that was already marked shows its score instead of marking again.
+
+### Also in this release
+- The fix for removed goals (formerly planned as 3.29.1): a goal you remove now goes away from the list and the student's page, a goal marked done can be removed too and keeps its certificate, and removing asks on the page instead of with a browser pop-up.
+- The project skill files were brought up to date, and the backlog gained the tidy-up of the admin and caregiver pages.
+
+### Notes
+- The code is kept on the server (migration 18, `worksheet_sheet`): eight letters and digits without the look-alikes I, O, 0 and 1, the same code every time the same sheet is opened. Only the student's own caregivers can use a code (the admin, other families, students and signed-out visitors all get "not found"), and looking codes up is rate limited. The link carries only the code, no names.
+- The sheet is laid out in a table whose header row the browser repeats on each printed page, which is how the QR code reaches every page. The QR code is drawn from `qrcode-generator` (MIT) as one SVG path, so nothing is fetched; a test reads it back with `jsqr` (a test-only tool) to prove a phone camera can.
+- After signing in, only a sheet link is ever remembered (for 30 minutes), so the sign-in can never send anyone anywhere else.
+
+## [3.29.1] - 2026-11-28 (shipped with 3.30.0)
+### Fixed
+- A goal you removed did not go away. "Remove" put it out of use but the progress page kept listing it, so it looked as if nothing had happened. Removed goals are now left out of the list and out of the student's page, straight away and after the page is opened again.
+- A goal that was finished and marked done can now be removed too (it used to stay on the list for ever). Its certificate stays, because the student earned it.
+- Removing a goal now asks on the page ("Remove this goal? Yes, remove / Keep it") instead of with a browser pop-up, which some browsers and installed apps block or hide, and it says "Goal removed." when done.
+
+### Notes
+- The goal lists carry an `archived` flag so the page can leave removed goals out while keeping finished ones for their certificates. Tests check the flag, that a student no longer sees a removed goal, that a goal marked done can be removed and kept, and that only the student's own caregivers can remove a goal. An end-to-end test removes a goal (asking, keeping, then removing), reopens the page, and removes a finished goal while its certificate remains.
+
 ## [3.29.0] - 2026-11-28
 ### Added
 - Extra points for printed worksheets. A right answer on a printed sheet that a caregiver marks (typed in, or read from a photo) now earns extra points on top of what the same question pays in the app: 25% more unless the caregiver chooses another number.

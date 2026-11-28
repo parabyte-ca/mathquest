@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Given, PublicItem, Text, Visual as VisualSpec } from '../../../shared/items/types';
 import { api } from '../api';
 import { ItemInput } from '../ItemInput';
+import { QrCode } from '../QrCode';
 import { givenFromText } from '../../../shared/transcribe';
 import { getLang, t, useLang } from '../i18n';
 import { MathText } from '../MathText';
 import { Visual } from '../visuals';
 
 interface Row { n: number; format: string; prompt: Text; options?: Text[]; right?: Text[]; visual?: VisualSpec; answer: Text; steps: Text[] }
-interface Sheet { student: { displayName: string; grade: number; language: 'en' | 'fr' }; focus: string; topic: string; topics: { code: string }[]; tier: string; seed: number; count: number; printedBonusPercent: number; marked: { answered: number; correct: number; total: number; xp: number } | null; photo: boolean; items: Row[] }
+interface Sheet { student: { displayName: string; grade: number; language: 'en' | 'fr' }; focus: string; topic: string; topics: { code: string }[]; tier: string; seed: number; count: number; printedBonusPercent: number; marked: { answered: number; correct: number; total: number; xp: number } | null; photo: boolean; code: string; items: Row[] }
 interface Marked { total: number; answered: number; correct: number; xp: number; finished: boolean; bonus: number; printedBonus: number; results: { n: number; correct: boolean; xp: number }[]; level: number | null; leveledUp: boolean }
 
 const LETTERS = 'ABCDEFGH';
@@ -61,6 +62,18 @@ export function Worksheet({ go }: { go: (to: string) => void }) {
       if (r.ok) setSheet(r.data); else setError(r.status === 404 ? t('ws.none') : t('common.error'));
     });
   }, []);
+
+  // The sheet is on its way to the printer: it joins the list of printed sheets waiting to be marked (asked once, whichever way the print started).
+  const printedOnce = useRef(false);
+  const markPrinted = (): void => {
+    if (printedOnce.current || !sheet) return;
+    printedOnce.current = true;
+    void api('POST', `/students/${q.get('student')}/worksheet/printed`, { code: sheet.code });
+  };
+  useEffect(() => {
+    addEventListener('beforeprint', markPrinted);
+    return () => removeEventListener('beforeprint', markPrinted);
+  }, [sheet?.code]);
 
   const submitMarks = async (): Promise<void> => {
     if (!sheet) return;
@@ -131,18 +144,24 @@ export function Worksheet({ go }: { go: (to: string) => void }) {
   if (error) return <section class="card"><p class="note" role="alert">{error}</p><button type="button" onClick={() => history.back()}>{t('common.back')}</button></section>;
   if (!sheet) return <section class="card"><p role="status">{t('common.loading')}</p></section>;
 
-  return (
-    <>
-      <section class="card noprint">
+  const markFirst = q.get('mark') === '1';
+  const printCard = (
+      <section class="card noprint printcard">
         <h1>{t('ws.ready')}</h1>
         <p class="muted">{t('ws.printHelp')}</p>
         <label class="check"><input type="checkbox" checked={key} onChange={() => setKey(!key)} /> {t('ws.includeKey')}</label>
         <label class="check"><input type="checkbox" checked={solutions} onChange={() => setSolutions(!solutions)} /> {t('ws.includeSolutions')}</label>
         <div class="actions row-actions">
-          <button type="button" onClick={() => window.print()}>{t('ws.print')}</button>
+          <button type="button" onClick={() => { markPrinted(); window.print(); }}>{t('ws.print')}</button>
           <button type="button" class="secondary" onClick={() => go(`/app/progress?student=${q.get('student')}`)}>{t('common.back')}</button>
         </div>
       </section>
+  );
+  const markUrl = `${location.origin}/app/mark?c=${sheet.code.replace('-', '')}`;
+  return (
+    <>
+      <div>
+      {!markFirst && printCard}
 
       {mode === 'off' && (
         <section class="card noprint" aria-labelledby="mark-title">
@@ -251,50 +270,75 @@ export function Worksheet({ go }: { go: (to: string) => void }) {
         </section>
       )}
 
+      {markFirst && printCard}
+      </div>
+
       <article class="sheet" aria-labelledby="sheet-title">
-        <h1 id="sheet-title">{t('ws.sheetTitle')} · {sheet.focus}</h1>
-        <p>{sheet.topic}</p>
-        <p>{t('ws.nameLine')} ______________________ &nbsp; {t('ws.dateLine')} ______________</p>
-        <ol class="qs">
-          {sheet.items.map((it) => (
-            <li key={it.n}>
-              <MathText text={tx(it.prompt)} />
-              {it.visual && <div class="visual"><Visual v={it.visual} /></div>}
-              {it.options && it.format !== 'match' && (
-                <ol class="opts">{it.options.map((o, i) => <li key={i}><MathText text={tx(o)} /></li>)}</ol>
-              )}
-              {it.format === 'match' && it.options && it.right && (
-                <div>
-                  <ul class="plain">{it.options.map((o, i) => <li key={i}>{i + 1}. <MathText text={tx(o)} /></li>)}</ul>
-                  <ul class="plain">{it.right.map((o, i) => <li key={i}>{LETTERS[i]}. <MathText text={tx(o)} /></li>)}</ul>
+        {/* The table is only for the page layout: its header row is repeated at the top of every printed page, and carries the QR code and the code that lead back here to mark the sheet. */}
+        <table class="pf" role="presentation">
+          <thead>
+            <tr><td>
+              <div class="qrhead">
+                <div class="qrtext"><strong>{t('ws.scanToMark')}</strong><span class="qrnum">{sheet.code}</span></div>
+                <QrCode text={markUrl} label={t('ws.qrLabel', { code: sheet.code })} />
+              </div>
+            </td></tr>
+          </thead>
+          <tbody>
+            <tr><td>
+              <h1 id="sheet-title">{t('ws.sheetTitle')} · {sheet.focus}</h1>
+              <p>{sheet.topic}</p>
+              <p>{t('ws.nameLine')} ______________________ &nbsp; {t('ws.dateLine')} ______________</p>
+            </td></tr>
+            {sheet.items.map((it) => (
+              <tr class="q" key={it.n}><td>
+                <div class="qrow">
+                  <span class="qnum">{it.n}.</span>
+                  <div class="qbody">
+                    <MathText text={tx(it.prompt)} />
+                    {it.visual && <div class="visual"><Visual v={it.visual} /></div>}
+                    {it.options && it.format !== 'match' && (
+                      <ol class="opts">{it.options.map((o, i) => <li key={i}><MathText text={tx(o)} /></li>)}</ol>
+                    )}
+                    {it.format === 'match' && it.options && it.right && (
+                      <div>
+                        <ul class="plain">{it.options.map((o, i) => <li key={i}>{i + 1}. <MathText text={tx(o)} /></li>)}</ul>
+                        <ul class="plain">{it.right.map((o, i) => <li key={i}>{LETTERS[i]}. <MathText text={tx(o)} /></li>)}</ul>
+                      </div>
+                    )}
+                    {it.format !== 'choice' && it.format !== 'multi' && it.format !== 'point' && <div class="answerline" aria-hidden="true" />}
+                  </div>
                 </div>
-              )}
-              {it.format !== 'choice' && it.format !== 'multi' && it.format !== 'point' && <div class="answerline" aria-hidden="true" />}
-            </li>
-          ))}
-        </ol>
-        {key && (
-          <section class="key" aria-labelledby="key-title">
-            <h2 id="key-title">{t('ws.key')}</h2>
-            <ol>
-              {sheet.items.map((it) => <li key={it.n}><MathText text={tx(it.answer)} /></li>)}
-            </ol>
-          </section>
-        )}
-        {solutions && (
-          <section class="key" aria-labelledby="sol-title">
-            <h2 id="sol-title">{t('ws.solutions')}</h2>
-            <ol>
-              {sheet.items.map((it) => (
-                <li key={it.n}>
-                  <MathText text={tx(it.prompt)} />
-                  <ol class="opts worked">{it.steps.map((st, i) => <li key={i}><MathText text={tx(st)} /></li>)}</ol>
-                  <p><strong>{t('ws.answerLabel')}:</strong> <MathText text={tx(it.answer)} /></p>
-                </li>
-              ))}
-            </ol>
-          </section>
-        )}
+              </td></tr>
+            ))}
+            {key && (
+              <tr class="keystart"><td>
+                <section class="key" aria-labelledby="key-title">
+                  <h2 id="key-title">{t('ws.key')}</h2>
+                  <ol>
+                    {sheet.items.map((it) => <li key={it.n}><MathText text={tx(it.answer)} /></li>)}
+                  </ol>
+                </section>
+              </td></tr>
+            )}
+            {solutions && (
+              <tr class="keystart"><td>
+                <section class="key" aria-labelledby="sol-title">
+                  <h2 id="sol-title">{t('ws.solutions')}</h2>
+                  <ol>
+                    {sheet.items.map((it) => (
+                      <li key={it.n}>
+                        <MathText text={tx(it.prompt)} />
+                        <ol class="opts worked">{it.steps.map((st, i) => <li key={i}><MathText text={tx(st)} /></li>)}</ol>
+                        <p><strong>{t('ws.answerLabel')}:</strong> <MathText text={tx(it.answer)} /></p>
+                      </li>
+                    ))}
+                  </ol>
+                </section>
+              </td></tr>
+            )}
+          </tbody>
+        </table>
       </article>
     </>
   );
