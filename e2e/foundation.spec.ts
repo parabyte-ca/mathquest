@@ -7,6 +7,10 @@ import { signInCaregiver as signInHelper, noHorizontalScroll as nhs, openMenu, u
 
 const signIn = signInHelper;
 const noHorizontalScroll = nhs;
+const scanAxe = async (page: Page, label: string): Promise<void> => {
+  const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+  expect(r.violations.map((v) => `${label}: ${v.id} (${v.nodes.length}) ${v.help} :: ${v.nodes[0]?.html.slice(0, 140)}`), label).toEqual([]);
+};
 
 async function studentDevice(browser: Browser, baseURL: string): Promise<Page> {
   const ctx = await browser.newContext({ baseURL, extraHTTPHeaders: { 'x-forwarded-for': uniqueIp() } });
@@ -25,6 +29,49 @@ test('caregiver signs in by magic link, adds a student and approves their device
   await page.getByLabel('Grade').selectOption('6');
   await page.getByRole('button', { name: 'Create student' }).click();
   await expect(page.getByText(`@${username}`)).toBeVisible();
+
+  // A student's buttons are one tidy group: equal heights, Delete last; on a phone the main action has the row and the others share the next
+  const group = page.locator('li.studentrow', { hasText: `@${username}` }).locator('.btnrow > *');
+  await expect(group).toHaveCount(3);
+  const boxes = await group.evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; }));
+  expect(Math.max(...boxes.map((b) => b.h)) - Math.min(...boxes.map((b) => b.h))).toBeLessThan(1.5);
+  expect(boxes[2]!.x).toBeGreaterThan(boxes[1]!.x); // Delete after Export
+  if (info.project.name === 'phone') {
+    expect(boxes[0]!.y).toBeLessThan(boxes[1]!.y); // the main action on its own row
+    expect(Math.abs(boxes[1]!.y - boxes[2]!.y)).toBeLessThan(1.5);
+    expect(Math.abs(boxes[1]!.w - boxes[2]!.w)).toBeLessThan(1.5); // Export and Delete share the row evenly
+    expect(boxes[0]!.w).toBeGreaterThan(boxes[1]!.w * 1.9);
+  } else {
+    expect(Math.abs(boxes[0]!.y - boxes[2]!.y)).toBeLessThan(1.5); // one row
+    expect(boxes[2]!.x + boxes[2]!.w).toBeGreaterThan(boxes[1]!.x + boxes[1]!.w + 40); // Delete set apart at the far end
+  }
+
+  // The caregiver's Theme: Light, Dark or System, from the menu
+  const bg = () => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+  await page.emulateMedia({ colorScheme: 'light' });
+  await openMenu(page);
+  await expect(page.getByRole('button', { name: 'System', exact: true })).toHaveAttribute('aria-pressed', 'true'); // the default follows the device
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  expect(await bg()).toBe('#14161a');
+  await expect(page.locator('#nav-sheet')).toBeVisible(); // the menu stays open so the change can be seen
+  await scanAxe(page, 'caregiver home, dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark'); // kept on the account
+  await openMenu(page);
+  await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.getByRole('button', { name: 'Light', exact: true }).click(); // a dark device, but Light was chosen
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  expect(await bg()).toBe('#f4f5f7');
+  await scanAxe(page, 'caregiver home, light on a dark device');
+  await page.getByRole('button', { name: 'System', exact: true }).click();
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+  expect(await bg()).toBe('#14161a'); // the dark device, followed
+  await page.emulateMedia({ colorScheme: 'light' });
+  expect(await bg()).toBe('#f4f5f7');
+  await page.keyboard.press('Escape');
+
 
   // The student's own device asks to be trusted and shows a code.
   const kid = await studentDevice(browser, baseURL!);

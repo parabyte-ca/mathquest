@@ -64,20 +64,22 @@ function StudentRow({ s, onChange, go, first }: { s: StudentInfo; onChange: () =
   };
   const isOwner = s.linkRole === 'owner';
   return (
-    <li class="row">
+    <li class="row studentrow">
       <div>
         <strong>{s.displayName}</strong> <span class="muted">@{s.username} · {t('caregiver.grade')} {s.grade} · {s.language.toUpperCase()}</span>
         {!isOwner && <span class="badge">{t('caregiver.shared')}</span>}
       </div>
-      <div class="actions">
+      <div class="btnrow">
         <a class="btn" data-tour={first ? 'progress' : undefined} href={`/app/progress?student=${s.id}`} onClick={(e) => { e.preventDefault(); go(`/app/progress?student=${s.id}`); }}>{t('caregiver.progress')}</a>
         <a class="btn secondary" href={`/api/students/${s.id}/export`} download={`${s.username}.json`}>{t('caregiver.export')}</a>
         {isOwner && <button type="button" class="danger" onClick={remove}>{t('common.delete')}</button>}
       </div>
       {isOwner && (
-        <form class="inline" data-tour={first ? 'share' : undefined} onSubmit={share}>
-          <label for={`share-${s.id}`}>{t('caregiver.share')}</label>
-          <input id={`share-${s.id}`} type="email" placeholder={t('caregiver.shareEmail')} required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} />
+        <details class="rowdisc" data-tour={first ? 'share' : undefined}>
+        <summary>{t('caregiver.share')}</summary>
+        <form class="inline" onSubmit={share}>
+          <label for={`share-${s.id}`}>{t('caregiver.shareEmail')}</label>
+          <input id={`share-${s.id}`} type="email" autocomplete="off" required value={email} onInput={(e) => setEmail((e.target as HTMLInputElement).value)} />
           <label for={`role-${s.id}`}>{t('household.role')}</label>
           <select id={`role-${s.id}`} value={shareRole} onChange={(e) => setShareRole((e.target as HTMLSelectElement).value as 'co' | 'owner')}>
             <option value="co">{t('household.roleCo')}</option>
@@ -89,6 +91,7 @@ function StudentRow({ s, onChange, go, first }: { s: StudentInfo; onChange: () =
           <button type="submit">{t('caregiver.shareSend')}</button>
           <span role="status">{note}</span>
         </form>
+        </details>
       )}
       <Caregivers s={s} onChange={onChange} />
       <Activity s={s} />

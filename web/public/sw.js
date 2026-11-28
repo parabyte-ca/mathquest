@@ -3,7 +3,7 @@
 // Registered as /sw.js?v=<version>; each version has its own cache and removes the old ones.
 const VERSION = new URL(self.location.href).searchParams.get('v') || 'dev';
 const CACHE = `mq-${VERSION}`;
-const SHELL = ['/app', '/offline.html', '/offline.css', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png'];
+const SHELL = ['/app', '/offline.html', '/offline.css', '/manifest.webmanifest', '/favicon.svg', '/icons/icon-192.png', '/theme.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -59,5 +59,5 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith('/api/')) return; // never intercepted or stored
   if (request.mode === 'navigate') return void event.respondWith(networkFirstPage(request));
-  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/backgrounds/') || url.pathname === '/favicon.svg') return void event.respondWith(cacheFirst(request));
+  if (url.pathname.startsWith('/assets/') || url.pathname.startsWith('/icons/') || url.pathname.startsWith('/backgrounds/') || url.pathname === '/favicon.svg' || url.pathname === '/theme.js') return void event.respondWith(cacheFirst(request));
 });

@@ -127,6 +127,7 @@ describe('service worker', () => {
     sw.network.set('/manifest.webmanifest', () => new Response('{}'));
     sw.network.set('/favicon.svg', () => new Response('<svg/>'));
     sw.network.set('/icons/icon-192.png', () => new Response('png'));
+    sw.network.set('/theme.js', () => new Response('js'));
     sw.network.set('/asset-manifest.json', () => new Response(JSON.stringify({ version: '2.4.0', files: ['/assets/index-abc.js', '/assets/Practice-def.js', '/assets/style-1.css', '/evil.js', '/assets/../secret.js'] })));
     sw.network.set('/assets/index-abc.js', () => new Response('js1'));
     sw.network.set('/assets/Practice-def.js', () => new Response('js2'));
@@ -138,7 +139,7 @@ describe('service worker', () => {
   it('keeps the shell and every built script and stylesheet when it installs, and only those', async () => {
     await sw.install();
     const cached = [...sw.stores.get('mq-2.4.0')!.keys()].map((u) => new URL(u).pathname).sort();
-    expect(cached).toEqual(['/app', '/assets/Practice-def.js', '/assets/index-abc.js', '/assets/style-1.css', '/favicon.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/offline.css', '/offline.html'].sort());
+    expect(cached).toEqual(['/app', '/assets/Practice-def.js', '/assets/index-abc.js', '/assets/style-1.css', '/favicon.svg', '/icons/icon-192.png', '/manifest.webmanifest', '/offline.css', '/offline.html', '/theme.js'].sort());
     expect(cached).not.toContain('/evil.js'); // the list is untrusted: only plain /assets/ files are accepted
   });
 
@@ -196,6 +197,7 @@ describe('service worker', () => {
     other.network.set('/offline.html', () => new Response('x'));
     other.network.set('/offline.css', () => new Response('x'));
     other.network.set('/manifest.webmanifest', () => new Response('x'));
+    other.network.set('/theme.js', () => new Response('x'));
     other.network.set('/favicon.svg', () => new Response('x'));
     other.network.set('/icons/icon-192.png', () => new Response('x'));
     await other.install();
