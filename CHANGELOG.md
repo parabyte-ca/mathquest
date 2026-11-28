@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.29.1] - 2026-11-28
+### Fixed
+- A goal you removed did not go away. "Remove" put it out of use but the progress page kept listing it, so it looked as if nothing had happened. Removed goals are now left out of the list and out of the student's page, straight away and after the page is opened again.
+- A goal that was finished and marked done can now be removed too (it used to stay on the list for ever). Its certificate stays, because the student earned it.
+- Removing a goal now asks on the page ("Remove this goal? Yes, remove / Keep it") instead of with a browser pop-up, which some browsers and installed apps block or hide, and it says "Goal removed." when done.
+
+### Notes
+- The goal lists carry an `archived` flag so the page can leave removed goals out while keeping finished ones for their certificates. Tests check the flag, that a student no longer sees a removed goal, that a goal marked done can be removed and kept, and that only the student's own caregivers can remove a goal. An end-to-end test removes a goal (asking, keeping, then removing), reopens the page, and removes a finished goal while its certificate remains.
+
 ## [3.29.0] - 2026-11-28
 ### Added
 - Extra points for printed worksheets. A right answer on a printed sheet that a caregiver marks (typed in, or read from a photo) now earns extra points on top of what the same question pays in the app: 25% more unless the caregiver chooses another number.

@@ -5,7 +5,7 @@ import { api } from '../api';
 import { t, useLang } from '../i18n';
 import { tt } from '../MathText';
 
-interface Goal { id: string; title: string; note: string; xpTarget: number; progress: number; reached: boolean; redeemed: boolean }
+interface Goal { id: string; title: string; note: string; xpTarget: number; progress: number; reached: boolean; redeemed: boolean; archived: boolean }
 interface Msg { id: string; from: string; body: string; createdAt: number; read: boolean }
 interface Dash {
   student: { id: string; displayName: string; grade: number; language: string };
@@ -82,7 +82,7 @@ export function Progress({ go }: { go: (to: string) => void }) {
         <p class="muted small">{t('progress.certsHelp', { name: d.student.displayName })}</p>
         <ul class="plain certlist">
           <li><button type="button" class="secondary" onClick={() => go(`/app/certificate?student=${id}&kind=level`)}>🚀 {t('progress.certLevel', { n: d.level })} · {t('progress.certPrint')}</button></li>
-          {d.goals.filter((g) => g.reached).map((g) => <li key={g.id}><button type="button" class="secondary" onClick={() => go(`/app/certificate?student=${id}&kind=goal&ref=${g.id}`)}>🎯 {t('progress.certGoal', { title: g.title })} · {t('progress.certPrint')}</button></li>)}
+          {d.goals.filter((g) => g.reached && (g.redeemed || !g.archived)).map((g) => <li key={g.id}><button type="button" class="secondary" onClick={() => go(`/app/certificate?student=${id}&kind=goal&ref=${g.id}`)}>🎯 {t('progress.certGoal', { title: g.title })} · {t('progress.certPrint')}</button></li>)}
           {d.recentBadges.map((b) => <li key={b.id}><button type="button" class="secondary" onClick={() => go(`/app/certificate?student=${id}&kind=badge&ref=${b.id}`)}>🏅 {t('progress.certBadge', { name: b.name ? tt(b.name) : b.id })} · {t('progress.certPrint')}</button></li>)}
         </ul>
       </section>
@@ -132,13 +132,20 @@ function Goals({ id, goals, onChange }: { id: string; goals: Goal[]; onChange: (
     if (r.ok) onChange();
   };
   const redeem = async (g: Goal) => { await api('POST', `/students/${id}/goals/${g.id}/redeem`, {}); onChange(); };
-  const remove = async (g: Goal) => { if (confirm(t('goals.removeConfirm'))) { await api('DELETE', `/students/${id}/goals/${g.id}`); onChange(); } };
+  // removing asks once, on the page (a browser pop-up can be blocked or missing, and then nothing seems to happen)
+  const [asking, setAsking] = useState('');
+  const remove = async (g: Goal) => {
+    const r = await api('DELETE', `/students/${id}/goals/${g.id}`);
+    setAsking('');
+    setMsg(r.ok ? t('goals.removed') : t('common.error'));
+    if (r.ok) onChange();
+  };
   return (
     <section class="card" aria-labelledby="goals-title">
       <h2 id="goals-title">{t('goals.title')}</h2>
       <p class="muted">{t('goals.help')}</p>
       <ul class="plain">
-        {goals.filter((g) => !g.redeemed).concat(goals.filter((g) => g.redeemed)).map((g) => (
+        {goals.filter((g) => !g.archived).filter((g) => !g.redeemed).concat(goals.filter((g) => !g.archived && g.redeemed)).map((g) => (
           <li class="goal" key={g.id}>
             <strong>{g.title}</strong>{' '}
             {g.redeemed ? <span class="badge"><Glyph name="tick" /> {t('goals.done')}</span> : g.reached ? <span class="badge"><Glyph name="gift" /> {t('goals.ready')}</span> : null}
@@ -148,7 +155,15 @@ function Goals({ id, goals, onChange }: { id: string; goals: Goal[]; onChange: (
             <div class="row-actions">
               {g.reached && !g.redeemed && <button type="button" onClick={() => redeem(g)}>{t('goals.redeem')}</button>}
               {!g.redeemed && <button type="button" class="secondary small" onClick={() => editNote(g)}>{t('goals.noteEdit')}</button>}
-              {!g.redeemed && <button type="button" class="secondary small" onClick={() => remove(g)}>{t('goals.remove')}</button>}
+              {asking === g.id
+                ? (
+                  <span role="group" aria-label={t('goals.removeConfirm')} class="row-actions">
+                    <strong>{t('goals.removeConfirm')}</strong>
+                    <button type="button" class="danger small" onClick={() => void remove(g)}>{t('goals.removeYes')}</button>
+                    <button type="button" class="secondary small" onClick={() => setAsking('')}>{t('goals.removeNo')}</button>
+                  </span>
+                )
+                : <button type="button" class="secondary small" aria-label={`${t('goals.remove')}: ${g.title}`} onClick={() => setAsking(g.id)}>{t('goals.remove')}</button>}
             </div>
           </li>
         ))}

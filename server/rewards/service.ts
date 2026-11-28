@@ -281,16 +281,18 @@ export interface GoalView {
   reachedAt: number | null;
   redeemedAt: number | null;
   note: string;
+  /** Removed by the caregiver. Kept out of sight, not erased, so a finished goal keeps its certificate. */
+  archived: boolean;
 }
 
 export function listGoals(ctx: Ctx, studentId: string, includeArchived = false): GoalView[] {
   const xp = getState(ctx, studentId).xp;
   const rows = ctx.db
-    .prepare(`SELECT id, title, xp_target, baseline_xp, created_at, reached_at, redeemed_at, note FROM goal WHERE student_id = ? ${includeArchived ? '' : 'AND archived = 0'} ORDER BY created_at DESC`)
-    .all(studentId) as { id: string; title: string; xp_target: number; baseline_xp: number; created_at: number; reached_at: number | null; redeemed_at: number | null; note: string | null }[];
+    .prepare(`SELECT id, title, xp_target, baseline_xp, created_at, reached_at, redeemed_at, note, archived FROM goal WHERE student_id = ? ${includeArchived ? '' : 'AND archived = 0'} ORDER BY created_at DESC`)
+    .all(studentId) as { id: string; title: string; xp_target: number; baseline_xp: number; created_at: number; reached_at: number | null; redeemed_at: number | null; note: string | null; archived: number }[];
   return rows.map((g) => ({
     id: g.id, title: g.title, note: g.note ?? '', xpTarget: g.xp_target, progress: Math.max(0, Math.min(g.xp_target, xp - g.baseline_xp)),
-    reached: g.reached_at !== null, redeemed: g.redeemed_at !== null, createdAt: g.created_at, reachedAt: g.reached_at, redeemedAt: g.redeemed_at,
+    reached: g.reached_at !== null, redeemed: g.redeemed_at !== null, createdAt: g.created_at, reachedAt: g.reached_at, redeemedAt: g.redeemed_at, archived: g.archived === 1,
   }));
 }
 

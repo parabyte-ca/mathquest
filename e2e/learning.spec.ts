@@ -404,6 +404,29 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await parent.getByRole('button', { name: 'Mark as done' }).click();
   await expect(parent.getByText('Done').first()).toBeVisible();
 
+  // a goal can be removed: it asks once, and then it is gone for good, also after the page is opened again
+  await parent.getByLabel('Goal', { exact: true }).fill('Temporary goal');
+  await parent.getByLabel('XP to earn').fill('500');
+  await parent.getByRole('button', { name: 'Add goal' }).click();
+  await expect(parent.getByText('Temporary goal', { exact: true })).toBeVisible();
+  await parent.getByRole('button', { name: 'Remove: Temporary goal' }).click();
+  await expect(parent.getByRole('group', { name: 'Remove this goal?' })).toBeVisible();
+  await parent.getByRole('button', { name: 'Keep it' }).click();
+  await expect(parent.getByText('Temporary goal', { exact: true })).toBeVisible();
+  await parent.getByRole('button', { name: 'Remove: Temporary goal' }).click();
+  await parent.getByRole('button', { name: 'Yes, remove' }).click();
+  await expect(parent.getByText('Goal removed.')).toBeVisible();
+  await expect(parent.getByText('Temporary goal', { exact: true })).toHaveCount(0);
+  await parent.reload();
+  await expect(parent.getByRole('heading', { name: 'Certificates' })).toBeVisible();
+  await expect(parent.getByText('Temporary goal', { exact: true })).toHaveCount(0);
+  // a goal marked done can be removed as well, and keeps its certificate
+  await parent.getByRole('button', { name: 'Remove: Movie night' }).click();
+  await parent.getByRole('button', { name: 'Yes, remove' }).click();
+  await expect(parent.getByText('Goal removed.')).toBeVisible();
+  await expect(parent.locator('li.goal', { hasText: 'Movie night' })).toHaveCount(0);
+  await expect(parent.getByRole('button', { name: /Goal: Movie night/ })).toBeVisible();
+
   // a printable worksheet with an answer key
   await parent.getByLabel('Topic', { exact: true }).selectOption('G5.C2.3');
   await parent.getByLabel('Number of questions').fill('10');
