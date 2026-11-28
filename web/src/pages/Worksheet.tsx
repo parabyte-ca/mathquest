@@ -8,8 +8,8 @@ import { MathText } from '../MathText';
 import { Visual } from '../visuals';
 
 interface Row { n: number; format: string; prompt: Text; options?: Text[]; right?: Text[]; visual?: VisualSpec; answer: Text; steps: Text[] }
-interface Sheet { student: { displayName: string; grade: number; language: 'en' | 'fr' }; focus: string; topic: string; topics: { code: string }[]; tier: string; seed: number; count: number; marked: { answered: number; correct: number; total: number; xp: number } | null; photo: boolean; items: Row[] }
-interface Marked { total: number; answered: number; correct: number; xp: number; finished: boolean; bonus: number; results: { n: number; correct: boolean; xp: number }[]; level: number | null; leveledUp: boolean }
+interface Sheet { student: { displayName: string; grade: number; language: 'en' | 'fr' }; focus: string; topic: string; topics: { code: string }[]; tier: string; seed: number; count: number; printedBonusPercent: number; marked: { answered: number; correct: number; total: number; xp: number } | null; photo: boolean; items: Row[] }
+interface Marked { total: number; answered: number; correct: number; xp: number; finished: boolean; bonus: number; printedBonus: number; results: { n: number; correct: boolean; xp: number }[]; level: number | null; leveledUp: boolean }
 
 const LETTERS = 'ABCDEFGH';
 
@@ -152,6 +152,7 @@ export function Worksheet({ go }: { go: (to: string) => void }) {
             : (<>
                 <p class="muted">{t('ws.markHelp')}</p>
                 <p class="muted small">{t('ws.markNote')}</p>
+                {sheet.printedBonusPercent > 0 && <p class="muted">{t('ws.printedNote', { p: sheet.printedBonusPercent })}</p>}
                 <div class="actions row-actions"><button type="button" onClick={() => { setStep(0); setMode('enter'); }}>{t('ws.markStart')}</button></div>
                 {sheet.photo && (
                   <div class="photobox">
@@ -235,7 +236,7 @@ export function Worksheet({ go }: { go: (to: string) => void }) {
       {mode === 'done' && result && (
         <section class="card noprint" aria-labelledby="result-title">
           <h2 id="result-title">{t('ws.result', { c: result.correct, t: result.total })}</h2>
-          <p role="status">{t('ws.xpEarned', { xp: result.xp })}{result.bonus ? ` · ${t('ws.bonusLine', { xp: result.bonus })}` : ''}{result.leveledUp && result.level ? ` · ${t('ws.levelUp', { level: result.level })}` : ''}</p>
+          <p role="status">{t('ws.xpEarned', { xp: result.xp })}{result.printedBonus ? ` · ${t('ws.printedLine', { xp: result.printedBonus })}` : ''}{result.bonus ? ` · ${t('ws.bonusLine', { xp: result.bonus })}` : ''}{result.leveledUp && result.level ? ` · ${t('ws.levelUp', { level: result.level })}` : ''}</p>
           <ol class="plain">
             {sheet.items.map((it) => {
               const r = result.results.find((x) => x.n === it.n);

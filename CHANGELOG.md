@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.29.0] - 2026-11-28
+### Added
+- Extra points for printed worksheets. A right answer on a printed sheet that a caregiver marks (typed in, or read from a photo) now earns extra points on top of what the same question pays in the app: 25% more unless the caregiver chooses another number.
+- The caregiver sets the percentage on the "Defaults for your students" card, "Extra points for printed worksheets (%)", from 0 (no extra) to 100. It applies to all their students, and each worksheet says what it is before it is marked ("Right answers on a printed sheet earn 25% more points than in the app").
+- The extra is its own line in the points, "Printed sheet bonus", and the result of marking shows it.
+
+### Notes
+- The extra is a share of a right answer's own points only: nothing extra for a wrong answer, and the finishing bonus, mastery bonuses, daily goal and challenges are not scaled. It is rounded to a whole point. Answers in the app earn no extra.
+- Only a caregiver can set it. A student cannot change it, and it is not part of what the student's pages are sent.
+- Tests check the arithmetic and rounding, the default, a chosen percentage, 0, wrong answers, that answers in the app get none, the allowed range, and that a student cannot set it. An end-to-end test sets and keeps the percentage.
+
 ## [3.28.0] - 2026-11-28
 ### Added
 - A new colour, **Golden Retro** (French: Rétro doré), unlocked at level 6, taken from a sunset of palms, boats and birds: indigo and plum through magenta and hot pink to coral and orange, with teal for "good" messages. Cards are white with deep indigo text, so every text and button pairing passes the same 4.5:1 contrast checks as the other colours.

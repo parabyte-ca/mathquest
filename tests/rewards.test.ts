@@ -186,11 +186,11 @@ describe('rewards through the learning flow', () => {
     const env = mk(7);
     const s = await makeStudent(env);
     const student = (): Parameters<typeof effectiveSettings>[1] => env.db.prepare('SELECT * FROM students WHERE id = ?').get(s.studentId) as Parameters<typeof effectiveSettings>[1];
-    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 15, sessionLimitMinutes: 0 });
+    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 15, sessionLimitMinutes: 0, printedBonusPercent: 25 });
     env.db.prepare("UPDATE users SET defaults_json = ? WHERE id = (SELECT caregiver_id FROM student_caregivers WHERE student_id = ? AND role = 'owner')").run(JSON.stringify({ dailyGoalMinutes: 20, sessionLimitMinutes: 45 }), s.studentId);
-    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 20, sessionLimitMinutes: 45 });
+    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 20, sessionLimitMinutes: 45, printedBonusPercent: 25 });
     env.db.prepare('UPDATE students SET settings_json = ? WHERE id = ?').run(JSON.stringify({ dailyGoalMinutes: 5 }), s.studentId);
-    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 5, sessionLimitMinutes: 45 });
+    expect(effectiveSettings(env.ctx, student())).toEqual({ dailyGoalMinutes: 5, sessionLimitMinutes: 45, printedBonusPercent: 25 });
   });
 
   it('uses the family time zone for the day boundary', () => {
