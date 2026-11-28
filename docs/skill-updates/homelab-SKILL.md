@@ -43,7 +43,7 @@ The authoritative port registry lives in the `dev-sop` skill as `ports.md`. The 
 | Heimdall | — | Dashboard |
 | Cloudflared | — | Host networking via TrueNAS app |
 | NetWatch | 8090 | Network diagnostics (outages, Bell vs home network vs DNS); docker compose with host networking (no `-p`; `NETWATCH_PORT`), container `netwatch`, image `ghcr.io/parabyte-ca/netwatch` (signed). Public name `netwatch.moot.es`. See the `netwatch` skill |
-| MathQuest | 8086 | Adaptive Ontario math practice (Gr 5-12), invite-only; docker compose, container `mathquest`, image `ghcr.io/parabyte-ca/mathquest` (signed). Public name `mathquest.moot.es`. v2 in build (2026-11); port 8085 stays flagged as an unknown service |
+| MathQuest | 8086 | Adaptive Ontario math practice (Gr 5-12), invite-only; docker compose, container `mathquest`, image `ghcr.io/parabyte-ca/mathquest` (signed). Public name `mathquest.moot.es`. v2 live, release 3.29.0 (2026-11-28; update with `sudo ./update.sh`); port 8085 stays flagged as an unknown service |
 | MediaMate | 4260 | Media app (downloads, encoding, organising, music, Plex sync); docker compose, container `mediamate` (compose service still `screenmate`), image `ghcr.io/parabyte-ca/mediamate`. Formerly ScreenMate; replaced AutoRrent (8180) and FileSplitter, both archived. See the `mediamate` skill |
 
 ---
