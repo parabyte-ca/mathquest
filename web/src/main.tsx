@@ -18,6 +18,7 @@ import { forgetStudent } from './offlineStore';
 import { rememberReturn, takeReturn } from './returnTo';
 import { Icon } from './icons';
 import { NavMenu } from './NavMenu';
+import { ThemeChoice, applyTheme, themeOf, type Theme } from './ThemeChoice';
 
 const loadAdmin = () => import('./pages/Admin').then((m) => m.Admin);
 const loadProgress = () => import('./pages/Progress').then((m) => m.Progress);
@@ -50,6 +51,12 @@ function App() {
   }, []);
 
   const refresh = async () => setMe(await loadMe());
+  // Light, Dark or System from the menu: shown at once, then saved to the account so every browser they sign in on follows it
+  const chooseTheme = async (v: Theme): Promise<void> => {
+    applyTheme(v);
+    await api('PUT', '/me/defaults', { theme: v });
+    await refresh();
+  };
   // A student whose app opened offline is checked again as soon as the connection is back.
   const online = useOnline();
   useEffect(() => { if (online && me?.kind === 'student' && me.offline) void refresh(); }, [online]);
@@ -91,30 +98,36 @@ function App() {
     return () => { for (const e of events) removeEventListener(e, touch); window.clearInterval(tick); document.removeEventListener('visibilitychange', visible); };
   }, [idleMinutes]);
 
-  if (path === '/app/verify') return <Shell path={path} me={me} signOut={signOut} go={go}><Verify onDone={async () => { await refresh(); go(takeReturn() ?? '/app'); }} go={go} /></Shell>;
+  if (path === '/app/verify') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Verify onDone={async () => { await refresh(); go(takeReturn() ?? '/app'); }} go={go} /></Shell>;
   if (path === '/app/student') {
-    return <Shell path={path} me={me} signOut={signOut} go={go}>{me?.kind === 'student' ? <StudentArea me={me} path="/app/learn" go={go} /> : <StudentLogin onDone={refresh} go={go} />}</Shell>;
+    return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}>{me?.kind === 'student' ? <StudentArea me={me} path="/app/learn" go={go} /> : <StudentLogin onDone={refresh} go={go} />}</Shell>;
   }
-  if (me === undefined) return <Shell path={path} me={me} signOut={signOut} go={go}><p role="status">{t('common.loading')}</p></Shell>;
-  if (me?.kind === 'student') return <Shell path={path} me={me} signOut={signOut} go={go}><StudentArea me={me} path={path} go={go} /></Shell>;
+  if (me === undefined) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><p role="status">{t('common.loading')}</p></Shell>;
+  if (me?.kind === 'student') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><StudentArea me={me} path={path} go={go} /></Shell>;
   // a child whose sign-in has ended goes back to "who is practising?", not to the caregiver's sign-in
-  if (!me && path.startsWith('/app/learn') && childUsedHere()) return <Shell path={path} me={me} signOut={signOut} go={go}><StudentLogin onDone={refresh} go={go} /></Shell>;
+  if (!me && path.startsWith('/app/learn') && childUsedHere()) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><StudentLogin onDone={refresh} go={go} /></Shell>;
   // a printed sheet's QR code scanned while signed out: sign in, and the link brings you straight back
-  if (!me && path === '/app/mark') { rememberReturn(`/app/mark${location.search}`); return <Shell path={path} me={me} signOut={signOut} go={go}><SignIn go={go} note={t('mark.signIn')} /></Shell>; }
-  if (!me) return <Shell path={path} me={me} signOut={signOut} go={go}><SignIn go={go} /></Shell>;
-  if (path === '/app/admin' && me.user.role === 'admin') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadAdmin} props={{ go }} /></Shell>;
-  if (path === '/app/progress') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadProgress} props={{ go }} /></Shell>;
-  if (path === '/app/certificate') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadCertificate} props={{ go }} /></Shell>;
-  if (path === '/app/mark') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadMark} props={{ go }} /></Shell>;
-  if (path === '/app/worksheet') return <Shell path={path} me={me} signOut={signOut} go={go}><Lazy load={loadWorksheet} props={{ go }} /></Shell>;
-  return <Shell path={path} me={me} signOut={signOut} go={go}><Caregiver me={me} go={go} /></Shell>;
+  if (!me && path === '/app/mark') { rememberReturn(`/app/mark${location.search}`); return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><SignIn go={go} note={t('mark.signIn')} /></Shell>; }
+  if (!me) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><SignIn go={go} /></Shell>;
+  if (path === '/app/admin' && me.user.role === 'admin') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadAdmin} props={{ go }} /></Shell>;
+  if (path === '/app/progress') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadProgress} props={{ go }} /></Shell>;
+  if (path === '/app/certificate') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadCertificate} props={{ go }} /></Shell>;
+  if (path === '/app/mark') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadMark} props={{ go }} /></Shell>;
+  if (path === '/app/worksheet') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadWorksheet} props={{ go }} /></Shell>;
+  return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Caregiver me={me} go={go} /></Shell>;
 }
 
-function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void; go: (to: string) => void; children: preact.ComponentChildren }) {
+function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void; go: (to: string) => void; onTheme?: (v: Theme) => void; children: preact.ComponentChildren }) {
   const isAdmin = p.me?.kind === 'user' && p.me.user.role === 'admin';
   // The student side is playful (rounder, brighter); the caregiver side is calmer. Styles hang off this one attribute.
   const side = p.me?.kind === 'student' || p.path.startsWith('/app/student') || p.path.startsWith('/app/learn') ? 'student' : 'caregiver';
   useEffect(() => { document.documentElement.setAttribute('data-side', side); }, [side]);
+  // The caregiver's Light, Dark or System choice (saved to their account) applies to the caregiver and admin pages. The student pages keep their own colours.
+  const theme = p.me?.kind === 'user' ? themeOf(p.me.user.defaults.theme) : null;
+  useEffect(() => {
+    if (side === 'student') document.documentElement.removeAttribute('data-theme');
+    else if (theme) applyTheme(theme);
+  }, [side, theme]);
   return (
     <>
       <a class="skip" href="#main">Skip to content</a>
@@ -122,6 +135,7 @@ function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void
         <a class="brand" href="/app" onClick={(e) => { e.preventDefault(); p.go('/app'); }}><img src="/brand/logo.png" alt="" width="30" height="30" />{t('app.name')}</a>
         <nav aria-label="Main">
           <NavMenu>
+            {theme && p.onTheme && <ThemeChoice value={theme} onChoose={p.onTheme} />}
             {isAdmin && <a href="/app" aria-current={p.path === '/app/admin' ? undefined : 'page'} onClick={(e) => { e.preventDefault(); p.go('/app'); }}>{t('nav.caregiver')}</a>}
             {isAdmin && <a href="/app/admin" aria-current={p.path === '/app/admin' ? 'page' : undefined} onClick={(e) => { e.preventDefault(); p.go('/app/admin'); }}>{t('nav.admin')}</a>}
             <InstallButton />

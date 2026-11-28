@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.31.0] - 2026-11-28
+### Added
+- A Theme choice at the top of the round menu on caregiver and admin pages: Light, Dark or System (the default, which follows the device). It is saved to your account, so it follows you to other devices, and is applied before the page paints, so there is no flash. Student pages keep their own colours.
+
+### Changed
+- A cleaner, flatter look for the caregiver and admin pages: neutral greys, thin borders, no shadows, smaller corners.
+- Button groups line up. On a phone the main button takes a full row, with Export and Delete sharing the next one; on larger screens everything sits on one row with Delete last, set apart at the far end.
+- Sharing, Caregivers and Recent activity are tidy aligned rows with a chevron, and forms use one consistent field style in both themes.
+
+### Notes
+- Both themes were checked for contrast (WCAG AA) and with automated accessibility scans on phone, tablet and desktop.
+
 ## [3.30.0] - 2026-11-28
 ### Added
 - A QR code and a short code at the top of every printed page of a worksheet (the answer key page too). Scanning the QR code with a phone opens that sheet in MathQuest, ready to mark, with the choices first: enter the answers yourself, or take a photo of the finished sheet. If you are signed out, you sign in and come straight back to the sheet.

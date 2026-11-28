@@ -14,7 +14,8 @@ test('a caregiver who was invited sees a one-time welcome that names who shared 
   await page.getByLabel('4-digit PIN').fill('4821');
   await page.getByRole('button', { name: 'Create student' }).click();
   await expect(page.getByText(`@welcomekid_${vp}`)).toBeVisible();
-  await page.getByLabel('Share with another caregiver').fill(`guest-${vp}@e2e.test`);
+  await page.getByText('Share with another caregiver', { exact: true }).first().click();
+  await page.getByLabel('Their email').first().fill(`guest-${vp}@e2e.test`);
   await page.getByRole('combobox', { name: 'Role' }).first().selectOption('co');
   await page.getByRole('button', { name: 'Share', exact: true }).click();
   await expect(page.getByText('Shared.')).toBeVisible();

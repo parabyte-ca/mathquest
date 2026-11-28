@@ -24,6 +24,7 @@ export function adminRoutes(ctx: Ctx): Router {
         sessionLimitMinutes: z.number().int().min(0).max(240).optional(),
         printedBonusPercent: z.number().int().min(0).max(100).optional(), // extra points for right answers on printed sheets
         voice: z.boolean().optional(),
+        theme: z.enum(['system', 'light', 'dark']).optional(), // the caregiver and admin pages: Light, Dark or Follow system
         weeklyEmail: z.boolean().optional(),
         weeklyDay: z.number().int().min(0).max(6).optional(), // 0 = Sunday ... 6 = Saturday
       })
