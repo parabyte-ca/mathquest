@@ -33,6 +33,7 @@ export function Caregiver({ me, go }: { me: Extract<Me, { kind: 'user' }>; go: (
           {students?.map((s) => <StudentRow key={s.id} s={s} onChange={load} go={go} first={students?.[0]?.id === s.id} />)}
         </ul>
       </section>
+      {students && students.length > 0 && <MarkByCode go={go} />}
       <AddStudent onAdded={load} />
       {students && students.length > 0 && <FamilyGoals students={students} go={go} />}
       {students && students.some((s) => s.linkRole === 'owner') && <InviteParent students={students.filter((s) => s.linkRole === 'owner')} />}
@@ -480,6 +481,23 @@ function Welcome() {
         <button type="button" class="go" onClick={() => void done(true)}>{t('welcome.tour')}</button>
         <button type="button" class="secondary" onClick={() => void done(false)}>{t('welcome.gotIt')}</button>
       </div>
+    </section>
+  );
+}
+
+/** For a printed sheet whose QR code will not scan: type the code printed under it. */
+function MarkByCode({ go }: { go: (to: string) => void }) {
+  useLang();
+  const [code, setCode] = useState('');
+  return (
+    <section class="card" aria-labelledby="markcode-title">
+      <h2 id="markcode-title">{t('mark.title')}</h2>
+      <form onSubmit={(e) => { e.preventDefault(); if (code.trim()) go(`/app/mark?c=${encodeURIComponent(code.trim())}`); }}>
+        <p class="muted">{t('mark.help')}</p>
+        <label for="home-sheet-code">{t('mark.code')}</label>
+        <input id="home-sheet-code" autocomplete="off" autocapitalize="characters" spellcheck={false} maxLength={12} value={code} onInput={(e) => setCode((e.target as HTMLInputElement).value)} />
+        <button type="submit" disabled={!code.trim()}>{t('mark.go')}</button>
+      </form>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { Glyph } from '../icons';
 import type { Text } from '../../../shared/items/types';
 import { api } from '../api';
-import { t, useLang } from '../i18n';
+import { getLang, t, useLang } from '../i18n';
 import { tt } from '../MathText';
 
 interface Goal { id: string; title: string; note: string; xpTarget: number; progress: number; reached: boolean; redeemed: boolean; archived: boolean }
@@ -106,6 +106,7 @@ export function Progress({ go }: { go: (to: string) => void }) {
         {d.recentBadges.length > 0 && <p class="muted">{t('progress.badges')} {d.recentBadges.map((b) => (b.name ? tt(b.name) : b.id)).join(', ')}</p>}
       </section>
 
+      <PrintedSheets id={id} go={go} />
       <Goals id={id} goals={d.goals} onChange={load} />
       <Messages id={id} />
       <WorksheetBuilder id={id} grade={d.student.grade} go={go} />
@@ -267,6 +268,35 @@ function WorksheetBuilder({ id, grade, go }: { id: string; grade: number; go: (t
         <input id="ws-count" type="number" min={4} max={30} value={count} onInput={(e) => setCount(Number((e.target as HTMLInputElement).value))} />
         <button type="submit" disabled={topics.length === 0}>{t('ws.open')}</button>
       </form>
+    </section>
+  );
+}
+
+interface Printed { code: string; focus: string[]; tier: string; count: number; seed: number; printedAt: number }
+
+/** Printed sheets that are waiting to be marked, so one can be found without the paper. */
+function PrintedSheets({ id, go }: { id: string; go: (to: string) => void }) {
+  useLang();
+  const [sheets, setSheets] = useState<Printed[] | null>(null);
+  const load = async () => { const r = await api<{ sheets: Printed[] }>('GET', `/students/${id}/worksheets`); if (r.ok) setSheets(r.data.sheets); };
+  useEffect(() => { void load(); }, [id]);
+  if (sheets === null) return null;
+  const topics = (s: Printed): string => s.focus.join(', ');
+  return (
+    <section class="card" aria-labelledby="printed-title">
+      <h2 id="printed-title">{t('printed.title')}</h2>
+      {sheets.length === 0 ? <p class="muted">{t('printed.none')}</p> : <p class="muted small">{t('printed.help')}</p>}
+      <ul class="plain">
+        {sheets.map((s) => (
+          <li class="goal" key={s.code}>
+            <strong>{topics(s)}</strong> <span class="muted small">{t('printed.line', { code: s.code, count: s.count, date: new Date(s.printedAt).toLocaleDateString(getLang()) })}</span>
+            <div class="row-actions">
+              <button type="button" aria-label={t('printed.markAria', { topics: topics(s), code: s.code })} onClick={() => go(`/app/worksheet?student=${id}&focus=${encodeURIComponent(s.focus.join(','))}&tier=${s.tier}&count=${s.count}&seed=${s.seed}&mark=1`)}>{t('printed.mark')}</button>
+              <button type="button" class="secondary small" aria-label={t('printed.putAwayAria', { topics: topics(s), code: s.code })} onClick={async () => { await api('DELETE', `/students/${id}/worksheets/${encodeURIComponent(s.code)}`); void load(); }}>{t('printed.putAway')}</button>
+            </div>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api';
 import { t, useLang } from '../i18n';
 
-export function SignIn({ go }: { go: (to: string) => void }) {
+export function SignIn({ go, note }: { go: (to: string) => void; note?: string }) {
   useLang();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'limited' | 'error'>('idle');
@@ -17,6 +17,7 @@ export function SignIn({ go }: { go: (to: string) => void }) {
   return (
     <section class="card narrow">
       <h1>{t('signin.title')}</h1>
+      {note && <p class="note" role="status">{note}</p>}
       <p>{t('signin.intro')}</p>
       <form onSubmit={submit}>
         <label for="email">{t('signin.email')}</label>

@@ -443,7 +443,7 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
     throw new Error(`"Make worksheet" could not be clicked: ${where}\n${(e as Error).message.slice(0, 300)}`);
   }
   await expect(parent.getByRole('heading', { name: 'Your worksheet is ready' })).toBeVisible();
-  await expect(parent.locator('.sheet ol.qs > li')).toHaveCount(10);
+  await expect(parent.locator('.sheet tr.q')).toHaveCount(10);
   await expect(parent.locator('article.sheet')).toHaveCSS('position', 'static'); // not the menu's floating sheet
   await expect(parent.getByRole('heading', { name: 'Answer key' })).toBeVisible();
   await scanOf(parent, 'worksheet');
@@ -453,6 +453,39 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await parent.emulateMedia({ media: 'screen' });
   await parent.getByLabel('Include the answer key').uncheck();
   await expect(parent.getByRole('heading', { name: 'Answer key' })).toHaveCount(0);
+
+  // the QR code and the short code at the top of the sheet lead back to it, and are on the printed page too
+  const link = (await parent.locator('svg.qr').getAttribute('data-link'))!;
+  expect(link).toMatch(/\/app\/mark\?c=[A-HJ-NP-Z2-9]{8}$/);
+  await expect(parent.locator('.qrnum')).toHaveText(/^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+  const sheetCode = (await parent.locator('.qrnum').innerText()).trim();
+  await parent.emulateMedia({ media: 'print' });
+  await expect(parent.locator('svg.qr')).toBeVisible();
+  await expect(parent.getByText('Scan to mark this sheet')).toBeVisible();
+  await parent.emulateMedia({ media: 'screen' });
+  await parent.getByRole('button', { name: 'Print' }).click(); // the print dialog does not open in the test browser; the page still notes that the sheet was printed
+  await parent.goto(`/app/progress?student=${studentId(username)}`);
+  await expect(parent.getByRole('heading', { name: 'Printed sheets waiting to be marked' })).toBeVisible();
+  await expect(parent.getByText(`Code ${sheetCode}`)).toBeVisible();
+  await scanOf(parent, 'printed sheets list');
+  // scanning the code takes you to that sheet, ready to mark, with the marking choices first
+  await parent.goto(link);
+  await expect(parent.getByRole('heading', { name: 'Mark this sheet' })).toBeVisible();
+  const markY = (await parent.getByRole('heading', { name: 'Mark this sheet' }).boundingBox())!.y;
+  const printY = (await parent.getByRole('heading', { name: 'Your worksheet is ready' }).boundingBox())!.y;
+  expect(markY).toBeLessThan(printY); // marking comes first when you arrive by scanning, in the page's own order so the keyboard follows it
+  await expect(parent.getByRole('button', { name: 'Enter answers' })).toBeVisible();
+  await expect(parent.locator('.qrnum')).toHaveText(sheetCode);
+  // and the home page has a box for typing the code when the camera will not read it
+  await parent.goto('/app');
+  await parent.getByLabel('Code on the sheet').fill(sheetCode.toLowerCase().replace('-', ' '));
+  await parent.getByRole('button', { name: 'Open the sheet' }).click();
+  await expect(parent.getByRole('heading', { name: 'Mark this sheet' })).toBeVisible();
+  await expect(parent.locator('.qrnum')).toHaveText(sheetCode);
+  await parent.goto('/app/mark?c=ABCD-EFGH');
+  await expect(parent.getByText(/did not match a sheet of yours/)).toBeVisible();
+  await parent.goto(link);
+  await expect(parent.getByRole('heading', { name: 'Mark this sheet' })).toBeVisible();
 
   // the same sheet answered on screen and marked: the app checks the answers and adds the points once
   // reading the answers from a photo: the reader only copies what is written, the caregiver checks it, and then the sheet is marked

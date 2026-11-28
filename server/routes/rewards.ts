@@ -7,7 +7,7 @@ import { access } from './students.js';
 import { listMessages, markMessageRead, sendMessage, setGoalNote, archiveFamilyGoal, archiveGoal, createFamilyGoal, createGoal, listFamilyGoals, listGoals, localDay, redeemFamilyGoal, redeemGoal, RewardError, summary } from '../rewards/service.js';
 import { dashboard } from '../rewards/dashboard.js';
 import { effectiveSettings } from '../rewards/service.js';
-import { buildWorksheet, markedSheet, markWorksheet, MAX_TOPICS, WorksheetError } from '../worksheet.js';
+import { buildWorksheet, markedSheet, markWorksheet, MAX_TOPICS, printedSheets, readCode, sheetCode, showCode, WorksheetError } from '../worksheet.js';
 import { AiError, photoAvailable } from '../ai/anthropic.js';
 import { readSheetPhoto, validImage } from '../ai/photo.js';
 
@@ -67,9 +67,37 @@ export function rewardRoutes(ctx: Ctx): Router {
       student: { displayName: a.student.display_name, grade: a.student.grade, language: a.student.language }, focus: q.data.focus.join(', '), topic: topics.map((x) => x.text).filter(Boolean).join(' · '), topics, tier: q.data.tier, seed, count: q.data.count,
       marked: marked ? { answered: marked.answered, correct: marked.correct, total: marked.total, xp: marked.xp } : null,
       photo: photoAvailable(ctx),
+      code: showCode(sheetCode(ctx, a.student.id, me(req).id, { focus: q.data.focus, tier: q.data.tier === 'mixed' ? 'mixed' : Number(q.data.tier), count: q.data.count, seed })),
       printedBonusPercent: effectiveSettings(ctx, a.student).printedBonusPercent,
       items: items.map(({ ref: _ref, ...it }) => it),
     });
+  });
+
+  // The sheet has gone to the printer: from now on it is on the list of printed sheets waiting to be marked.
+  r.post('/students/:id/worksheet/printed', (req, res) => {
+    const a = access(ctx, me(req), req.params.id!);
+    if (!a) return void res.status(404).json({ error: 'not_found' });
+    const body = z.object({ code: z.string().max(20) }).safeParse(req.body);
+    const code = body.success ? readCode(body.data.code) : null;
+    if (!code) return void res.status(400).json({ error: 'invalid_request' });
+    const r2 = ctx.db.prepare('UPDATE worksheet_sheet SET printed_at = COALESCE(printed_at, ?) WHERE code = ? AND student_id = ?').run(ctx.now(), code, a.student.id);
+    if (r2.changes !== 1) return void res.status(404).json({ error: 'not_found' });
+    res.json({ ok: true });
+  });
+
+  // Printed sheets that are still waiting to be marked.
+  r.get('/students/:id/worksheets', (req, res) => {
+    const a = access(ctx, me(req), req.params.id!);
+    if (!a) return void res.status(404).json({ error: 'not_found' });
+    res.json({ sheets: printedSheets(ctx, a.student.id).map((s) => ({ code: showCode(s.code), focus: s.focus.split(','), tier: s.tier, count: s.count, seed: s.seed, printedAt: s.printed_at })) });
+  });
+  r.delete('/students/:id/worksheets/:code', (req, res) => {
+    const a = access(ctx, me(req), req.params.id!);
+    if (!a) return void res.status(404).json({ error: 'not_found' });
+    const code = readCode(req.params.code ?? '');
+    const r2 = code ? ctx.db.prepare('UPDATE worksheet_sheet SET dismissed_at = COALESCE(dismissed_at, ?) WHERE code = ? AND student_id = ?').run(ctx.now(), code, a.student.id) : { changes: 0 };
+    if (r2.changes !== 1) return void res.status(404).json({ error: 'not_found' });
+    res.json({ ok: true });
   });
 
   // Read the answers from a photo of the sheet. The reader only copies what was written; nothing is marked here, and the photo is not kept.
@@ -126,6 +154,18 @@ export function rewardRoutes(ctx: Ctx): Router {
       if (e instanceof WorksheetError) return void res.status(e.status).json({ error: e.code });
       throw e;
     }
+  });
+
+  // The code on a printed sheet leads back to it: which student, and which sheet. Only that student's own caregivers get an answer.
+  r.get('/worksheets/:code', requireUser(), (req, res) => {
+    if (!ctx.limits.sheetCode.take(me(req).id)) return void res.status(429).json({ error: 'too_many_requests' });
+    const code = readCode(req.params.code ?? '');
+    const row = code ? (ctx.db.prepare('SELECT student_id, focus, tier, count, seed FROM worksheet_sheet WHERE code = ?').get(code) as { student_id: string; focus: string; tier: string; count: number; seed: number } | undefined) : undefined;
+    const a = row ? access(ctx, me(req), row.student_id) : null;
+    if (!row || !a) return void res.status(404).json({ error: 'not_found' });
+    const input = { focus: row.focus.split(','), tier: row.tier === 'mixed' ? ('mixed' as const) : Number(row.tier), count: row.count, seed: row.seed };
+    const marked = markedSheet(ctx, a.student.id, input);
+    res.json({ studentId: a.student.id, studentName: a.student.display_name, focus: input.focus, tier: row.tier, count: row.count, seed: row.seed, marked: marked ? { answered: marked.answered, correct: marked.correct, total: marked.total } : null });
   });
 
   r.get('/students/:id/goals', (req, res) => {

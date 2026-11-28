@@ -1,4 +1,5 @@
 import type { Ctx, StudentRow } from './context.js';
+import { randomBytes } from 'node:crypto';
 import { newId } from './db.js';
 import { isGiven } from '../shared/check.js';
 import { XP_WORKSHEET_FINISH } from '../shared/rewards.js';
@@ -149,4 +150,48 @@ export function markWorksheet(ctx: Ctx, student: StudentRow, input: WorksheetInp
     ctx.db.prepare('INSERT INTO worksheet_marked (student_id, sheet, marked_at, total, answered, correct, xp) VALUES (?,?,?,?,?,?,?)').run(student.id, sheetName(input), ctx.now(), out.total, out.answered, out.correct, out.xp);
   })();
   return out;
+}
+
+// ── the code printed on a sheet ──────────────────────────────────────────────────────
+
+/** Letters and digits that cannot be mistaken for one another (no I, O, 0 or 1). */
+const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const randomCode = (): string => Array.from(randomBytes(8), (b) => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
+export const showCode = (code: string): string => `${code.slice(0, 4)}-${code.slice(4)}`;
+/** What a person typed or a scanner read, as a stored code: capitals, without the dash or spaces. Null when it cannot be a code (the alphabet has no look-alike letters to mix up). */
+export function readCode(raw: string): string | null {
+  const c = raw.toUpperCase().replace(/[\s-]/g, '');
+  return c.length === 8 && [...c].every((ch) => CODE_ALPHABET.includes(ch)) ? c : null;
+}
+
+export interface SheetRow { code: string; student_id: string; focus: string; tier: string; count: number; seed: number; printed_at: number | null; created_at: number }
+
+/** The code for this sheet for this student, made the first time the sheet is opened and the same every time after. */
+export function sheetCode(ctx: Ctx, studentId: string, userId: string, input: WorksheetInput): string {
+  const sheet = sheetName(input);
+  const have = ctx.db.prepare('SELECT code FROM worksheet_sheet WHERE student_id = ? AND sheet = ?').get(studentId, sheet) as { code: string } | undefined;
+  if (have) return have.code;
+  for (let tries = 0; tries < 20; tries++) {
+    const code = randomCode();
+    const r = ctx.db
+      .prepare('INSERT OR IGNORE INTO worksheet_sheet (code, student_id, sheet, focus, tier, count, seed, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?)')
+      .run(code, studentId, sheet, [...new Set(Array.isArray(input.focus) ? input.focus : [input.focus])].join(','), String(input.tier), input.count, input.seed, userId, ctx.now());
+    if (r.changes === 1) return code;
+    const again = ctx.db.prepare('SELECT code FROM worksheet_sheet WHERE student_id = ? AND sheet = ?').get(studentId, sheet) as { code: string } | undefined;
+    if (again) return again.code;
+  }
+  throw new WorksheetError('no_code', 500);
+}
+
+export const PRINTED_LIST_DAYS = 60;
+/** Printed sheets that have not been marked or put away, newest first. */
+export function printedSheets(ctx: Ctx, studentId: string): SheetRow[] {
+  return ctx.db
+    .prepare(
+      `SELECT s.code, s.student_id, s.focus, s.tier, s.count, s.seed, s.printed_at, s.created_at FROM worksheet_sheet s
+        WHERE s.student_id = ? AND s.printed_at IS NOT NULL AND s.printed_at > ? AND s.dismissed_at IS NULL
+          AND NOT EXISTS (SELECT 1 FROM worksheet_marked m WHERE m.student_id = s.student_id AND m.sheet = s.sheet)
+        ORDER BY s.printed_at DESC LIMIT 20`,
+    )
+    .all(studentId, ctx.now() - PRINTED_LIST_DAYS * 86_400_000) as SheetRow[];
 }
