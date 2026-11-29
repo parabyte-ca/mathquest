@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.29.0 (updated 28 November 2026).
+Current as of 3.32.0 (updated 29 November 2026).
 
 ## Modules
 
@@ -65,6 +65,10 @@ Admin-only. Prompts carry skill ids, grade and tier, never student data. Drafts 
 ## Front end and look
 
 Preact, Vite, TypeScript, a strict CSP (images from `self` and `data:` only; nothing from third parties). The look is the soft theme: rewards strip as a floating pill, one round menu button (`NavMenu`, class `navsheet`; keep class names unique, the worksheet's `.sheet` once collided with the menu's), soft elevation, no outlines. `html[data-side]` separates the student and caregiver looks; tokens come from the palette as CSS variables. Disclosure headings (`summary`) are at least 44 px tall. Money is written with `f.D(amount)` in generators (the TeX macro `\dollar`, "$45.50" in English and "45,50 $" in French), never a literal `$`, which starts maths.
+
+## Walkthroughs and the Help page
+
+`shared/guide.ts` holds `GUIDE_VERSION`, the Help topic lists and the "what is new" items. Tours (`web/src/tour.tsx`, steps in `TOURS`) stay at about eight steps; detail goes on the Help page (`web/src/pages/Help.tsx`, `/app/help`, from the round menu). Text is in the locale files: `tour.<kind>.<step>.title|body`, `help.<kind>.<topic>.title|body`, `help.new.<kind>.<item>`, `whatsnew.*`. Students in Grade 5 and below read the `.y` version of a key when it exists (`gt()` in `web/src/guide.ts`). Completing a tour also records `whatsnew-<GUIDE_VERSION>` in `tour_seen`; people who finished earlier see a one-time banner until they dismiss it or open the news. Any release that adds or changes a feature updates these and bumps `GUIDE_VERSION`.
 
 ## Testing map
 

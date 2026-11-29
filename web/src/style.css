@@ -509,3 +509,8 @@ details.rowdisc > :not(summary), details.household > :not(summary) { padding-bot
 .navsheet .themeseg button + button { border-left: 1px solid var(--line); }
 .navsheet .themeseg button.on { background: var(--brand); color: var(--brand-text); }
 .navsheet .themeseg button:not(.on):hover { background: var(--soft); }
+
+/* Help page and the "what is new" offer */
+.whatsnew { margin-bottom: 1rem; }
+.help ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.help details.rowdisc p { margin: .25rem 0 .75rem; }

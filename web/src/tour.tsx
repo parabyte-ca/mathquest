@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { api, type Me } from './api';
 import { t, useLang } from './i18n';
+import { gt, isYounger } from './guide';
+import { whatsNewTour } from '../../shared/guide';
 
 export type TourKind = 'caregiver' | 'student';
 export interface TourStep { id: string; target?: string }
@@ -11,10 +13,11 @@ export const TOURS: Record<TourKind, TourStep[]> = {
     { id: 'welcome' },
     { id: 'add', target: '[data-tour="add-student"]' },
     { id: 'devices', target: '[data-tour="devices"]' },
-    { id: 'defaults', target: '[data-tour="defaults"]' },
     { id: 'progress', target: '[data-tour="progress"]' },
+    { id: 'goals' },
+    { id: 'worksheets' },
     { id: 'share', target: '[data-tour="share"]' },
-    { id: 'data' },
+    { id: 'theme' },
   ],
   student: [
     { id: 'welcome' },
@@ -45,11 +48,12 @@ const kindOf = (me: Me | null | undefined): TourKind | null => (me ? (me.kind ==
 /** The start page of each kind of person: where the tour appears by itself the first time. */
 const isHome = (me: Me, path: string): boolean => (me.kind === 'student' ? !path.startsWith('/app/learn/') : path === '/app');
 
-export function TourHost({ me, path }: { me: Me | null | undefined; path: string }) {
+export function TourHost({ me, path, go }: { me: Me | null | undefined; path: string; go: (to: string) => void }) {
   useLang();
   const a = useActive();
   const kind = kindOf(me);
   const asked = useRef<string>('');
+  const [news, setNews] = useState(false);
 
   // First run: show the tour once, on the person's start page, unless they have finished or skipped it before.
   useEffect(() => {
@@ -58,18 +62,36 @@ export function TourHost({ me, path }: { me: Me | null | undefined; path: string
     if (asked.current === who) return;
     asked.current = who;
     void api<{ done: string[]; welcomePending?: boolean }>('GET', '/tours').then((r) => {
-      if (r.ok && !r.data.done.includes(kind) && !r.data.welcomePending && !active) startTour(kind, false);
+      if (!r.ok) return;
+      if (!r.data.done.includes(kind) && !r.data.welcomePending && !active) startTour(kind, false);
+      // Someone who finished the tour before the newest features existed is told about them once.
+      else if (r.data.done.includes(kind) && !r.data.done.includes(whatsNewTour()) && !r.data.welcomePending) setNews(true);
     });
   }, [me, path]);
 
   // A different person signing in on this page must not inherit a tour that was open.
   useEffect(() => { if (!me && active) set(null); }, [me]);
 
+  useEffect(() => { if (!me) setNews(false); }, [me]);
+  if (!a && news && me && kind && isHome(me, path)) {
+    const y = isYounger(me);
+    const dismiss = (): void => { setNews(false); void api('POST', `/tours/${whatsNewTour()}/complete`, {}); };
+    return (
+      <section class="whatsnew card" role="region" aria-label={t('whatsnew.title')}>
+        <h2>{t('whatsnew.title')}</h2>
+        <p>{gt(`whatsnew.${kind}.body`, y)}</p>
+        <div class="btnrow">
+          <button type="button" onClick={() => { setNews(false); go('/app/help?new=1'); }}>{t('whatsnew.see')}</button>
+          <button type="button" class="secondary" onClick={dismiss}>{t('whatsnew.dismiss')}</button>
+        </div>
+      </section>
+    );
+  }
   if (!a || !kind || a.kind !== kind) return null;
-  return <TourCard key={a.kind} a={a} />;
+  return <TourCard key={a.kind} a={a} younger={isYounger(me)} />;
 }
 
-function TourCard({ a }: { a: Active }) {
+function TourCard({ a, younger }: { a: Active; younger: boolean }) {
   const steps = TOURS[a.kind];
   const [i, setI] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -92,7 +114,7 @@ function TourCard({ a }: { a: Active }) {
   useEffect(() => { if (a.focus) heading.current?.focus(); }, []);
 
   const finish = async () => { set(null); await api('POST', `/tours/${a.kind}/complete`, {}); };
-  const text = (k: string): string => t(`tour.${a.kind}.${step.id}.${k}`);
+  const text = (k: string): string => gt(`tour.${a.kind}.${step.id}.${k}`, younger);
 
   return (
     <section class="tour" role="region" aria-label={t('tour.label')} onKeyDown={(e) => { if (e.key === 'Escape') void finish(); }}>

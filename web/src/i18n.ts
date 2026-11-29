@@ -29,6 +29,9 @@ setLang(lang);
 
 export const getLang = (): Lang => lang;
 
+/** True when the English pack has this key (the wording that comes in a younger and an older version asks first). */
+export const hasKey = (key: string): boolean => key in packs.en;
+
 export function t(key: string, vars: Record<string, string | number> = {}): string {
   const s = packs[lang][key] ?? packs.en[key] ?? key;
   return s.replace(/\{(\w+)\}/g, (_m, k: string) => String(vars[k] ?? ''));
