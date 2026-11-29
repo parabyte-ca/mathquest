@@ -27,7 +27,7 @@ The owner wants another parent to help test the app, so household and family acc
 | 13 | shipped 3.31.0 | Tidy the admin and caregiver pages: clean, aligned, a little more professional than before (not as playful as the student pages), and a Light, Dark or Follow system setting. | M |
 | 15 | 3.32.0 (in build) | Revisit the walkthroughs: a Help page for caregivers and students, younger and older wording for students, a one-time "What is new" offer, and tours covering printed worksheets, goals and messages, shared devices and the theme. | M |
 | 16 | proposed (needs a design decision) | Use the app alongside a printed worksheet: the student works on paper and uses the app's scratchpad and Help for that sheet, with the app linked to the sheet. | M |
-| 14 | proposed 3.33.0 | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
+| 14 | 3.33.0 (in build) | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
 
 Another parent can already test today without any of this: the admin invites their email from the Admin page, they sign in and add their own children, and the household isolation in 3.12.0 keeps their family apart from every other.
 

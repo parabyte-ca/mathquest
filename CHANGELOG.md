@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.33.0] - 2026-11-29
+### Added
+- An Erase button on the student scratchpad, beside a new Pen button (the one that is on is filled in and named, and the page announces "Erase on" and "Erase off"). With Erase on, a small ring about 12 px wide follows the pen or finger and rubs out only the part of a line it passes over; the rest of the line stays.
+- Undo now brings back erased parts as well as drawn lines (one rub is one Undo), and Clear can be undone too.
+
+### Notes
+- The scratchpad still never leaves the device and is never graded. The tour and Help text did not need to change.
+
 ## [3.32.0] - 2026-11-29
 ### Added
 - A Help page in the round menu for caregivers and students, with every feature in short topics: getting started, devices and shared devices, progress, goals, messages and family goals, printed worksheets and marking, defaults, sharing, theme and language, offline practice, and your data. Students get the same topics in their own words.
