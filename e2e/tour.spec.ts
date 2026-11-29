@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { noHorizontalScroll, openMenu, pageProblems, signInCaregiver, studentOnNewDevice } from './helpers';
+import { db, noHorizontalScroll, openMenu, pageProblems, signInCaregiver, studentOnNewDevice } from './helpers';
 
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'];
 const scan = async (page: Page, label: string) => {
@@ -12,7 +12,7 @@ test('the caregiver tour appears once, can be stepped through, skipped and repla
   await signInCaregiver(page, `tour-${info.project.name}@e2e.test`);
   const tour = page.getByRole('region', { name: 'Quick tour' });
   await expect(tour).toBeVisible();
-  await expect(tour.locator('.eyebrow')).toContainText('Step 1 of 7');
+  await expect(tour.locator('.eyebrow')).toContainText('Step 1 of 8');
   await scan(page, 'caregiver tour, first step');
 
   // step through: each step has its own title; steps with a target highlight it
@@ -26,8 +26,8 @@ test('the caregiver tour appears once, can be stepped through, skipped and repla
   await expect(page.locator('#tour-title')).toHaveText('Approve their device');
   await expect(page.locator('[data-tour="devices"].tour-target')).toBeVisible();
   await noHorizontalScroll(page);
-  for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.locator('#tour-title')).toHaveText('Your data');
+  for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
+  await expect(page.locator('#tour-title')).toHaveText('Light, Dark or System');
   await page.getByRole('button', { name: 'Done' }).click();
   await expect(page.locator('.tour')).toHaveCount(0);
   await expect(page.locator('.tour-target')).toHaveCount(0);
@@ -40,6 +40,8 @@ test('the caregiver tour appears once, can be stepped through, skipped and repla
   // replay from Help: focus moves to the tour, Escape closes it
   await openMenu(page);
   await page.getByRole('button', { name: 'Help' }).click();
+  await expect(page.getByRole('heading', { name: 'Help', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Take the quick tour' }).click();
   await expect(page.locator('#tour-title')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.locator('.tour')).toHaveCount(0);
@@ -65,6 +67,7 @@ test('the student tour appears on the first visit, is skippable, and is remember
   await expect(kid.locator('.tour')).toHaveCount(0);
   await openMenu(kid);
   await kid.getByRole('button', { name: 'Help' }).click();
+  await kid.getByRole('button', { name: 'Take the quick tour' }).click();
   await expect(kid.locator('#tour-title')).toBeFocused();
   for (let i = 0; i < 7; i++) await kid.getByRole('button', { name: 'Next' }).click();
   await expect(kid.locator('#tour-title')).toHaveText('Earn XP');
@@ -74,9 +77,55 @@ test('the student tour appears on the first visit, is skippable, and is remember
 
   // the French tour is complete too
   await openMenu(kid);
-  await kid.getByRole('button', { name: 'Aide' }).or(kid.getByRole('button', { name: 'Help' })).click();
+  await kid.getByRole('button', { name: 'Help' }).click();
+  await kid.getByRole('button', { name: 'Take the quick tour' }).click();
   await openMenu(kid);
   await kid.getByRole('button', { name: 'Français' }).click();
   await expect(kid.locator('#tour-title')).toHaveText('Bienvenue !');
   await expect(kid.locator('.tour .eyebrow')).toContainText('Étape 1 sur 8');
+});
+
+test('the Help page explains everything in short topics, in the younger or older wording, and what is new is offered once', async ({ page, browser, baseURL }, info) => {
+  test.setTimeout(240_000);
+  const vp = info.project.name;
+  const tag = Math.floor(Date.now() / 1000).toString(36);
+  await signInCaregiver(page, `help-${vp}@e2e.test`);
+  // a caregiver who finished the tour before the news existed is offered it once, and not again after dismissing
+  const d = db();
+  d.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-1' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
+  d.close();
+  await page.reload();
+  const news = page.getByRole('region', { name: 'What is new in MathQuest' });
+  await expect(news).toBeVisible();
+  await scan(page, 'what is new banner');
+  await news.getByRole('button', { name: 'Not now' }).click();
+  await expect(news).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Your students', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'What is new in MathQuest' })).toHaveCount(0);
+
+  // the Help page
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Help' }).click();
+  await expect(page.getByRole('heading', { name: 'Help', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'What is new' })).toBeVisible();
+  await page.getByText('Printed worksheets and marking', { exact: true }).click();
+  await expect(page.getByText('Every page carries a QR code and a short code')).toBeVisible();
+  await scan(page, 'caregiver help');
+  await noHorizontalScroll(page);
+
+  // students: younger wording for Grade 5 and below, older wording above
+  await page.goto('/app');
+  const young = await studentOnNewDevice(browser, baseURL!, page, { username: `hy_${vp[0]}_${tag}`, grade: 5 });
+  await openMenu(young);
+  await young.getByRole('button', { name: 'Help' }).click();
+  await young.getByText('Practising', { exact: true }).click();
+  await expect(young.getByText('Pick a topic and press Start practice. The questions change to fit you.')).toBeVisible();
+  await scan(young, 'student help, younger');
+  await noHorizontalScroll(young);
+  const older = await studentOnNewDevice(browser, baseURL!, page, { username: `ho_${vp[0]}_${tag}`, grade: 8 });
+  await openMenu(older);
+  await older.getByRole('button', { name: 'Help' }).click();
+  await older.getByText('Practising', { exact: true }).click();
+  await expect(older.getByText(/Questions get a little harder as you get them right/)).toBeVisible();
 });

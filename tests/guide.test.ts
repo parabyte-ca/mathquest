@@ -1,0 +1,60 @@
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { GUIDE_VERSION, HELP_TOPICS, WHATS_NEW, YOUNGER_MAX_GRADE, isWhatsNewTour, whatsNewTour } from '../shared/guide.js';
+
+const E = JSON.parse(readFileSync('web/src/locales/en.json', 'utf8')) as Record<string, string>;
+const F = JSON.parse(readFileSync('web/src/locales/fr.json', 'utf8')) as Record<string, string>;
+const tourSteps = (kind: string): string[] => {
+  const src = readFileSync('web/src/tour.tsx', 'utf8');
+  const block = src.split(`${kind}: [`)[1]!.split('\n  ],')[0]!;
+  return [...block.matchAll(/id: '([a-z]+)'/g)].map((m) => m[1]!);
+};
+const same = (key: string): boolean => E[key] === F[key];
+
+describe('walkthroughs and Help page', () => {
+  it('every tour step has a title and a body in both languages', () => {
+    for (const kind of ['caregiver', 'student']) {
+      const steps = tourSteps(kind);
+      expect(steps.length, kind).toBeGreaterThanOrEqual(6);
+      expect(steps.length, 'a tour stays short; the Help page holds the detail').toBeLessThanOrEqual(9);
+      for (const id of steps) for (const f of ['title', 'body']) for (const pack of [E, F]) expect(pack[`tour.${kind}.${id}.${f}`], `tour.${kind}.${id}.${f}`).toBeTruthy();
+    }
+  });
+
+  it('every Help topic and every "what is new" item has text in both languages, and students have a younger version of each', () => {
+    for (const kind of ['caregiver', 'student'] as const) {
+      for (const id of HELP_TOPICS[kind]) {
+        for (const pack of [E, F]) {
+          expect(pack[`help.${kind}.${id}.title`], `${kind}.${id} title`).toBeTruthy();
+          expect(pack[`help.${kind}.${id}.body`], `${kind}.${id} body`).toBeTruthy();
+          if (kind === 'student') expect(pack[`help.student.${id}.body.y`], `${id} younger`).toBeTruthy();
+        }
+      }
+      for (const id of WHATS_NEW[kind]) for (const pack of [E, F]) {
+        expect(pack[`help.new.${kind}.${id}`], `new ${kind}.${id}`).toBeTruthy();
+        if (kind === 'student') expect(pack[`help.new.student.${id}.y`], `new younger ${id}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('younger wording is in French as well, and differs from the older wording', () => {
+    for (const k of Object.keys(E).filter((k) => k.endsWith('.y'))) {
+      expect(F[k], k).toBeTruthy();
+      expect(E[k], k).not.toBe(E[k.slice(0, -2)]);
+      expect(same(k), `${k} must be translated`).toBe(false);
+    }
+  });
+
+  it('knows the shape of the news tour and who counts as younger', () => {
+    expect(whatsNewTour()).toBe(`whatsnew-${GUIDE_VERSION}`);
+    expect(isWhatsNewTour('whatsnew-1')).toBe(true);
+    expect(isWhatsNewTour('whatsnew-')).toBe(false);
+    expect(isWhatsNewTour('student')).toBe(false);
+    expect(YOUNGER_MAX_GRADE).toBe(5);
+  });
+
+  it('the tours mention the features people most need to find', () => {
+    const text = JSON.stringify(E);
+    for (const phrase of ['QR code', 'family goal', 'Light, Dark or System', 'Switch student', 'printed sheet']) expect(text, phrase).toContain(phrase);
+  });
+});

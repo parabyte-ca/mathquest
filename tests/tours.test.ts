@@ -12,14 +12,14 @@ describe('first-run walkthroughs', () => {
     expect(await done(cg)).toEqual({ done: [], available: ['caregiver'] });
     await cg.agent.post('/api/tours/caregiver/complete').set('x-csrf-token', cg.csrf).expect(200);
     await cg.agent.post('/api/tours/caregiver/complete').set('x-csrf-token', cg.csrf).expect(200);
-    expect((await done(cg)).done).toEqual(['caregiver']);
+    expect((await done(cg)).done).toEqual(['caregiver', 'whatsnew-1']);
     // a different caregiver is unaffected
     addUser(env, 'other@x.ca');
     const other = await signIn(env, 'other@x.ca');
     expect((await done(other)).done).toEqual([]);
     // and it follows the person to a new session (another device)
     const again = await signIn(env, 'cg@x.ca');
-    expect((await done(again)).done).toEqual(['caregiver']);
+    expect((await done(again)).done).toEqual(['caregiver', 'whatsnew-1']);
   });
 
   it('gives students their own tour and keeps the two kinds apart', async () => {
@@ -28,12 +28,28 @@ describe('first-run walkthroughs', () => {
     expect(await done(s)).toEqual({ done: [], available: ['student'] });
     await s.agent.post('/api/tours/caregiver/complete').set('x-csrf-token', s.csrf).expect(404); // not theirs
     await s.agent.post('/api/tours/student/complete').set('x-csrf-token', s.csrf).expect(200);
-    expect((await done(s)).done).toEqual(['student']);
+    expect((await done(s)).done).toEqual(['student', 'whatsnew-1']);
     addUser(env, 'cg2@x.ca');
     const cg = await signIn(env, 'cg2@x.ca');
     await cg.agent.post('/api/tours/student/complete').set('x-csrf-token', cg.csrf).expect(404);
     await cg.agent.post('/api/tours/anything/complete').set('x-csrf-token', cg.csrf).expect(404);
     await cg.agent.post('/api/tours/..%2Fadmin/complete').set('x-csrf-token', cg.csrf).expect(404);
+  });
+
+  it('offers what is new once: finishing the whole tour counts, and an older tour does not, until the person dismisses it', async () => {
+    const env = makeEnv();
+    addUser(env, 'old@x.ca');
+    const cg = await signIn(env, 'old@x.ca');
+    // someone who finished the tour before the news existed has no "whatsnew" record yet
+    env.db.prepare("INSERT INTO tour_seen (subject_kind, subject_id, tour, seen_at) SELECT 'user', id, 'caregiver', 1 FROM users WHERE email = 'old@x.ca'").run();
+    expect((await done(cg)).done).toEqual(['caregiver']);
+    await cg.agent.post('/api/tours/whatsnew-1/complete').set('x-csrf-token', cg.csrf).expect(200);
+    expect((await done(cg)).done.sort()).toEqual(['caregiver', 'whatsnew-1']);
+    // only that shape of name is accepted, for either kind
+    await cg.agent.post('/api/tours/whatsnew-x/complete').set('x-csrf-token', cg.csrf).expect(404);
+    await cg.agent.post('/api/tours/whatsnew-1234/complete').set('x-csrf-token', cg.csrf).expect(404);
+    const s = await makeStudent(env);
+    await s.agent.post('/api/tours/whatsnew-1/complete').set('x-csrf-token', s.csrf).expect(200);
   });
 
   it('needs a sign-in and a CSRF token', async () => {

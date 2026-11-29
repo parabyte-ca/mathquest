@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.32.0] - 2026-11-29
+### Added
+- A Help page in the round menu for caregivers and students, with every feature in short topics: getting started, devices and shared devices, progress, goals, messages and family goals, printed worksheets and marking, defaults, sharing, theme and language, offline practice, and your data. Students get the same topics in their own words.
+- Younger and older wording for students: Grade 5 and below read simpler words, older students the fuller version. This applies to the tour, the Help page and the news.
+- A "What is new" offer, shown once on the home page to people who finished the tour before the newest features existed, with a link to the Help page and a Not now button. People who have just taken the whole tour do not see it.
+
+### Changed
+- The caregiver tour now covers goals, messages and family goals, printed worksheets (QR code, short code, photo marking and the printed-sheet bonus), shared devices, and the Light, Dark or System theme. The defaults and data steps moved to the Help page to keep the tour to eight steps.
+- The student tour mentions choosing colours and avatars, and the Help button now opens the Help page, where "Take the quick tour" replays the tour.
+
+### Notes
+- The tour record gained a "what is new" marker per guide version (`GUIDE_VERSION` in `shared/guide.ts`). When a feature is added or materially changed, bump it and update the items listed there so the offer appears again; a test checks that every tour step, Help topic and news item has English and French text.
+
 ## [3.31.0] - 2026-11-28
 ### Added
 - A Theme choice at the top of the round menu on caregiver and admin pages: Light, Dark or System (the default, which follows the device). It is saved to your account, so it follows you to other devices, and is applied before the page paints, so there is no flash. Student pages keep their own colours.

@@ -23,9 +23,10 @@ The owner wants another parent to help test the app, so household and family acc
 | 9 | 3.26.0 (shipped) | Photo grading: the AI reads the handwritten answers from a photo, the app marks them by exact rules, the caregiver confirms each one next to the photo, then points. Off unless switched on, monthly cost cap, photo never stored. | L |
 | 10 | 3.23.0 (shipped) | Reward backgrounds: a tiled background for each colour palette, with a Plain background setting. | M |
 | 11 | 3.28.0 (shipped) | Golden Retro colour (level 6, a picture background held still behind the page) and the Axolotl avatar (level 9); Ocean, Twilight and Candy moved up two levels and students keep what they had. | M |
-| 12 | 3.30.0 (in build) | QR code and short code on every printed worksheet page, so the paper leads back to its marking page (enter answers or read a photo); a list of printed sheets waiting to be marked; a code box on the caregiver home. | M |
+| 12 | 3.30.0 (shipped) | QR code and short code on every printed worksheet page, so the paper leads back to its marking page (enter answers or read a photo); a list of printed sheets waiting to be marked; a code box on the caregiver home. | M |
 | 13 | shipped 3.31.0 | Tidy the admin and caregiver pages: clean, aligned, a little more professional than before (not as playful as the student pages), and a Light, Dark or Follow system setting. | M |
-| 14 | proposed 3.32.0 | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
+| 15 | 3.32.0 (in build) | Revisit the walkthroughs: a Help page for caregivers and students, younger and older wording for students, a one-time "What is new" offer, and tours covering printed worksheets, goals and messages, shared devices and the theme. | M |
+| 14 | proposed 3.33.0 | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
 
 Another parent can already test today without any of this: the admin invites their email from the Admin page, they sign in and add their own children, and the household isolation in 3.12.0 keeps their family apart from every other.
 

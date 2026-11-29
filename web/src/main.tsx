@@ -12,7 +12,7 @@ import { StudentLogin, childUsedHere } from './pages/Student';
 import { StudentArea } from './pages/StudentArea';
 import { Caregiver } from './pages/Caregiver';
 import { Lazy } from './lazy';
-import { startTour, TourHost } from './tour';
+import { TourHost } from './tour';
 import { InstallButton, OfflineBanner, registerServiceWorker, useOnline } from './pwa';
 import { forgetStudent } from './offlineStore';
 import { rememberReturn, takeReturn } from './returnTo';
@@ -20,6 +20,7 @@ import { Icon } from './icons';
 import { NavMenu } from './NavMenu';
 import { ThemeChoice, applyTheme, themeOf, type Theme } from './ThemeChoice';
 
+const loadHelp = () => import('./pages/Help').then((m) => m.Help);
 const loadAdmin = () => import('./pages/Admin').then((m) => m.Admin);
 const loadProgress = () => import('./pages/Progress').then((m) => m.Progress);
 const loadWorksheet = () => import('./pages/Worksheet').then((m) => m.Worksheet);
@@ -103,6 +104,7 @@ function App() {
     return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}>{me?.kind === 'student' ? <StudentArea me={me} path="/app/learn" go={go} /> : <StudentLogin onDone={refresh} go={go} />}</Shell>;
   }
   if (me === undefined) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><p role="status">{t('common.loading')}</p></Shell>;
+  if (me && path === '/app/help') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadHelp} props={{ me, go }} /></Shell>;
   if (me?.kind === 'student') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><StudentArea me={me} path={path} go={go} /></Shell>;
   // a child whose sign-in has ended goes back to "who is practising?", not to the caregiver's sign-in
   if (!me && path.startsWith('/app/learn') && childUsedHere()) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><StudentLogin onDone={refresh} go={go} /></Shell>;
@@ -139,7 +141,7 @@ function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void
             {isAdmin && <a href="/app" aria-current={p.path === '/app/admin' ? undefined : 'page'} onClick={(e) => { e.preventDefault(); p.go('/app'); }}>{t('nav.caregiver')}</a>}
             {isAdmin && <a href="/app/admin" aria-current={p.path === '/app/admin' ? 'page' : undefined} onClick={(e) => { e.preventDefault(); p.go('/app/admin'); }}>{t('nav.admin')}</a>}
             <InstallButton />
-            {p.me && <button type="button" onClick={() => { p.go(p.me!.kind === 'student' ? '/app/learn' : '/app'); startTour(p.me!.kind === 'student' ? 'student' : 'caregiver'); }}><Icon name="help" /> {t('nav.help')}</button>}
+            {p.me && <button type="button" onClick={() => p.go('/app/help')}><Icon name="help" /> {t('nav.help')}</button>}
             <button type="button" onClick={() => setLang(getLang() === 'en' ? 'fr' : 'en')} lang={getLang() === 'en' ? 'fr' : 'en'}><Icon name="language" /> {t('nav.language')}</button>
             {p.me && (p.me.kind === 'student' && p.me.idleMinutes
               ? <button type="button" onClick={p.signOut}><Icon name="switch" /> {t('nav.switch')}</button>
@@ -148,7 +150,7 @@ function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void
         </nav>
       </header>
       <OfflineBanner />
-      <main id="main"><TourHost me={p.me} path={p.path} />{p.children}</main>
+      <main id="main"><TourHost me={p.me} path={p.path} go={p.go} />{p.children}</main>
     </>
   );
 }
