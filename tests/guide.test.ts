@@ -45,6 +45,22 @@ describe('walkthroughs and Help page', () => {
     }
   });
 
+  it('the "what is new" tour has a title and a body for every new item, in both languages, with a younger student version', () => {
+    for (const kind of ['caregiver', 'student'] as const) {
+      expect(WHATS_NEW[kind].length).toBeGreaterThan(0);
+      for (const id of WHATS_NEW[kind]) for (const pack of [E, F]) {
+        expect(pack[`news.${kind}.${id}.title`], `news ${kind}.${id} title`).toBeTruthy();
+        expect(pack[`news.${kind}.${id}.body`], `news ${kind}.${id} body`).toBeTruthy();
+        if (kind === 'student') expect(pack[`news.student.${id}.body.y`], `news younger ${id}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('the main student tour has its own step for working from a printed sheet', () => {
+    expect(tourSteps('student')).toContain('sheet');
+    expect(tourSteps('caregiver')).toContain('worksheets');
+  });
+
   it('knows the shape of the news tour and who counts as younger', () => {
     expect(whatsNewTour()).toBe(`whatsnew-${GUIDE_VERSION}`);
     expect(GUIDE_VERSION).toBe(2);

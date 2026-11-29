@@ -799,5 +799,20 @@
   "help.new.student.eraser.y": "Le bloc-notes peut maintenant effacer! Annuler le ramène.",
   "help.student.sheet.title": "Travailler avec une feuille imprimée",
   "help.student.sheet.body": "Fais les questions sur le papier. Sur ta page, appuie sur Travailler avec une feuille imprimée, tape le code imprimé sur la feuille (ou choisis-la dans la liste), ou scanne son code QR. Choisis un numéro de question pour avoir un bloc-notes et des indices. Les questions restent sur le papier, et ton adulte corrige la feuille plus tard. Les indices baissent un peu les points de cette réponse, comme en pratique.",
-  "help.student.sheet.body.y": "Tu fais une feuille de papier? Appuie sur Travailler avec une feuille imprimée sur ta page et tape le code du papier. Choisis un numéro pour avoir un bloc-notes et des indices. Ton adulte vérifie tes réponses plus tard."
+  "help.student.sheet.body.y": "Tu fais une feuille de papier? Appuie sur Travailler avec une feuille imprimée sur ta page et tape le code du papier. Choisis un numéro pour avoir un bloc-notes et des indices. Ton adulte vérifie tes réponses plus tard.",
+  "tour.newLabel": "Nouveautés",
+  "whatsnew.show": "Montre-moi",
+  "tour.student.sheet.title": "Travailler avec du papier",
+  "tour.student.sheet.body": "Tu fais une feuille imprimée? Ouvre-la ici avec son code, ou scanne son code QR, pour avoir un bloc-notes et des indices pour chaque numéro de question. Les questions restent sur le papier.",
+  "tour.student.sheet.body.y": "Tu fais une feuille de papier? Ouvre-la ici avec le code du papier. Tu as un bloc-notes et des indices!",
+  "news.caregiver.sheet.title": "Les élèves peuvent travailler avec une feuille imprimée",
+  "news.caregiver.sheet.body": "Votre élève peut ouvrir une feuille imprimée sur son appareil en scannant son code QR, en tapant son code court ou en la choisissant sur sa page. Il a un bloc-notes et des indices pour chaque numéro de question pendant qu'il travaille sur le papier. Les indices baissent un peu les points de cette réponse quand vous corrigez la feuille.",
+  "news.caregiver.eraser.title": "Gomme sur le bloc-notes",
+  "news.caregiver.eraser.body": "Le bloc-notes de l'élève a maintenant des boutons Crayon et Gomme. La gomme n'efface que la partie qu'elle touche, et Annuler la ramène.",
+  "news.student.sheet.title": "Travailler avec du papier",
+  "news.student.sheet.body": "Tu fais une feuille imprimée? Ouvre-la depuis ta page, ou scanne son code QR, pour avoir un bloc-notes et des indices pour chaque numéro de question. Les questions restent sur le papier.",
+  "news.student.sheet.body.y": "Tu fais une feuille de papier? Ouvre-la depuis ta page avec le code du papier pour un bloc-notes et des indices!",
+  "news.student.eraser.title": "Gomme sur le bloc-notes",
+  "news.student.eraser.body": "Le bloc-notes a maintenant des boutons Crayon et Gomme. La gomme n'efface que la partie que tu touches, et Annuler la ramène.",
+  "news.student.eraser.body.y": "Appuie sur Gomme sur le bloc-notes pour effacer une partie. Annuler la ramène!"
 }

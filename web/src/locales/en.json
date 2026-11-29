@@ -799,5 +799,20 @@
   "help.new.student.eraser.y": "The scratchpad can erase now! Undo brings it back.",
   "help.student.sheet.title": "Working from a printed sheet",
   "help.student.sheet.body": "Do the questions on the paper. On your page, press Working from a printed sheet, type the code printed on the sheet (or pick it from the list), or scan its QR code. Pick a question number to get a scratchpad and hints. The questions stay on the paper, and your grown-up marks the sheet later. Hints lower that answer's points a little, as in practice.",
-  "help.student.sheet.body.y": "Doing a paper sheet? Press Working from a printed sheet on your page and type the code from the paper. Pick a number to get a scratchpad and hints. Your grown-up checks your answers later."
+  "help.student.sheet.body.y": "Doing a paper sheet? Press Working from a printed sheet on your page and type the code from the paper. Pick a number to get a scratchpad and hints. Your grown-up checks your answers later.",
+  "tour.newLabel": "What is new",
+  "whatsnew.show": "Show me",
+  "tour.student.sheet.title": "Working from paper",
+  "tour.student.sheet.body": "Doing a printed sheet? Open it here with its code, or scan its QR code, to get a scratchpad and hints for each question number. The questions stay on the paper.",
+  "tour.student.sheet.body.y": "Doing a paper sheet? Open it here with the code from the paper. You get a scratchpad and hints!",
+  "news.caregiver.sheet.title": "Students can work from a printed sheet",
+  "news.caregiver.sheet.body": "Your student can open a printed sheet on their own device by scanning its QR code, typing its short code, or choosing it from their page. They get a scratchpad and hints for each question number while they work on the paper. Hints lower that answer's points a little when you mark the sheet.",
+  "news.caregiver.eraser.title": "Erase on the scratchpad",
+  "news.caregiver.eraser.body": "The student scratchpad now has Pen and Erase buttons. Erase rubs out only the part of a line it touches, and Undo brings it back.",
+  "news.student.sheet.title": "Working from paper",
+  "news.student.sheet.body": "Doing a printed sheet? Open it from your page, or scan its QR code, to get a scratchpad and hints for each question number. The questions stay on the paper.",
+  "news.student.sheet.body.y": "Doing a paper sheet? Open it from your page with the code from the paper for a scratchpad and hints!",
+  "news.student.eraser.title": "Erase on the scratchpad",
+  "news.student.eraser.body": "The scratchpad now has Pen and Erase buttons. Erase rubs out only the part you touch, and Undo brings it back.",
+  "news.student.eraser.body.y": "Press Erase on the scratchpad to rub out a part. Undo brings it back!"
 }

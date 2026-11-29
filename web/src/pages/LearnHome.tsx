@@ -88,7 +88,7 @@ export function LearnHome({ me, go }: { me: Extract<Me, { kind: 'student' }>; go
           <button type="button" class="secondary" disabled={!anyContent || (!mix && strands.length === 0)} onClick={() => go(`/app/learn/offline?${q}`)}><Icon name="offline" /> {t('learn.offline')}</button>
           <button type="button" class="secondary" disabled={!anyContent} onClick={() => go(`/app/learn/placement?grade=${grade}${course ? `&course=${course}` : ''}${checkStrand ? `&strand=${checkStrand}` : ''}`)}><Icon name="check" /> {t('learn.placement')}</button>
           <button type="button" class="secondary" data-tour="skillmap" onClick={() => go(`/app/learn/map?grade=${grade}${course ? `&course=${course}` : ''}`)}><Icon name="map" /> {t('learn.skillMap')}</button>
-          <button type="button" class="secondary" onClick={() => go('/app/learn/sheet')}><Icon name="check" /> {t('learn.sheet')}</button>
+          <button type="button" class="secondary" data-tour="sheet" onClick={() => go('/app/learn/sheet')}><Icon name="check" /> {t('learn.sheet')}</button>
           <button type="button" class="secondary" onClick={() => go('/app/learn/rewards')}><Icon name="trophy" /> {t('learn.rewards')}</button>
           <button type="button" class="secondary" data-tour="settings" onClick={() => go('/app/learn/settings')}><Icon name="settings" /> {t('learn.settings')}</button>
         </div>

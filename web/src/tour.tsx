@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { api, type Me } from './api';
 import { t, useLang } from './i18n';
 import { gt, isYounger } from './guide';
-import { whatsNewTour } from '../../shared/guide';
+import { WHATS_NEW, whatsNewTour } from '../../shared/guide';
 
 export type TourKind = 'caregiver' | 'student';
 export interface TourStep { id: string; target?: string }
@@ -25,6 +25,7 @@ export const TOURS: Record<TourKind, TourStep[]> = {
     { id: 'learn' },
     { id: 'hints' },
     { id: 'tools' },
+    { id: 'sheet', target: '[data-tour="sheet"]' },
     { id: 'map', target: '[data-tour="skillmap"]' },
     { id: 'voice', target: '[data-tour="settings"]' },
     { id: 'rewards', target: '[data-tour="rewards"]' },
@@ -33,11 +34,15 @@ export const TOURS: Record<TourKind, TourStep[]> = {
 
 // ── a tiny shared store, so the Help link can start the tour from anywhere ──────────
 
-interface Active { kind: TourKind; step: number; focus: boolean }
+interface Active { kind: TourKind; step: number; focus: boolean; news: boolean }
 let active: Active | null = null;
 const listeners = new Set<(a: Active | null) => void>();
 const set = (a: Active | null): void => { active = a; listeners.forEach((l) => l(a)); };
-export const startTour = (kind: TourKind, focus = true): void => set({ kind, step: 0, focus });
+/** The whole tour, or (news) only the steps for what was added since the person last took it. */
+export const startTour = (kind: TourKind, focus = true, news = false): void => set({ kind, step: 0, focus, news });
+
+/** The steps for what is new: one per item in WHATS_NEW, with text under news.<kind>.<id>. */
+const newsSteps = (kind: TourKind): TourStep[] => WHATS_NEW[kind].map((id) => ({ id, ...(id === 'sheet' && kind === 'student' ? { target: '[data-tour="sheet"]' } : {}) }));
 const useActive = (): Active | null => {
   const [a, setA] = useState<Active | null>(active);
   useEffect(() => { listeners.add(setA); return () => { listeners.delete(setA); }; }, []);
@@ -81,7 +86,8 @@ export function TourHost({ me, path, go }: { me: Me | null | undefined; path: st
         <h2>{t('whatsnew.title')}</h2>
         <p>{gt(`whatsnew.${kind}.body`, y)}</p>
         <div class="btnrow">
-          <button type="button" onClick={() => { setNews(false); go('/app/help?new=1'); }}>{t('whatsnew.see')}</button>
+          <button type="button" onClick={() => { setNews(false); startTour(kind, true, true); }}>{t('whatsnew.show')}</button>
+          <button type="button" class="secondary" onClick={() => { setNews(false); go('/app/help?new=1'); }}>{t('whatsnew.see')}</button>
           <button type="button" class="secondary" onClick={dismiss}>{t('whatsnew.dismiss')}</button>
         </div>
       </section>
@@ -92,7 +98,7 @@ export function TourHost({ me, path, go }: { me: Me | null | undefined; path: st
 }
 
 function TourCard({ a, younger }: { a: Active; younger: boolean }) {
-  const steps = TOURS[a.kind];
+  const steps = a.news ? newsSteps(a.kind) : TOURS[a.kind];
   const [i, setI] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const step = steps[i]!;
@@ -113,12 +119,13 @@ function TourCard({ a, younger }: { a: Active; younger: boolean }) {
   // When the person chose to open the tour (Help), move focus to it; when it opened by itself, leave focus where it was.
   useEffect(() => { if (a.focus) heading.current?.focus(); }, []);
 
-  const finish = async () => { set(null); await api('POST', `/tours/${a.kind}/complete`, {}); };
-  const text = (k: string): string => gt(`tour.${a.kind}.${step.id}.${k}`, younger);
+  // finishing or skipping the whole tour is remembered, and so is seeing what is new
+  const finish = async () => { set(null); await api('POST', `/tours/${a.news ? whatsNewTour() : a.kind}/complete`, {}); };
+  const text = (k: string): string => gt(`${a.news ? 'news' : 'tour'}.${a.kind}.${step.id}.${k}`, younger);
 
   return (
-    <section class="tour" role="region" aria-label={t('tour.label')} onKeyDown={(e) => { if (e.key === 'Escape') void finish(); }}>
-      <p class="eyebrow">{t('tour.label')} · {t('tour.step', { n: i + 1, total: steps.length })}</p>
+    <section class="tour" role="region" aria-label={a.news ? t('tour.newLabel') : t('tour.label')} onKeyDown={(e) => { if (e.key === 'Escape') void finish(); }}>
+      <p class="eyebrow">{a.news ? t('tour.newLabel') : t('tour.label')} · {t('tour.step', { n: i + 1, total: steps.length })}</p>
       <h2 id="tour-title" tabIndex={-1} ref={heading}>{text('title')}</h2>
       <p>{text('body')}</p>
       <p class="sr" role="status" aria-live="polite">{t('tour.step', { n: i + 1, total: steps.length })}: {text('title')}</p>

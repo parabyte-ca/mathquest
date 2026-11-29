@@ -7,7 +7,7 @@
 - When a printed sheet's QR code is scanned on a device a child has used, the page asks "Who is this?" so a child can sign in for help and a grown-up can sign in to mark.
 
 ### Changed
-- The walkthroughs and Help page now cover this and the scratchpad Erase button, and everyone who finished an earlier tour is offered "What is new" once more (guide version 2).
+- The student tour has a new step, Working from paper, and the caregiver tour's worksheets step mentions it. People who finished an earlier tour are offered "What is new" once more (guide version 2) and can press Show me to walk through only the new things (working from a printed sheet, and Erase on the scratchpad), or read them on the Help page.
 
 ### Notes
 - Only a student's own sheets open for them; any other code, another family's code, or a signed-out visitor all get "not found". Opening and hints are rate limited. Nothing is stored except how many hints were used per question (migration 19, `worksheet_help`); scratchpad drawings are still never saved or sent.
