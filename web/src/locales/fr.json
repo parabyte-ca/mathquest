@@ -770,5 +770,11 @@
   "help.new.student.colours": "La couleur Golden Retro et l'avatar axolotl sont nouveaux. Monte de niveau pour les débloquer.",
   "help.new.student.colours.y": "De nouvelles couleurs et une nouvelle image à débloquer en montant de niveau!",
   "help.new.student.switch": "Touche ton image pour te connecter, et utilise Changer d'élève quand quelqu'un d'autre veut son tour.",
-  "help.new.student.switch.y": "Touche ton image pour te connecter. Utilise Changer d'élève pour la personne suivante."
+  "help.new.student.switch.y": "Touche ton image pour te connecter. Utilise Changer d'élève pour la personne suivante.",
+  "scratch.pen": "Crayon",
+  "scratch.erase": "Gomme",
+  "scratch.tools": "Outils du bloc-notes",
+  "scratch.eraseOn": "Gomme activée",
+  "scratch.eraseOff": "Gomme désactivée",
+  "scratch.cleared": "Effacé. Annuler le ramène."
 }

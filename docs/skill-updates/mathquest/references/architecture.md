@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.32.0 (updated 29 November 2026).
+Current as of 3.33.0 (updated 29 November 2026).
 
 ## Modules
 
@@ -65,6 +65,8 @@ Admin-only. Prompts carry skill ids, grade and tier, never student data. Drafts 
 ## Front end and look
 
 Preact, Vite, TypeScript, a strict CSP (images from `self` and `data:` only; nothing from third parties). The look is the soft theme: rewards strip as a floating pill, one round menu button (`NavMenu`, class `navsheet`; keep class names unique, the worksheet's `.sheet` once collided with the menu's), soft elevation, no outlines. `html[data-side]` separates the student and caregiver looks; tokens come from the palette as CSS variables. Disclosure headings (`summary`) are at least 44 px tall. Money is written with `f.D(amount)` in generators (the TeX macro `\dollar`, "$45.50" in English and "45,50 $" in French), never a literal `$`, which starts maths.
+
+The student scratchpad (`web/src/Scratchpad.tsx`) draws strokes on a canvas with Pen and Erase; the erase geometry and the undo history are pure code in `shared/scratch.ts` (`eraseAt` cuts strokes where the 12 px ring passes, `History` snapshots the whole drawing so drawing, erasing and Clear can all be undone). Nothing is saved or sent.
 
 ## Walkthroughs and the Help page
 

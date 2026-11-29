@@ -278,7 +278,51 @@ test('WCAG 2.2 AA automated scan of the student pages', async ({ page, browser, 
   expect(pageProblems.get(kid)).toEqual([]);
 });
 
-test('touch targets are at least 44 px on the question page', async ({ page, browser, baseURL }, info) => {
+/** The scratchpad eraser rubs out only the part touched, and Undo brings it back. Shares the touch-targets test's student, to stay within the device-approval limit. */
+async function eraserChecks(kid: Page): Promise<void> {
+  await kid.getByRole('button', { name: /Scratchpad/ }).click();
+  const canvas = kid.locator('canvas.canvas');
+  await expect(canvas).toBeVisible();
+  await canvas.scrollIntoViewIfNeeded();
+  const box = (await canvas.boundingBox())!;
+  const y = box.y + box.height / 2;
+  const x = (f: number): number => box.x + box.width * f;
+  // is anything painted around this point? (a few pixels either way, so a thin line is found)
+  const inked = (f: number): Promise<boolean> => canvas.evaluate((c: HTMLCanvasElement, fx: number) => {
+    const g = c.getContext('2d')!;
+    const px = Math.round(c.width * fx), py = Math.round(c.height / 2);
+    return g.getImageData(px - 2, py - 3, 5, 7).data.some((v, i) => i % 4 === 3 && v > 0);
+  }, f);
+  await kid.mouse.move(x(0.1), y); await kid.mouse.down(); await kid.mouse.move(x(0.5), y, { steps: 12 }); await kid.mouse.move(x(0.9), y, { steps: 12 }); await kid.mouse.up();
+  expect([await inked(0.15), await inked(0.5), await inked(0.85)]).toEqual([true, true, true]);
+
+  // Erase on: rub across the middle only
+  await kid.getByRole('button', { name: 'Erase', exact: true }).click();
+  await expect(kid.getByRole('button', { name: 'Erase', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(kid.getByRole('button', { name: 'Pen', exact: true })).toHaveAttribute('aria-pressed', 'false');
+  await expect(kid.getByRole('status').filter({ hasText: 'Erase on' })).toBeAttached();
+  await kid.mouse.move(x(0.46), y); await kid.mouse.down(); await kid.mouse.move(x(0.54), y, { steps: 10 }); await kid.mouse.up();
+  await expect(kid.locator('.eraser-ring')).toBeVisible();
+  expect([await inked(0.15), await inked(0.5), await inked(0.85)]).toEqual([true, false, true]);
+
+  // one Undo brings the whole rub back
+  await kid.getByRole('button', { name: 'Undo' }).click();
+  expect([await inked(0.15), await inked(0.5), await inked(0.85)]).toEqual([true, true, true]);
+
+  // Clear can be undone too
+  await kid.getByRole('button', { name: 'Clear' }).click();
+  expect(await inked(0.5)).toBe(false);
+  await kid.getByRole('button', { name: 'Undo' }).click();
+  expect(await inked(0.5)).toBe(true);
+
+  // Pen again: drawing works and the ring is gone
+  await kid.getByRole('button', { name: 'Pen', exact: true }).click();
+  await expect(kid.locator('.eraser-ring')).toHaveCount(0);
+  await noHorizontalScroll(kid);
+  expect(pageProblems.get(kid)).toEqual([]);
+}
+
+test('touch targets are at least 44 px on the question page, and the scratchpad eraser works', async ({ page, browser, baseURL }, info) => {
   const { kid } = await setup(browser, baseURL!, page, info, 'tt');
   await startPractice(kid, 'E');
   const small: string[] = [];
@@ -289,6 +333,7 @@ test('touch targets are at least 44 px on the question page', async ({ page, bro
   }
   expect(small).toEqual([]);
   await noHorizontalScroll(kid);
+  await eraserChecks(kid);
 });
 
 test('rewards, caregiver progress and goals, printable worksheets, and the new strands', async ({ page, browser, baseURL }, info) => {

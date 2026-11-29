@@ -770,5 +770,11 @@
   "help.new.student.colours": "The Golden Retro colour and the Axolotl avatar are new. Level up to unlock them.",
   "help.new.student.colours.y": "New colours and a new picture to unlock as you level up!",
   "help.new.student.switch": "Tap your picture to sign in, and use Switch student when someone else wants a turn.",
-  "help.new.student.switch.y": "Tap your picture to sign in. Use Switch student for the next person."
+  "help.new.student.switch.y": "Tap your picture to sign in. Use Switch student for the next person.",
+  "scratch.pen": "Pen",
+  "scratch.erase": "Erase",
+  "scratch.tools": "Scratchpad tools",
+  "scratch.eraseOn": "Erase on",
+  "scratch.eraseOff": "Erase off",
+  "scratch.cleared": "Cleared. Undo brings it back."
 }
