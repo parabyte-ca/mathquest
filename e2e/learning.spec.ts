@@ -492,6 +492,28 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await expect(parent.locator('article.sheet')).toHaveCSS('position', 'static'); // not the menu's floating sheet
   await expect(parent.getByRole('heading', { name: 'Answer key' })).toBeVisible();
   await scanOf(parent, 'worksheet');
+
+  // the student works from the printed sheet: opens it by its code, gets hints for a question number, and never sees the questions
+  const kidCode = (db().prepare('SELECT code FROM worksheet_sheet WHERE student_id = ?').get(studentId(username)) as { code: string }).code;
+  const shown = `${kidCode.slice(0, 4)}-${kidCode.slice(4)}`;
+  await kid.goto(`/app/mark?c=${shown}`);
+  await expect(kid.getByRole('heading', { name: `Sheet ${shown}` })).toBeVisible();
+  await expect(kid.getByRole('button', { name: 'Question 3' })).toBeVisible();
+  await kid.getByRole('button', { name: 'Question 3' }).click();
+  await expect(kid.getByRole('heading', { name: 'Question 3' })).toBeVisible();
+  await kid.getByRole('button', { name: /^💡 Hint/ }).click();
+  await expect(kid.getByText('Hint 1:')).toBeVisible();
+  await scanOf(kid, 'student sheet helper');
+  await noHorizontalScroll(kid);
+  // a wrong code, typed by hand, finds nothing; the right one (typed in lower case) opens the sheet from the student's own page
+  await kid.goto('/app/learn/sheet');
+  await expect(kid.getByRole('heading', { name: 'Working from a printed sheet' })).toBeVisible();
+  await kid.getByLabel('Code on your sheet').fill('ABCD-EFGH');
+  await kid.getByRole('button', { name: 'Open the sheet' }).click();
+  await expect(kid.getByRole('alert')).toContainText('does not match');
+  await kid.getByLabel('Code on your sheet').fill(kidCode.toLowerCase());
+  await kid.getByRole('button', { name: 'Open the sheet' }).click();
+  await expect(kid.getByRole('heading', { name: `Sheet ${shown}` })).toBeVisible();
   await parent.emulateMedia({ media: 'print' });
   await expect(parent.getByRole('button', { name: 'Print' })).toBeHidden();
   await expect(parent.getByRole('heading', { name: 'Answer key' })).toBeVisible();

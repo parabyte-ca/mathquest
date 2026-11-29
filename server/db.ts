@@ -540,6 +540,21 @@ const MIGRATIONS: { id: number; name: string; sql: string; rebuildsReferencedTab
     CREATE INDEX idx_sheet_student ON worksheet_sheet(student_id, printed_at);
     `,
   },
+  {
+    id: 19,
+    name: 'worksheet_help',
+    sql: `
+    -- A student working from a printed sheet can ask the app for hints on a question. How many were used is kept until the sheet is marked,
+    -- so those answers earn what they would in practice. Only counts are kept: no drawings, no answers.
+    CREATE TABLE worksheet_help (
+      student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      sheet TEXT NOT NULL,
+      n INTEGER NOT NULL,
+      hints INTEGER NOT NULL,
+      PRIMARY KEY (student_id, sheet, n)
+    );
+    `,
+  },
 ];
 
 export function openDb(path: string): DB {

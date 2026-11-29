@@ -4,6 +4,7 @@ import type { Ctx, StudentRow } from '../context.js';
 import { requireStudent } from '../context.js';
 import * as svc from '../learn/service.js';
 import * as rewards from '../rewards/service.js';
+import { markedSheet, printedSheets, sheetHint, sheetOfStudent, showCode, WorksheetError } from '../worksheet.js';
 
 const student = (res: Response): StudentRow => res.locals.student as StudentRow;
 
@@ -44,6 +45,32 @@ export function learnRoutes(ctx: Ctx): Router {
     if (!body.success) throw new svc.LearnError('invalid_request');
     return svc.reportItem(ctx, student(res), body.data.itemId, body.data.reason);
   }));
+
+  // Working from a printed sheet: the student opens it by its code (or from the list) and asks for hints by question number.
+  r.get('/learn/sheets', (_req, res) => {
+    const rows = printedSheets(ctx, student(res).id);
+    res.json({ sheets: rows.map((x) => ({ code: showCode(x.code), count: x.count, printedAt: x.printed_at })) });
+  });
+  r.post('/learn/sheets/open', (req, res) => {
+    if (!ctx.limits.sheetCode.take(student(res).id)) return void res.status(429).json({ error: 'too_many_requests' });
+    const body = z.object({ code: z.string().max(40) }).safeParse(req.body);
+    const sheet = body.success ? sheetOfStudent(ctx, student(res).id, body.data.code) : null;
+    if (!sheet) return void res.status(404).json({ error: 'not_found' });
+    const marked = markedSheet(ctx, student(res).id, sheet.input);
+    res.json({ code: showCode(sheet.code), count: sheet.input.count, marked: marked ? { answered: marked.answered, correct: marked.correct, total: marked.total } : null });
+  });
+  r.post('/learn/sheets/:code/help', (req, res) => {
+    if (!ctx.limits.sheetHelp.take(student(res).id)) return void res.status(429).json({ error: 'too_many_requests' });
+    const body = z.object({ n: z.number().int().min(1).max(100) }).safeParse(req.body);
+    const sheet = body.success ? sheetOfStudent(ctx, student(res).id, req.params.code ?? '') : null;
+    if (!body.success || !sheet) return void res.status(404).json({ error: 'not_found' });
+    try {
+      res.json(sheetHint(ctx, student(res).id, sheet.input, body.data.n));
+    } catch (e) {
+      if (e instanceof WorksheetError) return void res.status(e.status).json({ error: e.code });
+      throw e;
+    }
+  });
 
   r.get('/learn/rewards', (_req, res) => void res.json(rewards.summary(ctx, student(res))));
   r.get('/learn/rewards/header', (_req, res) => void res.json(rewards.header(ctx, student(res))));

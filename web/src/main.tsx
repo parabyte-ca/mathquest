@@ -109,7 +109,11 @@ function App() {
   // a child whose sign-in has ended goes back to "who is practising?", not to the caregiver's sign-in
   if (!me && path.startsWith('/app/learn') && childUsedHere()) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><StudentLogin onDone={refresh} go={go} /></Shell>;
   // a printed sheet's QR code scanned while signed out: sign in, and the link brings you straight back
-  if (!me && path === '/app/mark') { rememberReturn(`/app/mark${location.search}`); return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><SignIn go={go} note={t('mark.signIn')} /></Shell>; }
+  if (!me && path === '/app/mark') {
+    rememberReturn(`/app/mark${location.search}`);
+    // on a device a child has used, the person scanning may be the child or their grown-up
+    return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><MarkWho refresh={refresh} go={go} /></Shell>;
+  }
   if (!me) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><SignIn go={go} /></Shell>;
   if (path === '/app/admin' && me.user.role === 'admin') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadAdmin} props={{ go }} /></Shell>;
   if (path === '/app/progress') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadProgress} props={{ go }} /></Shell>;
@@ -117,6 +121,23 @@ function App() {
   if (path === '/app/mark') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadMark} props={{ go }} /></Shell>;
   if (path === '/app/worksheet') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadWorksheet} props={{ go }} /></Shell>;
   return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Caregiver me={me} go={go} /></Shell>;
+}
+
+/** A printed sheet's code scanned while signed out: a child on their own device signs in to get help; a grown-up signs in to mark the sheet. */
+function MarkWho({ refresh, go }: { refresh: () => Promise<void> | void; go: (to: string) => void }) {
+  useLang();
+  const [who, setWho] = useState<'child' | 'adult' | null>(childUsedHere() ? null : 'adult');
+  if (who === 'child') return <StudentLogin onDone={refresh} go={go} />;
+  if (who === 'adult') return <SignIn go={go} note={t('mark.signIn')} />;
+  return (
+    <section class="card stack">
+      <h1>{t('mark.who')}</h1>
+      <div class="btnrow">
+        <button type="button" onClick={() => setWho('child')}>{t('mark.whoChild')}</button>
+        <button type="button" class="secondary" onClick={() => setWho('adult')}>{t('mark.whoAdult')}</button>
+      </div>
+    </section>
+  );
 }
 
 function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void; go: (to: string) => void; onTheme?: (v: Theme) => void; children: preact.ComponentChildren }) {

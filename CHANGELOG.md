@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.34.0] - 2026-11-30
+### Added
+- Students can use the app beside a printed worksheet. They open the sheet by scanning its QR code on their own device, typing its short code, or choosing it from "Working from a printed sheet" on their page (which lists the sheets their caregiver printed). They pick a question number and get a scratchpad and hints for it. The questions themselves stay on the paper, and the app never shows them or their answers.
+- Hints asked for this way lower that answer's points a little when the caregiver marks the sheet, exactly as in practice. The sheet's hint counts are forgotten once it is marked, and a marked sheet gives no more hints.
+- When a printed sheet's QR code is scanned on a device a child has used, the page asks "Who is this?" so a child can sign in for help and a grown-up can sign in to mark.
+
+### Changed
+- The walkthroughs and Help page now cover this and the scratchpad Erase button, and everyone who finished an earlier tour is offered "What is new" once more (guide version 2).
+
+### Notes
+- Only a student's own sheets open for them; any other code, another family's code, or a signed-out visitor all get "not found". Opening and hints are rate limited. Nothing is stored except how many hints were used per question (migration 19, `worksheet_help`); scratchpad drawings are still never saved or sent.
+
 ## [3.33.0] - 2026-11-29
 ### Added
 - An Erase button on the student scratchpad, beside a new Pen button (the one that is on is filled in and named, and the page announces "Erase on" and "Erase off"). With Erase on, a small ring about 12 px wide follows the pen or finger and rubs out only the part of a line it passes over; the rest of the line stays.

@@ -78,7 +78,7 @@ async function setUp(browser: Browser, baseURL: string): Promise<Pages> {
   await expect(parent.getByText('@ipad_b')).toBeVisible();
   const d = db();
   const sid = studentId(username);
-  for (const tour of ['student', 'whatsnew-1']) d.prepare("INSERT OR IGNORE INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('student', ?, ?, ?)").run(studentId('ipad_b'), tour, Date.now());
+  for (const tour of ['student', 'whatsnew-2']) d.prepare("INSERT OR IGNORE INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('student', ?, ?, ?)").run(studentId('ipad_b'), tour, Date.now());
   // level 6 with the Golden Retro colour on
   d.prepare("UPDATE reward_state SET xp = 1600, palette = 'palette-retro' WHERE student_id = ?").run(sid);
   d.close();

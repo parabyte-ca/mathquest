@@ -92,7 +92,7 @@ test('the Help page explains everything in short topics, in the younger or older
   await signInCaregiver(page, `help-${vp}@e2e.test`);
   // a caregiver who finished the tour before the news existed is offered it once, and not again after dismissing
   const d = db();
-  d.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-1' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
+  d.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-2' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
   d.close();
   await page.reload();
   const news = page.getByRole('region', { name: 'What is new in MathQuest' });

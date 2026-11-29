@@ -45,7 +45,7 @@ export async function studentOnNewDevice(browser: Browser, baseURL: string, pare
   await expect(parent.getByText(`@${opts.username}`)).toBeVisible();
   if (!opts.tour) { // the student's first-run tour would sit on top of the page under test; the tour spec asks for it
     const d = db();
-    for (const tour of ['student', 'whatsnew-1']) d.prepare("INSERT OR IGNORE INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('student', ?, ?, ?)").run(studentId(opts.username), tour, Date.now());
+    for (const tour of ['student', 'whatsnew-2']) d.prepare("INSERT OR IGNORE INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('student', ?, ?, ?)").run(studentId(opts.username), tour, Date.now());
     d.close();
   }
 

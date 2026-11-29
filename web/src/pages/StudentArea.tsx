@@ -14,6 +14,7 @@ const loadMap = () => import('./SkillMap').then((m) => m.SkillMap);
 const loadPlacement = () => import('./Placement').then((m) => m.Placement);
 const loadSettings = () => import('./StudentSettings').then((m) => m.Settings);
 const loadLesson = () => import('./LessonRoute').then((m) => m.LessonRoute);
+const loadSheet = () => import('./SheetHelper').then((m) => m.SheetHelper);
 const loadOffline = () => import('./OfflinePractice').then((m) => m.OfflinePractice);
 
 /** Everything a signed-in student sees. Their display settings apply to the whole page. */
@@ -43,6 +44,7 @@ export function StudentArea({ me, path, go }: { me: Extract<Me, { kind: 'student
   const hc = !!settings.highContrast;
   const page = (() => {
     if (me.offline || path === '/app/learn/offline') return <Lazy load={loadOffline} props={{ me, go }} />;
+    if (path === '/app/mark' || path === '/app/learn/sheet') return <Lazy load={loadSheet} props={{ me, settings, go }} />;
     if (path === '/app/learn/practice') return <Lazy load={loadPractice} props={{ settings, go }} />;
     if (path === '/app/learn/map') return <Lazy load={loadMap} props={{ go }} />;
     if (path === '/app/learn/placement') return <Lazy load={loadPlacement} props={{ go }} />;
