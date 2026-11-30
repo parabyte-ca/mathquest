@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.37.0 (updated 29 November 2026).
+Current as of 3.38.0 (updated 29 November 2026).
 
 ## Modules
 
@@ -74,7 +74,7 @@ Certificates (`web/src/pages/Certificate.tsx`, `GET /students/:id/certificate`) 
 
 ## Walkthroughs and the Help page
 
-`shared/guide.ts` holds `GUIDE_VERSION` (one number each for caregivers and students), the Help topic lists and the "what is new" items. Tours (`web/src/tour.tsx`, steps in `TOURS`) stay at about eight steps; detail goes on the Help page (`web/src/pages/Help.tsx`, `/app/help`, from the round menu). Text is in the locale files: `tour.<kind>.<step>.title|body`, `help.<kind>.<topic>.title|body`, `help.new.<kind>.<item>`, `whatsnew.*`. Students in Grade 5 and below read the `.y` version of a key when it exists (`gt()` in `web/src/guide.ts`). Completing a tour also records `whatsnew-<GUIDE_VERSION>` in `tour_seen`; people who finished earlier see a one-time banner until they dismiss it or open the news. Each news item has a small decorative picture in `web/src/newsVisuals.tsx` (shown on the card, in the news walkthrough and on the Help page; a test requires one per item). Any release that adds or changes a feature updates these and bumps `GUIDE_VERSION`.
+`shared/guide.ts` holds `GUIDE_VERSION` (one number each for caregivers and students), the Help topic lists and the "what is new" items. Tours (`web/src/tour.tsx`, steps in `TOURS`) stay at about eight steps; detail goes on the Help page (`web/src/pages/Help.tsx`, `/app/help`, from the round menu). Text is in the locale files: `tour.<kind>.<step>.title|body`, `help.<kind>.<topic>.title|body`, `help.new.<kind>.<item>`, `whatsnew.*`. Students in Grade 5 and below read the `.y` version of a key when it exists (`gt()` in `web/src/guide.ts`). Completing a tour also records `whatsnew-<GUIDE_VERSION>` in `tour_seen`; people who finished earlier see a one-time banner until they dismiss it or open the news. Each news item has a small decorative picture in `web/src/newsVisuals.tsx` (shown on the card, in the news walkthrough and on the Help page; a test requires one per item). Tour steps with nothing on the page to highlight have a picture too (`web/src/tourVisuals.tsx`, keyed `<kind>.<step>`; a test requires one, except the welcome and Learn it first). Any release that adds or changes a feature updates these and bumps `GUIDE_VERSION`.
 
 ## Testing map
 

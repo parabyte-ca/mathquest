@@ -25,6 +25,8 @@ test('the caregiver tour appears once, can be stepped through, skipped and repla
   await tour.getByRole('button', { name: 'Next' }).click();
   await expect(page.locator('#tour-title')).toHaveText('Approve their device');
   await expect(page.locator('[data-tour="devices"].tour-target')).toBeVisible();
+  await expect(tour.locator('figure.newsvis > svg')).toBeVisible(); // the pairing code and the approve box
+  await scan(page, 'caregiver tour, devices step with its picture');
   await noHorizontalScroll(page);
   for (let i = 0; i < 5; i++) await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.locator('#tour-title')).toHaveText('Light, Dark or System');
@@ -71,6 +73,8 @@ test('the student tour appears on the first visit, is skippable, and is remember
   await expect(kid.locator('#tour-title')).toBeFocused();
   for (let i = 0; i < 8; i++) await kid.getByRole('button', { name: 'Next' }).click();
   await expect(kid.locator('#tour-title')).toHaveText('Earn XP');
+  await expect(kid.locator('.tour figure.newsvis > svg')).toBeVisible(); // the XP bar and what it unlocks
+  await scan(kid, 'student tour, XP step with its picture');
   await expect(kid.locator('[data-tour="rewards"].tour-target')).toBeVisible();
   await kid.getByRole('button', { name: 'Done' }).click();
   expect(pageProblems.get(kid) ?? []).toEqual([]);

@@ -67,6 +67,25 @@ describe('walkthroughs and Help page', () => {
     expect(readFileSync('web/src/tour.tsx', 'utf8').match(/<NewsVisual/g)!.length).toBeGreaterThanOrEqual(2);
   });
 
+  it('gives every orientation step with nothing on the page to point at a picture, apart from the welcome and Learn it first', () => {
+    const src = readFileSync('web/src/tour.tsx', 'utf8');
+    const visuals = readFileSync('web/src/tourVisuals.tsx', 'utf8');
+    const keys = [...(/export const TOUR_VISUALS[^{]*\{([^}]*)\}/.exec(visuals)![1]!).matchAll(/'([a-z]+\.[a-z]+)'/g)].map((m) => m[1]!);
+    for (const kind of ['caregiver', 'student']) {
+      const block = src.split(`${kind}: [`)[1]!.split('\n  ],')[0]!;
+      for (const [, id, rest] of block.matchAll(/\{ id: '([a-z]+)'([^}]*)\}/g)) {
+        const pointsAtPage = /target:/.test(rest!);
+        const exempt = ['welcome', 'learn'].includes(id!);
+        if (!pointsAtPage && !exempt) expect(keys, `a picture for ${kind}.${id}`).toContain(`${kind}.${id}`);
+      }
+    }
+    // the ones chosen to have a picture even though they highlight something, and the ones that are there for the step alone
+    for (const k of ['caregiver.devices', 'caregiver.goals', 'caregiver.worksheets', 'caregiver.theme', 'caregiver.share', 'student.hints', 'student.tools', 'student.rewards', 'student.map', 'student.sheet']) expect(keys).toContain(k);
+    expect(visuals).toContain("'aria-hidden': 'true'");
+    expect(visuals).not.toMatch(/<script|<image|href=|xlink|javascript:|<foreignObject/i);
+    expect(src).toContain('<TourVisual');
+  });
+
   it('the main student tour has its own step for working from a printed sheet', () => {
     expect(tourSteps('student')).toContain('sheet');
     expect(tourSteps('caregiver')).toContain('worksheets');

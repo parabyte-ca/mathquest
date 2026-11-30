@@ -29,7 +29,7 @@ function Certificates(): JSX.Element {
 }
 
 /** A printed sheet with its QR code, and the tablet that goes with it: question numbers and a hint. */
-function Sheet(): JSX.Element {
+export function Sheet(): JSX.Element {
   const qr = [[0, 0], [1, 0], [2, 0], [4, 0], [0, 1], [2, 1], [3, 1], [0, 2], [1, 2], [2, 2], [4, 2], [3, 3], [1, 4], [2, 4], [4, 4], [0, 4]];
   return (
     <svg {...BASE} viewBox="0 0 320 170" class="nv nv-sheet">
