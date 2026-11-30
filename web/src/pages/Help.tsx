@@ -13,7 +13,7 @@ export function Help({ me, go }: { me: Me; go: (to: string) => void }) {
   const home = kind === 'student' ? '/app/learn' : '/app';
   const openNew = new URLSearchParams(location.search).has('new');
   // Seeing the news here counts as having read it.
-  useEffect(() => { if (openNew) void api('POST', `/tours/${whatsNewTour()}/complete`, {}); }, [openNew]);
+  useEffect(() => { if (openNew) void api('POST', `/tours/${whatsNewTour(kind)}/complete`, {}); }, [openNew]);
   const topics = HELP_TOPICS[kind];
   return (
     <div class="stack help">

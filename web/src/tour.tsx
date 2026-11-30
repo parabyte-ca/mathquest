@@ -70,7 +70,7 @@ export function TourHost({ me, path, go }: { me: Me | null | undefined; path: st
       if (!r.ok) return;
       if (!r.data.done.includes(kind) && !r.data.welcomePending && !active) startTour(kind, false);
       // Someone who finished the tour before the newest features existed is told about them once.
-      else if (r.data.done.includes(kind) && !r.data.done.includes(whatsNewTour()) && !r.data.welcomePending) setNews(true);
+      else if (r.data.done.includes(kind) && !r.data.done.includes(whatsNewTour(kind)) && !r.data.welcomePending) setNews(true);
     });
   }, [me, path]);
 
@@ -80,7 +80,7 @@ export function TourHost({ me, path, go }: { me: Me | null | undefined; path: st
   useEffect(() => { if (!me) setNews(false); }, [me]);
   if (!a && news && me && kind && isHome(me, path)) {
     const y = isYounger(me);
-    const dismiss = (): void => { setNews(false); void api('POST', `/tours/${whatsNewTour()}/complete`, {}); };
+    const dismiss = (): void => { setNews(false); void api('POST', `/tours/${whatsNewTour(kind)}/complete`, {}); };
     return (
       <section class="whatsnew card" role="region" aria-label={t('whatsnew.title')}>
         <h2>{t('whatsnew.title')}</h2>
@@ -120,7 +120,7 @@ function TourCard({ a, younger }: { a: Active; younger: boolean }) {
   useEffect(() => { if (a.focus) heading.current?.focus(); }, []);
 
   // finishing or skipping the whole tour is remembered, and so is seeing what is new
-  const finish = async () => { set(null); await api('POST', `/tours/${a.news ? whatsNewTour() : a.kind}/complete`, {}); };
+  const finish = async () => { set(null); await api('POST', `/tours/${a.news ? whatsNewTour(a.kind) : a.kind}/complete`, {}); };
   const text = (k: string): string => gt(`${a.news ? 'news' : 'tour'}.${a.kind}.${step.id}.${k}`, younger);
 
   return (

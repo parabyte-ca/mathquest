@@ -290,7 +290,7 @@ export function rewardRoutes(ctx: Ctx): Router {
       if (!g || !g.reached || g.reachedAt === null) return void res.status(404).json({ error: 'not_found' });
       heading = tx('Family goal reached', 'Objectif familial atteint'); detail = tx(g.title, g.title); icon = '🏡'; at = g.reachedAt;
     }
-    res.json({ student: { displayName: a.student.display_name, grade: a.student.grade, language: a.student.language }, heading, detail, icon, date: localDay(at, tz), issuedOn: localDay(ctx.now(), tz), issuedBy: me(req).display_name });
+    res.json({ kind: q.data.kind, student: { displayName: a.student.display_name, grade: a.student.grade, language: a.student.language }, look: { avatar: sum.avatar, frame: sum.frame, palette: sum.palette }, heading, detail, icon, date: localDay(at, tz), issuedOn: localDay(ctx.now(), tz), issuedBy: me(req).display_name });
   });
 
   return r;

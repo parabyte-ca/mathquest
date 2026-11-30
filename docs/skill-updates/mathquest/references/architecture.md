@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.35.0 (updated 29 November 2026).
+Current as of 3.36.0 (updated 29 November 2026).
 
 ## Modules
 
@@ -70,9 +70,11 @@ The student scratchpad (`web/src/Scratchpad.tsx`) draws strokes on a canvas with
 
 The logo is a vector (`web/public/brand/logo.svg`, copied to `web/public/favicon.svg`); the PNG install icons are drawn from it by `scripts/make-icons.mjs` (shield 90% of the height on standard icons, 70% on the round one so the whole shield stays in the safe area; `scripts/make-icons-config.mjs` holds the numbers and `tests/icons.test.ts` checks them). Logo changes need the owner's sign-off.
 
+Certificates (`web/src/pages/Certificate.tsx`, `GET /students/:id/certificate`) print as a landscape Letter page sized in `cqw`, with the ornate border drawn in code by `web/src/certBorders.ts` (baroque offered; filigree and deco ready), colours from `shared/certificate.ts` (`certColours`: classic gold, student's colours with a contrast fallback, black and white), the student's avatar and frame, a ribbon seal and signature lines. The `@page` landscape rule is added only while that page is open, so worksheets keep printing portrait.
+
 ## Walkthroughs and the Help page
 
-`shared/guide.ts` holds `GUIDE_VERSION`, the Help topic lists and the "what is new" items. Tours (`web/src/tour.tsx`, steps in `TOURS`) stay at about eight steps; detail goes on the Help page (`web/src/pages/Help.tsx`, `/app/help`, from the round menu). Text is in the locale files: `tour.<kind>.<step>.title|body`, `help.<kind>.<topic>.title|body`, `help.new.<kind>.<item>`, `whatsnew.*`. Students in Grade 5 and below read the `.y` version of a key when it exists (`gt()` in `web/src/guide.ts`). Completing a tour also records `whatsnew-<GUIDE_VERSION>` in `tour_seen`; people who finished earlier see a one-time banner until they dismiss it or open the news. Any release that adds or changes a feature updates these and bumps `GUIDE_VERSION`.
+`shared/guide.ts` holds `GUIDE_VERSION` (one number each for caregivers and students), the Help topic lists and the "what is new" items. Tours (`web/src/tour.tsx`, steps in `TOURS`) stay at about eight steps; detail goes on the Help page (`web/src/pages/Help.tsx`, `/app/help`, from the round menu). Text is in the locale files: `tour.<kind>.<step>.title|body`, `help.<kind>.<topic>.title|body`, `help.new.<kind>.<item>`, `whatsnew.*`. Students in Grade 5 and below read the `.y` version of a key when it exists (`gt()` in `web/src/guide.ts`). Completing a tour also records `whatsnew-<GUIDE_VERSION>` in `tour_seen`; people who finished earlier see a one-time banner until they dismiss it or open the news. Any release that adds or changes a feature updates these and bumps `GUIDE_VERSION`.
 
 ## Testing map
 
