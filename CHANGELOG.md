@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.38.0] - 2026-12-01
+### Added
+- Pictures in the orientation tours, above the title of each step that has no part of the page to point at. Caregivers: approving a device (the code on the student's screen and the approve box), goals, messages and family goals, printed worksheets, Light, Dark or System, and sharing with another caregiver. Students: hints (three kinds of help), the scratchpad (Pen, Erase and Undo), earning XP (the avatar, level, XP bar and colours to unlock), the skill map, and working from paper.
+
+### Notes
+- The pictures are drawn in code (`web/src/tourVisuals.tsx`), are decorative (hidden from screen readers) and are kept small so the step card stays short on a phone. A test fails when a step with nothing to highlight has no picture, apart from the welcome and "Learn it first" steps. Older and younger students see the same pictures with their own wording.
+
 ## [3.37.0] - 2026-11-30
 ### Added
 - "What is new" now shows a small picture wherever it can: on the card that offers the news, on each step of the "Show me" walkthrough, and beside each item on the Help page. The new certificates show a miniature of the gold-bordered certificate; the printed-sheet help shows a sheet with its QR code beside the tablet's question numbers; the scratchpad eraser shows a line with a gap rubbed out by the ring.

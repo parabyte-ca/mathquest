@@ -3,6 +3,7 @@ import { api, type Me } from './api';
 import { t, useLang } from './i18n';
 import { gt, isYounger } from './guide';
 import { NewsVisual } from './newsVisuals';
+import { TourVisual } from './tourVisuals';
 import { WHATS_NEW, whatsNewTour } from '../../shared/guide';
 
 export type TourKind = 'caregiver' | 'student';
@@ -128,7 +129,7 @@ function TourCard({ a, younger }: { a: Active; younger: boolean }) {
   return (
     <section class="tour" role="region" aria-label={a.news ? t('tour.newLabel') : t('tour.label')} onKeyDown={(e) => { if (e.key === 'Escape') void finish(); }}>
       <p class="eyebrow">{a.news ? t('tour.newLabel') : t('tour.label')} · {t('tour.step', { n: i + 1, total: steps.length })}</p>
-      {a.news && <NewsVisual id={step.id} />}
+      {a.news ? <NewsVisual id={step.id} /> : <TourVisual kind={a.kind} id={step.id} />}
       <h2 id="tour-title" tabIndex={-1} ref={heading}>{text('title')}</h2>
       <p>{text('body')}</p>
       <p class="sr" role="status" aria-live="polite">{t('tour.step', { n: i + 1, total: steps.length })}: {text('title')}</p>

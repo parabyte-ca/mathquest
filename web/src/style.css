@@ -556,3 +556,8 @@ figure.newsvis { margin: 0.25rem 0 0.5rem; }
 .nv-sheet, .nv-eraser { max-width: 17rem; }
 .help ul.plain li figure.newsvis { margin-bottom: 0.4rem; }
 html.hc .nv { border: 2px solid #fff; }
+
+/* Orientation steps: keep the picture small so the sticky step card stays short, most of all on a phone */
+.tour figure.newsvis { margin: 0 0 0.35rem; }
+.tour .nv { max-width: 12rem; }
+@media (min-width: 40rem) { .tour .nv { max-width: 15rem; } }
