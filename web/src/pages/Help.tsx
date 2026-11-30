@@ -3,6 +3,7 @@ import { api, type Me } from '../api';
 import { gt, guideKind, isYounger } from '../guide';
 import { t, useLang } from '../i18n';
 import { startTour } from '../tour';
+import { NewsVisual } from '../newsVisuals';
 import { HELP_TOPICS, WHATS_NEW, whatsNewTour } from '../../../shared/guide';
 
 /** Every feature in one place, in short topics. Students see the younger or older wording for their grade. */
@@ -29,7 +30,7 @@ export function Help({ me, go }: { me: Me; go: (to: string) => void }) {
         <h2 id="help-new">{t('help.new')}</h2>
         <div class="btnrow"><button type="button" onClick={() => { go(home); startTour(kind, true, true); }}>{t('whatsnew.show')}</button></div>
         <ul class="plain">
-          {WHATS_NEW[kind].map((id) => <li key={id}>{gt(`help.new.${kind}.${id}`, y)}</li>)}
+          {WHATS_NEW[kind].map((id) => <li key={id}><NewsVisual id={id} />{gt(`help.new.${kind}.${id}`, y)}</li>)}
         </ul>
       </section>
       <section class="card">

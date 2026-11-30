@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.37.0] - 2026-11-30
+### Added
+- "What is new" now shows a small picture wherever it can: on the card that offers the news, on each step of the "Show me" walkthrough, and beside each item on the Help page. The new certificates show a miniature of the gold-bordered certificate; the printed-sheet help shows a sheet with its QR code beside the tablet's question numbers; the scratchpad eraser shows a line with a gap rubbed out by the ring.
+
+### Notes
+- The pictures are drawn in code from the app's own shapes and colours, are decorative (the words beside them say the same thing, so screen readers skip them), and work in light, dark and high-contrast looks. Every item in the news list must have a picture (`web/src/newsVisuals.tsx`); a test fails if one is missing.
+
 ## [3.36.0] - 2026-11-30
 ### Changed
 - Certificates are redesigned as classic awards on a landscape Letter page: an ornate gold border with scrolled corners and a cartouche on the middle of each edge, the shield logo at the top, an italic name, the student's own avatar (with its frame) beside the name, a ribbon seal in the middle, a line for the caregiver to sign with their printed name and role, and the date on a line.
