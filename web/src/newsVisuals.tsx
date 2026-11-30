@@ -17,7 +17,7 @@ function Certificates(): JSX.Element {
   return (
     <svg {...BASE} viewBox="0 0 1100 850" class="nv nv-cert">
       <rect width="1100" height="850" fill="#fffaf0" />
-      <g color="#b8860b" dangerouslySetInnerHTML={{ __html: borderSvg('baroque').replace(/var\(--paper\)/g, '#fffaf0') }} />
+      <svg x="0" y="0" width="1100" height="850" viewBox="0 0 1100 850" style={{ color: '#b8860b' }} dangerouslySetInnerHTML={{ __html: borderSvg('baroque').replace(/var\(--paper\)/g, '#fffaf0') }} />
       <text x="550" y="270" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="700" fill="#1b2d6b">Certificate of achievement</text>
       <text x="550" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="120" font-style="italic" fill="#1b2d6b">Robin</text>
       <path d="M330 470H770" stroke="#b8860b" stroke-width="5" />

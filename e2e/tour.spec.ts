@@ -97,14 +97,14 @@ test('the Help page explains everything in short topics, in the younger or older
   await page.reload();
   const news = page.getByRole('region', { name: 'What is new in MathQuest' });
   await expect(news).toBeVisible();
-  await expect(news.locator('figure.newsvis svg')).toBeVisible(); // a small picture of the new certificate
+  await expect(news.locator('figure.newsvis > svg')).toBeVisible(); // a small picture of the new certificate
   await scan(page, 'what is new banner');
   // "Show me" walks through only what is new, then remembers it
   await news.getByRole('button', { name: 'Show me' }).click();
   const newTour = page.getByRole('region', { name: 'What is new', exact: true });
   await expect(newTour.locator('.eyebrow')).toContainText('Step 1 of 1');
   await expect(page.locator('#tour-title')).toHaveText('New certificates');
-  await expect(newTour.locator('figure.newsvis svg.nv-cert')).toBeVisible();
+  await expect(newTour.locator('figure.newsvis > svg.nv-cert')).toBeVisible();
   await scan(page, 'what is new tour');
   await newTour.getByRole('button', { name: 'Done' }).click();
   await expect(page.locator('.tour')).toHaveCount(0);
@@ -127,7 +127,7 @@ test('the Help page explains everything in short topics, in the younger or older
   await page.getByRole('button', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { name: 'Help', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'What is new' })).toBeVisible();
-  await expect(page.locator('#new figure.newsvis svg')).toBeVisible();
+  await expect(page.locator('#new figure.newsvis > svg')).toBeVisible();
   await page.getByText('Printed worksheets and marking', { exact: true }).click();
   await expect(page.getByText('Every page carries a QR code and a short code')).toBeVisible();
   await scan(page, 'caregiver help');
