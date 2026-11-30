@@ -522,3 +522,8 @@ details.rowdisc > :not(summary), details.household > :not(summary) { padding-bot
 .scratch-tools { display: inline-flex; gap: 0.35rem; }
 button.tool { margin-top: 0; }
 button.tool[aria-pressed='true'] { background: var(--brand); color: var(--brand-text); }
+
+/* Working from a printed sheet: question numbers */
+.numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr)); gap: 0.5rem; }
+.numgrid button.num { margin-top: 0; font-size: 1.1rem; }
+.numgrid button.num[aria-pressed='true'] { background: var(--brand); color: var(--brand-text); }

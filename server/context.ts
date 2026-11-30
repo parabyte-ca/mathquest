@@ -61,6 +61,8 @@ export interface Ctx {
     picker: RateLimiter;
     /** Looking a printed sheet up by its code. */
     sheetCode: RateLimiter;
+    /** A student asking for a hint while working from a printed sheet. */
+    sheetHelp: RateLimiter;
   };
 }
 
@@ -77,6 +79,7 @@ export function makeLimits(now: () => number): Ctx['limits'] {
     photo: new RateLimiter(10, H, now),
     picker: new RateLimiter(60, 600_000, now),
     sheetCode: new RateLimiter(30, 600_000, now),
+    sheetHelp: new RateLimiter(120, 600_000, now),
   };
 }
 
