@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.35.0] - 2026-11-30
+### Changed
+- The logo is redrawn as a vector (a small SVG, about 3 KB, replacing the 50 KB picture), so it stays sharp at any size on any screen. It is the same shield, sigma, compass and rocket in the same colours, with slightly tidier drawing and bolder outlines that hold up at small sizes. Approved by the owner on 30 November 2026.
+- The shield is much bigger in the install icons: it fills 90% of the height of the standard icons (it was about 70%) and 70% of the round icon, which keeps the whole shield inside the middle 80% that every phone shape leaves visible (it was about half). The icons are now drawn from the vector, so they are sharp. The browser tab icon and the logo in the top bar use the vector as well, and the service worker keeps the logo for offline use.
+
+### Notes
+- To change the logo again, edit `web/public/brand/logo.svg`, copy it over `web/public/favicon.svg`, and run `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium node scripts/make-icons.mjs`. A test checks that the two files match, that the logo has no scripts or links, and that the maskable shield fits the safe area. People who installed the app before may need to remove and re-add it to see the new home-screen icon.
+
 ## [3.34.0] - 2026-11-30
 ### Added
 - Students can use the app beside a printed worksheet. They open the sheet by scanning its QR code on their own device, typing its short code, or choosing it from "Working from a printed sheet" on their page (which lists the sheets their caregiver printed). They pick a question number and get a scratchpad and hints for it. The questions themselves stay on the paper, and the app never shows them or their answers.

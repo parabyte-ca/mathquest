@@ -155,7 +155,7 @@ function Shell(p: { path: string; me: Me | null | undefined; signOut: () => void
     <>
       <a class="skip" href="#main">Skip to content</a>
       <header class="bar">
-        <a class="brand" href="/app" onClick={(e) => { e.preventDefault(); p.go('/app'); }}><img src="/brand/logo.png" alt="" width="30" height="30" />{t('app.name')}</a>
+        <a class="brand" href="/app" onClick={(e) => { e.preventDefault(); p.go('/app'); }}><img src="/brand/logo.svg" alt="" width="29" height="30" />{t('app.name')}</a>
         <nav aria-label="Main">
           <NavMenu>
             {theme && p.onTheme && <ThemeChoice value={theme} onChoose={p.onTheme} />}

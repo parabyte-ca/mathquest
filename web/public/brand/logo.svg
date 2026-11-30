@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 206" role="img" aria-label="MathQuest">
+  <defs>
+    <clipPath id="in"><path d="M100 17 L180 40 V108 Q180 158 100 196 Q20 158 20 108 V40 Z"/></clipPath>
+  </defs>
+  <path d="M100 4 L192 30 V108 Q192 168 100 205 Q8 168 8 108 V30 Z" fill="#1b2d6b"/>
+  <path d="M100 10 L186 34 V108 Q186 164 100 199 Q14 164 14 108 V34 Z" fill="#fff"/>
+  <g clip-path="url(#in)">
+    <rect x="0" y="0" width="100" height="206" fill="#1f5fd6"/>
+    <rect x="100" y="0" width="100" height="206" fill="#fbb02d"/>
+    <path d="M100 17 L180 40 V70 Q150 40 100 46 Z" fill="#fff" opacity=".12"/>
+  </g>
+  <!-- sigma -->
+  <path d="M38 56 H74 V68 H56 L66 80 L56 92 H74 V104 H38 V98 L52 80 L38 62 Z" fill="#fff"/>
+  <!-- compass -->
+  <path d="M100 74 L117 132 L111 134 L97 92 Z" fill="#dfe6f5" stroke="#1b2d6b" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M97 74 L78 152 L84 154 L102 92 Z" fill="#fff" stroke="#1b2d6b" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M88 124 H104" stroke="#1b2d6b" stroke-width="1.6"/>
+  <circle cx="98" cy="62" r="14" fill="#f26b21" stroke="#1b2d6b" stroke-width="2"/>
+  <circle cx="98" cy="62" r="6.5" fill="#1b2d6b"/>
+  <rect x="95.5" y="37" width="5" height="12" rx="2" fill="#1b2d6b"/>
+  <!-- rocket -->
+  <g transform="translate(146 100) rotate(38) scale(.8) translate(-140 -98)">
+    <path d="M128 130 H152 L148 168 Q140 182 132 168 Z" fill="#f26b21" stroke="#1b2d6b" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M133 130 H147 L144 158 Q140 166 136 158 Z" fill="#fbd02d"/>
+    <path d="M140 34 C160 56 162 96 155 128 H125 C118 96 120 56 140 34 Z" fill="#fff" stroke="#1b2d6b" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M140 34 C148 43 153 52 155 62 H125 C127 52 132 43 140 34 Z" fill="#f26b21" stroke="#1b2d6b" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="140" cy="88" r="11" fill="#1f5fd6" stroke="#1b2d6b" stroke-width="2.4"/>
+    <circle cx="136.5" cy="84.5" r="3.2" fill="#fff" opacity=".6"/>
+    <path d="M125 104 L108 134 L125 128 Z" fill="#f26b21" stroke="#1b2d6b" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M155 104 L172 134 L155 128 Z" fill="#f26b21" stroke="#1b2d6b" stroke-width="2.2" stroke-linejoin="round"/>
+  </g>
+</svg>

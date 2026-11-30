@@ -54,6 +54,35 @@ describe('install icons and colours', () => {
     expect(manifest.theme_color).toBe('#1565c0');
   });
   it('has a favicon that shows the logo', () => {
-    expect(readFileSync('web/public/favicon.svg', 'utf8')).toMatch(/<svg[\s\S]*<image href="data:image\/png;base64,/);
+    const fav = readFileSync('web/public/favicon.svg', 'utf8');
+    expect(fav).toBe(readFileSync('web/public/brand/logo.svg', 'utf8'));
+    expect(fav).toMatch(/<svg[^>]*aria-label="MathQuest"/);
+  });
+});
+
+describe('the vector logo and the bigger shield', () => {
+  const logo = readFileSync('web/public/brand/logo.svg', 'utf8');
+  it('is one small, self-contained drawing: no scripts, links, pictures or fonts', () => {
+    expect(logo.length).toBeLessThan(8000);
+    expect(logo).not.toMatch(/<script|<image|<foreignObject|<text|href=|xlink|javascript:|@import|url\((?!#)/i);
+    expect(logo).toMatch(/viewBox="0 0 200 206"/);
+    expect(logo).toMatch(/role="img"/);
+    expect(logo).toMatch(/aria-label="MathQuest"/);
+  });
+  it('is the one the top bar shows, and the service worker keeps it for offline', () => {
+    expect(readFileSync('web/src/main.tsx', 'utf8')).toContain('src="/brand/logo.svg"');
+    expect(readFileSync('web/public/sw.js', 'utf8')).toContain("startsWith('/brand/')");
+  });
+  it('fills most of a standard icon, and keeps the whole shield inside the safe area of a round one', () => {
+    const cfg = readFileSync('scripts/make-icons-config.mjs', 'utf8');
+    const SHIELD_SHARE = { standard: Number(/standard: ([\d.]+)/.exec(cfg)![1]), maskable: Number(/maskable: ([\d.]+)/.exec(cfg)![1]) };
+    expect(SHIELD_SHARE.standard).toBeGreaterThanOrEqual(0.85);
+    expect(SHIELD_SHARE.maskable).toBeLessThanOrEqual(0.72);
+    // the outer shield's top corners are the points farthest from the middle; they must sit inside the circle that is 80% of the icon wide
+    const m = /d="M100 4 L(\d+) (\d+)/.exec(logo)!;
+    const [cx, cy] = [100, 103]; // the middle of the 200 x 206 drawing
+    const scale = SHIELD_SHARE.maskable / 206; // icon widths per drawing unit
+    const dist = Math.hypot((Number(m[1]) - cx) * scale, (Number(m[2]) - cy) * scale);
+    expect(dist).toBeLessThanOrEqual(0.4 + 1e-9);
   });
 });
