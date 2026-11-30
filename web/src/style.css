@@ -548,3 +548,11 @@ button.tool[aria-pressed='true'] { background: var(--brand); color: var(--brand-
 .numgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr)); gap: 0.5rem; }
 .numgrid button.num { margin-top: 0; font-size: 1.1rem; }
 .numgrid button.num[aria-pressed='true'] { background: var(--brand); color: var(--brand-text); }
+
+/* "What is new": a small picture beside or above the words */
+figure.newsvis { margin: 0.25rem 0 0.5rem; }
+.nv { display: block; width: 100%; max-width: 15rem; height: auto; color: var(--brand); border-radius: 8px; }
+.nv-cert { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25); }
+.nv-sheet, .nv-eraser { max-width: 17rem; }
+.help ul.plain li figure.newsvis { margin-bottom: 0.4rem; }
+html.hc .nv { border: 2px solid #fff; }

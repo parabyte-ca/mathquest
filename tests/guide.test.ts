@@ -56,6 +56,17 @@ describe('walkthroughs and Help page', () => {
     }
   });
 
+  it('shows a picture for every "what is new" item, and the pictures are decorative, self-contained drawings', () => {
+    const src = readFileSync('web/src/newsVisuals.tsx', 'utf8');
+    const keys = [...(/NEWS_VISUALS[^{]*\{([^}]*)\}/.exec(src)![1]!).matchAll(/(\w+):/g)].map((m) => m[1]!);
+    for (const kind of ['caregiver', 'student'] as const) for (const id of WHATS_NEW[kind]) expect(keys, `a picture for ${kind}.${id}`).toContain(id);
+    expect(src).toContain("'aria-hidden': 'true'"); // the words beside a picture say the same, so it is hidden from screen readers
+    expect(src).not.toMatch(/<script|<image|href=|xlink|javascript:|<foreignObject/i);
+    // shown where the news is: the card, the walkthrough and the Help page
+    for (const f of ['web/src/tour.tsx', 'web/src/pages/Help.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('<NewsVisual');
+    expect(readFileSync('web/src/tour.tsx', 'utf8').match(/<NewsVisual/g)!.length).toBeGreaterThanOrEqual(2);
+  });
+
   it('the main student tour has its own step for working from a printed sheet', () => {
     expect(tourSteps('student')).toContain('sheet');
     expect(tourSteps('caregiver')).toContain('worksheets');

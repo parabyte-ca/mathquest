@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { api, type Me } from './api';
 import { t, useLang } from './i18n';
 import { gt, isYounger } from './guide';
+import { NewsVisual } from './newsVisuals';
 import { WHATS_NEW, whatsNewTour } from '../../shared/guide';
 
 export type TourKind = 'caregiver' | 'student';
@@ -84,6 +85,7 @@ export function TourHost({ me, path, go }: { me: Me | null | undefined; path: st
     return (
       <section class="whatsnew card" role="region" aria-label={t('whatsnew.title')}>
         <h2>{t('whatsnew.title')}</h2>
+        <NewsVisual id={WHATS_NEW[kind][0] ?? ''} />
         <p>{gt(`whatsnew.${kind}.body`, y)}</p>
         <div class="btnrow">
           <button type="button" onClick={() => { setNews(false); startTour(kind, true, true); }}>{t('whatsnew.show')}</button>
@@ -126,6 +128,7 @@ function TourCard({ a, younger }: { a: Active; younger: boolean }) {
   return (
     <section class="tour" role="region" aria-label={a.news ? t('tour.newLabel') : t('tour.label')} onKeyDown={(e) => { if (e.key === 'Escape') void finish(); }}>
       <p class="eyebrow">{a.news ? t('tour.newLabel') : t('tour.label')} · {t('tour.step', { n: i + 1, total: steps.length })}</p>
+      {a.news && <NewsVisual id={step.id} />}
       <h2 id="tour-title" tabIndex={-1} ref={heading}>{text('title')}</h2>
       <p>{text('body')}</p>
       <p class="sr" role="status" aria-live="polite">{t('tour.step', { n: i + 1, total: steps.length })}: {text('title')}</p>
