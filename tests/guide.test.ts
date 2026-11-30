@@ -62,8 +62,9 @@ describe('walkthroughs and Help page', () => {
   });
 
   it('knows the shape of the news tour and who counts as younger', () => {
-    expect(whatsNewTour()).toBe(`whatsnew-${GUIDE_VERSION}`);
-    expect(GUIDE_VERSION).toBe(2);
+    expect(whatsNewTour('caregiver')).toBe(`whatsnew-${GUIDE_VERSION.caregiver}`);
+    expect(whatsNewTour('student')).toBe(`whatsnew-${GUIDE_VERSION.student}`);
+    expect(GUIDE_VERSION).toEqual({ caregiver: 3, student: 2 });
     expect(isWhatsNewTour('whatsnew-1')).toBe(true);
     expect(isWhatsNewTour('whatsnew-')).toBe(false);
     expect(isWhatsNewTour('student')).toBe(false);

@@ -613,10 +613,37 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await expect(parent.locator('.certificate')).toContainText('Robin');
   await scanOf(parent, 'certificate');
   await noHorizontalScroll(parent);
+  // the ornate gold border, the student's avatar, the seal, and a landscape Letter shape
+  const cert = parent.locator('.certificate');
+  await expect(cert.locator('svg.border')).toBeVisible();
+  await expect(cert.locator('.cert-av svg')).toBeVisible();
+  await expect(cert.locator('.cert-seal')).toBeVisible();
+  const box = (await cert.boundingBox())!;
+  expect(box.width / box.height).toBeCloseTo(11 / 8.5, 1);
+  await expect(cert).toHaveClass(/d-classic/);
+  expect(await cert.evaluate((e) => getComputedStyle(e.querySelector('svg.border')!).color)).toBe('rgb(184, 134, 11)'); // gold
+  // a design can be chosen before printing, and is remembered
+  for (const [name, cls] of [["Student's colours", 'd-student'], ['Black and white', 'd-bw'], ['Classic gold', 'd-classic']] as const) {
+    await parent.getByRole('button', { name, exact: true }).click();
+    await expect(parent.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(cert).toHaveClass(new RegExp(cls));
+    await scanOf(parent, `certificate ${name}`);
+  }
+  await parent.getByRole('button', { name: 'Black and white', exact: true }).click();
+  await parent.reload();
+  await expect(parent.locator('.certificate')).toHaveClass(/d-bw/);
+  await parent.getByRole('button', { name: 'Classic gold', exact: true }).click();
+  // printing: the page controls go away, the certificate is a full landscape Letter page, and the landscape rule is on only for this page
   await parent.emulateMedia({ media: 'print' });
   await expect(parent.getByRole('button', { name: 'Print certificate' })).toBeHidden();
   await expect(parent.locator('.certificate')).toBeVisible();
+  const printed = (await parent.locator('.certificate').boundingBox())!;
+  expect(Math.round(printed.width)).toBe(1056); // 11 inches
+  expect(Math.round(printed.height)).toBe(816); // 8.5 inches
+  expect(await parent.evaluate(() => Array.from(document.querySelectorAll('style')).some((e) => e.textContent?.includes('letter landscape')))).toBe(true);
   await parent.emulateMedia({ media: 'screen' });
+  await parent.goto(`/app/progress?student=${studentId(username)}`);
+  expect(await parent.evaluate(() => Array.from(document.querySelectorAll('style')).some((e) => e.textContent?.includes('letter landscape')))).toBe(false);
 });
 
 test('protractor lesson: a student draws an angle by moving the arm (slider or drag), and gets it checked; the graph and figure lessons show their pictures with a text equivalent', async ({ page, browser, baseURL }, info) => {

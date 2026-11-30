@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.36.0] - 2026-11-30
+### Changed
+- Certificates are redesigned as classic awards on a landscape Letter page: an ornate gold border with scrolled corners and a cartouche on the middle of each edge, the shield logo at the top, an italic name, the student's own avatar (with its frame) beside the name, a ribbon seal in the middle, a line for the caregiver to sign with their printed name and role, and the date on a line.
+- Each kind of achievement has its own accent: goal reached is blue with a target, badge earned is brown-gold with a star, level reached is orange with a rocket, and family goal is green with a house. The words are unchanged, in English or French as before.
+- Choose a design before printing: Classic gold (the default), the student's colours (the border and writing take the colour the student chose; a colour too pale for white paper, such as Twilight, uses Classic), or Black and white (no tints, for any printer). The choice is remembered on that device.
+- Printing uses a landscape Letter page with no margins, only for the certificate page; worksheets still print portrait.
+- Caregivers who finished the tour are offered "What is new" once about the new certificates (the guide now has a separate version for caregivers and for students, so news for one is not offered to the other).
+
+### Notes
+- The border is drawn in code (no pictures), so it stays sharp when printed and takes its colour from the design. Two more borders, filigree lace and art deco, are drawn and tested but not offered; they are kept ready to offer caregivers as a choice later.
+- The name uses the device's own serif font, so nothing extra loads and it works offline.
+
 ## [3.35.0] - 2026-11-30
 ### Changed
 - The logo is redrawn as a vector (a small SVG, about 3 KB, replacing the 50 KB picture), so it stays sharp at any size on any screen. It is the same shield, sigma, compass and rocket in the same colours, with slightly tidier drawing and bolder outlines that hold up at small sizes. Approved by the owner on 30 November 2026.

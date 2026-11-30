@@ -1,10 +1,10 @@
-/** The walkthroughs and the Help page. Bump GUIDE_VERSION whenever a feature is added or materially changed, and update the "what's new" items below,
+/** The walkthroughs and the Help page. Bump that kind's GUIDE_VERSION whenever a feature is added or materially changed, and update the "what's new" items below,
  *  so people who finished an earlier tour are offered the new material once (see docs/skill-updates, release checklist). */
-export const GUIDE_VERSION = 2;
-export const whatsNewTour = (v: number = GUIDE_VERSION): string => `whatsnew-${v}`;
-export const isWhatsNewTour = (s: string): boolean => /^whatsnew-\d{1,3}$/.test(s);
-
 export type GuideKind = 'caregiver' | 'student';
+/** Caregivers and students have their own version, so news for one kind is not offered to the other. */
+export const GUIDE_VERSION: Record<GuideKind, number> = { caregiver: 3, student: 2 };
+export const whatsNewTour = (kind: GuideKind, v: number = GUIDE_VERSION[kind]): string => `whatsnew-${v}`;
+export const isWhatsNewTour = (s: string): boolean => /^whatsnew-\d{1,3}$/.test(s);
 
 /** Help page topics, in reading order. Text is in the locale files under help.<kind>.<id>.title and .body (students also have .body.y for the younger band). */
 export const HELP_TOPICS: Record<GuideKind, readonly string[]> = {
@@ -12,9 +12,9 @@ export const HELP_TOPICS: Record<GuideKind, readonly string[]> = {
   student: ['practise', 'learn', 'hints', 'tools', 'sheet', 'map', 'rewards', 'voice', 'switch', 'offline'],
 };
 
-/** What is new in the current GUIDE_VERSION: help.new.<kind>.<id> in the locale files. */
+/** What is new in the current version of each kind's guide: help.new.<kind>.<id> and news.<kind>.<id>.title|body in the locale files. */
 export const WHATS_NEW: Record<GuideKind, readonly string[]> = {
-  caregiver: ['sheet', 'eraser'],
+  caregiver: ['certificates'],
   student: ['sheet', 'eraser'],
 };
 
