@@ -4,6 +4,8 @@ import type { Text } from '../../../shared/items/types';
 import { api } from '../api';
 import { getLang, t, useLang } from '../i18n';
 import { tt } from '../MathText';
+import { whatsNewTour } from '../../../shared/guide';
+import { gradesOf, highlight, parseQuery, searchExpectations } from '../../../shared/worksheetSearch';
 
 interface Goal { id: string; title: string; note: string; xpTarget: number; progress: number; reached: boolean; redeemed: boolean; archived: boolean }
 interface Msg { id: string; from: string; body: string; createdAt: number; read: boolean }
@@ -229,8 +231,19 @@ function WorksheetBuilder({ id, grade, go }: { id: string; grade: number; go: (t
       if (first) setFocus(first.code);
     });
   }, [id]);
+  const [query, setQuery] = useState('');
+  // The "New" label shows until the caregiver has seen the news about the search (the card, its walkthrough or the Help page).
+  const [isNew, setIsNew] = useState(false);
+  useEffect(() => { void api<{ done: string[] }>('GET', '/tours').then((r) => { if (r.ok) setIsNew(!r.data.done.includes(whatsNewTour('caregiver'))); }); }, []);
+  const [findGrade, setFindGrade] = useState('');
   const topics = picked.length ? picked : focus ? [focus] : [];
   const addTopic = () => { if (focus && picked.length < 6 && !picked.includes(focus)) setPicked([...picked, focus]); };
+  // Searching by words and grade: shown once something is typed or a grade is chosen. A result adds the topic to the sheet.
+  const searching = query.trim() !== '' || findGrade !== '';
+  const hits = searching ? searchExpectations(exps, query, findGrade ? Number(findGrade) : null) : [];
+  const shown = hits.slice(0, 20);
+  const words = parseQuery(query).words;
+  const addResult = (code: string) => { if (picked.length < 6 && !picked.includes(code)) { setPicked([...picked, code]); setFocus(code); } };
   const open = (e: Event) => {
     e.preventDefault();
     const seed = 1 + Math.floor(Math.random() * 1_000_000_000);
@@ -242,6 +255,34 @@ function WorksheetBuilder({ id, grade, go }: { id: string; grade: number; go: (t
       <h2 id="ws-title">{t('ws.title')}</h2>
       <p class="muted">{t('ws.help')}</p>
       <form onSubmit={open}>
+        <div class="wsfind" data-tour="ws-find">
+          <label for="ws-find">{t('ws.find')} {isNew && <span class="newpill">{t('ws.new')}</span>}</label>
+          <p class="muted small" id="ws-find-help">{t('ws.findHelp')}</p>
+          <div class="wsfind-row">
+            <input id="ws-find" type="search" value={query} autoComplete="off" aria-describedby="ws-find-help" onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />
+            <select id="ws-find-grade" aria-label={t('caregiver.grade')} value={findGrade} onChange={(e) => setFindGrade((e.target as HTMLSelectElement).value)}>
+              <option value="">{t('ws.allGrades')}</option>
+              {gradesOf(exps).map((g) => <option key={g} value={String(g)}>{t('caregiver.grade')} {g}</option>)}
+            </select>
+          </div>
+          {searching && (
+            <>
+              <p class="muted small" role="status" aria-live="polite">{hits.length === 0 ? t('ws.foundNone') : hits.length === 1 ? t('ws.foundOne') : t('ws.found', { n: hits.length })}{hits.length > shown.length ? ` ${t('ws.foundMore', { n: shown.length })}` : ''}</p>
+              <ul class="wsresults">
+                {shown.map(({ item: e }) => {
+                  const added = picked.includes(e.code);
+                  return (
+                    <li key={e.code}>
+                      <span class="wschip">{t('caregiver.grade')} {e.grade}{e.course ? ` · ${e.course}` : ''}</span>
+                      <span class="wstext"><b>{e.code}</b> · {e.strandName}: {highlight(e.text.slice(0, 110), words).map((sg, i) => (sg.hit ? <mark key={i}>{sg.text}</mark> : sg.text))}</span>
+                      <button type="button" class="secondary small" disabled={added || picked.length >= 6} aria-label={added ? t('ws.addedAria', { code: e.code }) : t('ws.addResultAria', { code: e.code, text: e.text.slice(0, 60) })} onClick={() => addResult(e.code)}>{added ? t('ws.added') : t('ws.addResult')}</button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          )}
+        </div>
         <label for="ws-topic">{t('ws.topic')}</label>
         <select id="ws-topic" value={focus} onChange={(e) => setFocus((e.target as HTMLSelectElement).value)}>
           {groups.map((g) => (

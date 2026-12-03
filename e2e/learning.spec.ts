@@ -472,6 +472,32 @@ test('rewards, caregiver progress and goals, printable worksheets, and the new s
   await expect(parent.locator('li.goal', { hasText: 'Movie night' })).toHaveCount(0);
   await expect(parent.getByRole('button', { name: /Goal: Movie night/ })).toBeVisible();
 
+  // finding a topic by words and by grade
+  const find = parent.getByLabel('Find a topic');
+  await find.fill('zzzzqq');
+  await expect(parent.getByText('No topics match.')).toBeVisible();
+  await find.fill('grade 5');
+  await expect(parent.getByText(/\d+ topics found\./)).toBeVisible();
+  const chips = await parent.locator('ul.wsresults .wschip').allTextContents();
+  expect(chips.length).toBeGreaterThan(1);
+  expect(chips.every((c) => c.startsWith('Grade 5'))).toBe(true);
+  await find.fill('number');
+  await expect(parent.locator('ul.wsresults mark').first()).toBeVisible(); // the matching word is marked
+  await parent.getByLabel('Grade', { exact: true }).selectOption('6');
+  expect((await parent.locator('ul.wsresults .wschip').allTextContents()).every((c) => c.startsWith('Grade 6'))).toBe(true);
+  await parent.getByLabel('Grade', { exact: true }).selectOption('5');
+  await find.fill('G5.C2.3'); // a topic code finds that topic
+  await scanOf(parent, 'worksheet topic search');
+  await noHorizontalScroll(parent);
+  const result = parent.locator('ul.wsresults li', { hasText: 'G5.C2.3' });
+  await expect(result).toBeVisible();
+  await result.getByRole('button', { name: /^Add G5\.C2\.3/ }).click();
+  await expect(result.getByRole('button', { name: 'G5.C2.3 is on the sheet' })).toBeDisabled();
+  await expect(parent.locator('ul.plain li', { hasText: 'G5.C2.3' })).toBeVisible(); // on the sheet's list of topics
+  await find.fill('');
+  await parent.getByLabel('Grade', { exact: true }).selectOption('');
+  await expect(parent.locator('ul.wsresults')).toHaveCount(0);
+
   // a printable worksheet with an answer key
   await parent.getByLabel('Topic', { exact: true }).selectOption('G5.C2.3');
   await parent.getByLabel('Number of questions').fill('10');

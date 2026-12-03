@@ -552,7 +552,6 @@ button.tool[aria-pressed='true'] { background: var(--brand); color: var(--brand-
 /* "What is new": a small picture beside or above the words */
 figure.newsvis { margin: 0.25rem 0 0.5rem; }
 .nv { display: block; width: 100%; max-width: 15rem; height: auto; color: var(--brand); border-radius: 8px; }
-.nv-cert { box-shadow: 0 1px 6px rgba(0, 0, 0, 0.25); }
 .nv-sheet, .nv-eraser { max-width: 17rem; }
 .help ul.plain li figure.newsvis { margin-bottom: 0.4rem; }
 html.hc .nv { border: 2px solid #fff; }
@@ -561,3 +560,16 @@ html.hc .nv { border: 2px solid #fff; }
 .tour figure.newsvis { margin: 0 0 0.35rem; }
 .tour .nv { max-width: 12rem; }
 @media (min-width: 40rem) { .tour .nv { max-width: 15rem; } }
+
+/* Worksheet builder: find a topic by words and grade */
+.wsfind { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; }
+.wsfind-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+.wsfind-row input, .wsfind-row select { margin: 0; min-width: 0; }
+.newpill { display: inline-block; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; background: var(--orange); color: var(--on-orange); border-radius: 999px; padding: 0.05rem 0.5rem; vertical-align: middle; }
+ul.wsresults { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; max-height: 22rem; overflow-y: auto; }
+ul.wsresults li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.5rem; align-items: center; padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; }
+.wschip { font-size: 0.75rem; font-weight: 700; background: var(--blue-soft); color: var(--text); border-radius: 6px; padding: 0.1rem 0.45rem; white-space: nowrap; }
+.wstext { min-width: 0; overflow-wrap: anywhere; font-size: 0.9rem; }
+.wstext mark { background: var(--yellow-soft); color: var(--text); border-radius: 3px; padding: 0 0.1rem; }
+ul.wsresults li button { margin-top: 0; }
+@media (max-width: 34rem) { ul.wsresults li { grid-template-columns: 1fr auto; } .wschip { grid-column: 1 / -1; justify-self: start; } }

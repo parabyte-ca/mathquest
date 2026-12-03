@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.39.0] - 2026-12-03
+### Added
+- Search for worksheet topics. On a student's progress page, the Printable worksheet card has a new Find a topic box with a grade chooser. Type a word ("fractions"), a grade ("grade 7"), or both ("grade 7 algebra"), or just choose a grade, and the matching curriculum topics appear with your words marked. A topic code ("G5.B1.4") finds that topic. Add puts a match on the sheet (up to six topics). The old Topic list is still there.
+- A "New" label by the search box and the "What is new" offer with a small picture of the search, for caregivers who finished the tour earlier (their "Show me" walkthrough, the Help page and the worksheet topic text were updated).
+
+### Notes
+- Words match the topic's code, its strand name (Number, Algebra, Data…) and its wording, ignoring capitals and accents; every word must match. Results are ranked code first, then strand, then wording, and at most 20 are shown with a note to type more to narrow them.
+- The certificates "What is new" item is replaced by this one (the guide version for caregivers is now 4).
+
 ## [3.38.0] - 2026-12-01
 ### Added
 - Pictures in the orientation tours, above the title of each step that has no part of the page to point at. Caregivers: approving a device (the code on the student's screen and the approve box), goals, messages and family goals, printed worksheets, Light, Dark or System, and sharing with another caregiver. Students: hints (three kinds of help), the scratchpad (Pen, Erase and Undo), earning XP (the avatar, level, XP bar and colours to unlock), the skill map, and working from paper.
