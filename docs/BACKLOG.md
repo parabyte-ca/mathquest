@@ -30,7 +30,8 @@ The owner wants another parent to help test the app, so household and family acc
 | 14 | 3.33.0 (shipped) |
 | 18 | 3.36.0 (shipped) | Better-looking certificates: landscape Letter, ornate gold baroque border, avatar, seal, signature line, three designs to choose from, a look for each kind of achievement. | M |
 | 20 | 3.37.0 (shipped) | A small picture for each "What is new" item (card, walkthrough, Help page); a rule for every future release. | S |
-| 21 | 3.38.0 (in build) | Pictures for the orientation tour steps that have nothing to highlight (ten pictures, caregiver and student). | S |
+| 21 | 3.38.0 (shipped) | Pictures for the orientation tour steps that have nothing to highlight (ten pictures, caregiver and student). | S |
+| 22 | 3.39.0 (in build) | Search for worksheet topics by word and grade in the printable worksheet builder, with a "What is new" picture. | S |
 | 19 | proposed | Optional certificate borders: offer the filigree lace and art deco borders (already drawn in `web/src/certBorders.ts`, set `available`) as a caregiver choice beside the baroque one, and perhaps more designs. | S | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
 
 Another parent can already test today without any of this: the admin invites their email from the Admin page, they sign in and add their own children, and the household isolation in 3.12.0 keeps their family apart from every other.

@@ -1,5 +1,4 @@
 import type { JSX } from 'preact';
-import { borderSvg } from './certBorders';
 
 /**
  * A small picture for each item in "What is new" (shared/guide.ts WHATS_NEW), so people see the change as well as read about it.
@@ -8,22 +7,42 @@ import { borderSvg } from './certBorders';
  */
 const BASE = { role: 'presentation', 'aria-hidden': 'true', focusable: 'false' } as const;
 
-/** A miniature of the new certificate: the gold baroque border, the title, a name, and the seal. */
-function Certificates(): JSX.Element {
-  const rosette = Array.from({ length: 16 }, (_, i) => {
-    const a = (i * 22.5 * Math.PI) / 180;
-    return <circle key={i} cx={550 + 52 * Math.cos(a)} cy={650 + 52 * Math.sin(a)} r={13} />;
-  });
+/** The worksheet topic search: a box with what was typed, the grade chooser, and two matches with the words marked. */
+function WorksheetSearch(): JSX.Element {
   return (
-    <svg {...BASE} viewBox="0 0 1100 850" class="nv nv-cert">
-      <rect width="1100" height="850" fill="#fffaf0" />
-      <svg x="0" y="0" width="1100" height="850" viewBox="0 0 1100 850" style={{ color: '#b8860b' }} dangerouslySetInnerHTML={{ __html: borderSvg('baroque').replace(/var\(--paper\)/g, '#fffaf0') }} />
-      <text x="550" y="270" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="82" font-weight="700" fill="#1b2d6b">Certificate of achievement</text>
-      <text x="550" y="430" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="120" font-style="italic" fill="#1b2d6b">Robin</text>
-      <path d="M330 470H770" stroke="#b8860b" stroke-width="5" />
-      <path d="M300 560H460M640 560H800" stroke="#1b2d6b" stroke-width="3" />
-      <g fill="#b8860b">{rosette}<circle cx="550" cy="650" r="58" /></g>
-      <circle cx="550" cy="650" r="40" fill="#fffaf0" />
+    <svg {...BASE} viewBox="0 0 320 190" class="nv nv-search" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="178" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="16" y="16" width="196" height="30" rx="8" fill="#fff" stroke="#9aa6bd" stroke-width="2" />
+      <circle cx="33" cy="30" r="7" fill="none" stroke="#1565c0" stroke-width="2.5" />
+      <path d="M38 35l6 6" stroke="#1565c0" stroke-width="2.5" stroke-linecap="round" />
+      <text x="52" y="35" font-size="12" font-weight="700" fill="#1b2d6b">fractions</text>
+      <rect x="220" y="16" width="86" height="30" rx="8" fill="#e3eefb" stroke="#1565c0" stroke-width="2" />
+      <text x="232" y="35" font-size="11" font-weight="700" fill="#1b2d6b">Grade 6</text>
+      <path d="M287 28l5 6 5-6" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <text x="18" y="64" font-size="9.5" fill="#566074">2 topics found.</text>
+      <g>
+        <rect x="16" y="72" width="288" height="48" rx="8" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
+        <rect x="24" y="80" width="46" height="14" rx="5" fill="#e3eefb" />
+        <text x="47" y="90.500" font-size="8.500" font-weight="700" fill="#1b2d6b" text-anchor="middle">Grade 6</text>
+        <text x="76" y="91" font-size="10" font-weight="700" fill="#1b2d6b">G6.B1.3</text>
+        <rect x="24" y="98" width="52" height="14" rx="3" fill="#fff1c9" />
+        <text x="26" y="108.500" font-size="10.500" fill="#1b2d6b">Fractions</text>
+        <text x="82" y="108.500" font-size="10.500" fill="#1b2d6b">with unlike denominators</text>
+        <rect x="252" y="82" width="44" height="22" rx="7" fill="#1565c0" />
+        <text x="274" y="97" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Add</text>
+      </g>
+      <g>
+        <rect x="16" y="128" width="288" height="48" rx="8" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
+        <rect x="24" y="136" width="46" height="14" rx="5" fill="#e3eefb" />
+        <text x="47" y="146.500" font-size="8.500" font-weight="700" fill="#1b2d6b" text-anchor="middle">Grade 6</text>
+        <text x="76" y="147" font-size="10" font-weight="700" fill="#1b2d6b">G6.B2.1</text>
+        <text x="24" y="164.500" font-size="10.500" fill="#1b2d6b">Compare</text>
+        <rect x="78" y="154" width="54" height="14" rx="3" fill="#fff1c9" />
+        <text x="80" y="164.500" font-size="10.500" fill="#1b2d6b">fractions</text>
+        <text x="138" y="164.500" font-size="10.500" fill="#1b2d6b">and decimals</text>
+        <rect x="252" y="138" width="44" height="22" rx="7" fill="#e9eef7" />
+        <text x="274" y="153" font-size="10" font-weight="700" fill="#1b6e3c" text-anchor="middle">Added</text>
+      </g>
     </svg>
   );
 }
@@ -66,7 +85,7 @@ function Eraser(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { certificates: Certificates, sheet: Sheet, eraser: Eraser };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { worksheetSearch: WorksheetSearch, sheet: Sheet, eraser: Eraser };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {
