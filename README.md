@@ -10,6 +10,10 @@ MathQuest is a self-hosted practice app for Ontario students in Grades 5-12. Car
 
 This is the v2 rewrite, delivered in phases (see `docs/v2-plan.md`). **Phase 1 (Foundation)** shipped as 2.0.0: accounts, curriculum model, engine core and deployment. **Phase 2 (Learning experience)** shipped as 2.1.0: lessons with visuals and optional voice, the question player, hints and feedback, skill map and placement, on a Grade 5-6 number, fractions, decimals and coordinates seed set. **Phase 3 (Content)** is 2.2.0: the Grade 5-6 Number strand (45 micro-skills in all, 10 new lessons), Grade 5-6 strands C to F (algebra, data, spatial sense, financial literacy: 28 more skills and 10 more lessons, 2.2.2) and the Claude question-writer with an admin review queue and student reports. **Phase 4 (Motivation and caregivers)** is 2.3.0: XP, levels, streaks with freezes, badges, unlockable avatars and colour palettes, caregiver-set real-world goals, a caregiver progress dashboard, a weekly email and printable worksheets with answer keys. **Phase 5 (Polish)** is 2.4.0: first-run walkthroughs, an installable app that opens offline, a more informative admin Updates page, invitation notes and faster loading. **Phase 6 (Grades 7 to 12)** has begun: 2.5.0 added Grade 7 Number (15 micro-skills, 4 lessons) and 2.5.1 added the rest of Grade 7 (algebra, data, spatial sense, financial literacy: 26 more micro-skills, 8 more lessons), and 2.7.1 adds practice without internet (download a pack, answer offline, the server grades the answers when they are sent) and an "Install the app" button, 2.7.0 added Grade 8 Number (12 micro-skills, 4 lessons), 2.7.1 added Grade 8 algebra and data (11 micro-skills, 3 lessons), 2.7.2 added Grade 8 spatial sense and financial literacy (16 micro-skills, 5 lessons), which completed Grade 8, and 2.8.0 adds a quick check (placement) for each strand, Number to Financial Literacy, in Grades 5 to 8. Grade 9 is next.
 
+## Overview video
+
+A 68-second tour for caregivers: [`docs/media/mathquest-overview.mp4`](docs/media/mathquest-overview.mp4) (720p). It is generated, not edited by hand: `npm run demo:video` builds the app, films a seeded throwaway copy with Playwright (made-up caregiver and student only), and draws the titles, captions and transitions in `scripts/demo/make_video.py`. Run it again after a release to keep the video current. It needs Python 3 with Pillow, ffmpeg and the Inter font. Music: "Happy Home" from Mixkit (`scripts/demo/assets/music.m4a`).
+
 ## Features
 
 - Invite-only accounts: admin, caregiver and student roles; caregivers see only their own students and can share a student with a co-caregiver
@@ -149,6 +153,7 @@ npm run dev            # API on :8086 (tsx watch); `npx vite --config web/vite.c
 npm run typecheck && npm run i18n:check && npm test
 npm run build && npm run e2e     # set PW_CHROMIUM_PATH to use a pre-installed Chromium (includes an axe WCAG 2.2 AA scan)
 npm run curriculum:build         # regenerate content/curriculum.json from content/source/ontario
+npm run demo:video               # rebuild docs/media/mathquest-overview.mp4 (Playwright capture, then Pillow + ffmpeg)
 scripts/pin-actions.sh           # pin GitHub Actions to commit SHAs (needs internet)
 ```
 
