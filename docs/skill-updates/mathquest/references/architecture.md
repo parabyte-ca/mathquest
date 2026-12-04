@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.39.0 (updated 29 November 2026).
+Current as of 3.40.0 (updated 29 November 2026).
 
 ## Modules
 
@@ -64,13 +64,15 @@ Admin-only. Prompts carry skill ids, grade and tier, never student data. Drafts 
 
 ## Front end and look
 
-Preact, Vite, TypeScript, a strict CSP (images from `self` and `data:` only; nothing from third parties). The look is the soft theme: rewards strip as a floating pill, one round menu button (`NavMenu`, class `navsheet`; keep class names unique, the worksheet's `.sheet` once collided with the menu's), soft elevation, no outlines. `html[data-side]` separates the student and caregiver looks; tokens come from the palette as CSS variables. Disclosure headings (`summary`) are at least 44 px tall. Money is written with `f.D(amount)` in generators (the TeX macro `\dollar`, "$45.50" in English and "45,50 $" in French), never a literal `$`, which starts maths.
+Preact, Vite, TypeScript, a strict CSP (images from `self` and `data:` only; nothing from third parties, except that frames may come from `https://www.youtube-nocookie.com` for the overview video). The look is the soft theme: rewards strip as a floating pill, one round menu button (`NavMenu`, class `navsheet`; keep class names unique, the worksheet's `.sheet` once collided with the menu's), soft elevation, no outlines. `html[data-side]` separates the student and caregiver looks; tokens come from the palette as CSS variables. Disclosure headings (`summary`) are at least 44 px tall. Money is written with `f.D(amount)` in generators (the TeX macro `\dollar`, "$45.50" in English and "45,50 $" in French), never a literal `$`, which starts maths.
 
 The student scratchpad (`web/src/Scratchpad.tsx`) draws strokes on a canvas with Pen and Erase; the erase geometry and the undo history are pure code in `shared/scratch.ts` (`eraseAt` cuts strokes where the 12 px ring passes, `History` snapshots the whole drawing so drawing, erasing and Clear can all be undone). Nothing is saved or sent.
 
 The logo is a vector (`web/public/brand/logo.svg`, copied to `web/public/favicon.svg`); the PNG install icons are drawn from it by `scripts/make-icons.mjs` (shield 90% of the height on standard icons, 70% on the round one so the whole shield stays in the safe area; `scripts/make-icons-config.mjs` holds the numbers and `tests/icons.test.ts` checks them). Logo changes need the owner's sign-off.
 
 Certificates (`web/src/pages/Certificate.tsx`, `GET /students/:id/certificate`) print as a landscape Letter page sized in `cqw`, with the ornate border drawn in code by `web/src/certBorders.ts` (baroque offered; filigree and deco ready), colours from `shared/certificate.ts` (`certColours`: classic gold, student's colours with a contrast fallback, black and white), the student's avatar and frame, a ribbon seal and signature lines. The `@page` landscape rule is added only while that page is open, so worksheets keep printing portrait.
+
+The signed-out home page (`web/src/pages/Home.tsx`, shown at `/` and `/app` when nobody is signed in) puts the caregiver sign-in (`SignIn` with `home`), the student link and the overview video (`web/src/OverviewVideo.tsx`) together; other signed-out paths keep the plain `SignIn`. The video is on YouTube (id in `shared/video.ts`): a still picture kept on the server shows until play is pressed, then the player loads from the no-cookie address in a sandboxed frame (the one CSP exception, `frameSrc`); it is on the caregiver Help page too and never on student pages.
 
 ## Walkthroughs and the Help page
 

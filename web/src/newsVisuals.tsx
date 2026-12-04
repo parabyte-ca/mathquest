@@ -7,42 +7,29 @@ import type { JSX } from 'preact';
  */
 const BASE = { role: 'presentation', 'aria-hidden': 'true', focusable: 'false' } as const;
 
-/** The worksheet topic search: a box with what was typed, the grade chooser, and two matches with the words marked. */
-function WorksheetSearch(): JSX.Element {
+/** The new home page: the two ways in beside the overview video, with its play button. */
+function OverviewVideoPic(): JSX.Element {
   return (
-    <svg {...BASE} viewBox="0 0 320 190" class="nv nv-search" font-family="Inter, system-ui, sans-serif">
-      <rect x="6" y="6" width="308" height="178" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
-      <rect x="16" y="16" width="196" height="30" rx="8" fill="#fff" stroke="#9aa6bd" stroke-width="2" />
-      <circle cx="33" cy="30" r="7" fill="none" stroke="#1565c0" stroke-width="2.5" />
-      <path d="M38 35l6 6" stroke="#1565c0" stroke-width="2.5" stroke-linecap="round" />
-      <text x="52" y="35" font-size="12" font-weight="700" fill="#1b2d6b">fractions</text>
-      <rect x="220" y="16" width="86" height="30" rx="8" fill="#e3eefb" stroke="#1565c0" stroke-width="2" />
-      <text x="232" y="35" font-size="11" font-weight="700" fill="#1b2d6b">Grade 6</text>
-      <path d="M287 28l5 6 5-6" fill="none" stroke="#1565c0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-      <text x="18" y="64" font-size="9.5" fill="#566074">2 topics found.</text>
-      <g>
-        <rect x="16" y="72" width="288" height="48" rx="8" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
-        <rect x="24" y="80" width="46" height="14" rx="5" fill="#e3eefb" />
-        <text x="47" y="90.500" font-size="8.500" font-weight="700" fill="#1b2d6b" text-anchor="middle">Grade 6</text>
-        <text x="76" y="91" font-size="10" font-weight="700" fill="#1b2d6b">G6.B1.3</text>
-        <rect x="24" y="98" width="52" height="14" rx="3" fill="#fff1c9" />
-        <text x="26" y="108.500" font-size="10.500" fill="#1b2d6b">Fractions</text>
-        <text x="82" y="108.500" font-size="10.500" fill="#1b2d6b">with unlike denominators</text>
-        <rect x="252" y="82" width="44" height="22" rx="7" fill="#1565c0" />
-        <text x="274" y="97" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">Add</text>
-      </g>
-      <g>
-        <rect x="16" y="128" width="288" height="48" rx="8" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
-        <rect x="24" y="136" width="46" height="14" rx="5" fill="#e3eefb" />
-        <text x="47" y="146.500" font-size="8.500" font-weight="700" fill="#1b2d6b" text-anchor="middle">Grade 6</text>
-        <text x="76" y="147" font-size="10" font-weight="700" fill="#1b2d6b">G6.B2.1</text>
-        <text x="24" y="164.500" font-size="10.500" fill="#1b2d6b">Compare</text>
-        <rect x="78" y="154" width="54" height="14" rx="3" fill="#fff1c9" />
-        <text x="80" y="164.500" font-size="10.500" fill="#1b2d6b">fractions</text>
-        <text x="138" y="164.500" font-size="10.500" fill="#1b2d6b">and decimals</text>
-        <rect x="252" y="138" width="44" height="22" rx="7" fill="#e9eef7" />
-        <text x="274" y="153" font-size="10" font-weight="700" fill="#1b6e3c" text-anchor="middle">Added</text>
-      </g>
+    <svg {...BASE} viewBox="0 0 320 170" class="nv nv-video" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="158" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="16" y="16" width="112" height="66" rx="9" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
+      <text x="26" y="33" font-size="8.500" font-weight="800" fill="#1565c0" letter-spacing=".6">PARENTS AND TUTORS</text>
+      <rect x="26" y="40" width="92" height="12" rx="4" fill="#f1f4fa" stroke="#c9d4e8" />
+      <rect x="26" y="58" width="92" height="16" rx="5" fill="#1565c0" />
+      <text x="72" y="69" font-size="8.500" font-weight="700" fill="#fff" text-anchor="middle">Send sign-in link</text>
+      <rect x="16" y="90" width="112" height="66" rx="9" fill="#fff" stroke="#c9d4e8" stroke-width="2" />
+      <text x="26" y="107" font-size="8.500" font-weight="800" fill="#a85a00" letter-spacing=".6">STUDENTS</text>
+      <text x="26" y="121" font-size="8.500" fill="#566074">Username and PIN</text>
+      <rect x="26" y="130" width="92" height="16" rx="5" fill="#f57c00" />
+      <text x="72" y="141" font-size="8.500" font-weight="700" fill="#14263f" text-anchor="middle">Student sign-in</text>
+      <rect x="138" y="16" width="170" height="140" rx="10" fill="#12306b" />
+      <g transform="translate(205 40)"><path d="M18 0 L32 5 V19 Q32 31 18 37 Q4 31 4 19 V5 Z" fill="#1f5fd6" /><path d="M18 0 L32 5 V19 Q32 31 18 37 V0Z" fill="#fbb02d" /></g>
+      <text x="223" y="98" font-size="14" font-weight="800" fill="#fff" text-anchor="middle">MathQuest</text>
+      <rect x="203" y="105" width="40" height="2.500" rx="1" fill="#fbb02d" />
+      <rect x="148" y="124" width="124" height="24" rx="12" fill="#f57c00" />
+      <circle cx="162" cy="136" r="9" fill="#14263f" />
+      <path d="M159 131l8 5-8 5z" fill="#fff" />
+      <text x="176" y="140" font-size="9.500" font-weight="800" fill="#14263f">Watch the overview</text>
     </svg>
   );
 }
@@ -85,7 +72,7 @@ function Eraser(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { worksheetSearch: WorksheetSearch, sheet: Sheet, eraser: Eraser };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {

@@ -8,6 +8,7 @@ import './style.css';
 import { loadMe, api, setCsrf, type Me } from './api';
 import { t, useLang, setLang, getLang } from './i18n';
 import { SignIn, Verify } from './pages/SignIn';
+import { Home } from './pages/Home';
 import { StudentLogin, childUsedHere } from './pages/Student';
 import { StudentArea } from './pages/StudentArea';
 import { Caregiver } from './pages/Caregiver';
@@ -114,7 +115,7 @@ function App() {
     // on a device a child has used, the person scanning may be the child or their grown-up
     return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><MarkWho refresh={refresh} go={go} /></Shell>;
   }
-  if (!me) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><SignIn go={go} /></Shell>;
+  if (!me) return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}>{path === '/' || path === '/app' ? <Home go={go} /> : <SignIn go={go} />}</Shell>;
   if (path === '/app/admin' && me.user.role === 'admin') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadAdmin} props={{ go }} /></Shell>;
   if (path === '/app/progress') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadProgress} props={{ go }} /></Shell>;
   if (path === '/app/certificate') return <Shell path={path} me={me} signOut={signOut} go={go} onTheme={chooseTheme}><Lazy load={loadCertificate} props={{ go }} /></Shell>;
