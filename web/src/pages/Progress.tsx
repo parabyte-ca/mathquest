@@ -4,7 +4,6 @@ import type { Text } from '../../../shared/items/types';
 import { api } from '../api';
 import { getLang, t, useLang } from '../i18n';
 import { tt } from '../MathText';
-import { whatsNewTour } from '../../../shared/guide';
 import { gradesOf, highlight, parseQuery, searchExpectations } from '../../../shared/worksheetSearch';
 
 interface Goal { id: string; title: string; note: string; xpTarget: number; progress: number; reached: boolean; redeemed: boolean; archived: boolean }
@@ -232,9 +231,6 @@ function WorksheetBuilder({ id, grade, go }: { id: string; grade: number; go: (t
     });
   }, [id]);
   const [query, setQuery] = useState('');
-  // The "New" label shows until the caregiver has seen the news about the search (the card, its walkthrough or the Help page).
-  const [isNew, setIsNew] = useState(false);
-  useEffect(() => { void api<{ done: string[] }>('GET', '/tours').then((r) => { if (r.ok) setIsNew(!r.data.done.includes(whatsNewTour('caregiver'))); }); }, []);
   const [findGrade, setFindGrade] = useState('');
   const topics = picked.length ? picked : focus ? [focus] : [];
   const addTopic = () => { if (focus && picked.length < 6 && !picked.includes(focus)) setPicked([...picked, focus]); };
@@ -256,7 +252,7 @@ function WorksheetBuilder({ id, grade, go }: { id: string; grade: number; go: (t
       <p class="muted">{t('ws.help')}</p>
       <form onSubmit={open}>
         <div class="wsfind" data-tour="ws-find">
-          <label for="ws-find">{t('ws.find')} {isNew && <span class="newpill">{t('ws.new')}</span>}</label>
+          <label for="ws-find">{t('ws.find')}</label>
           <p class="muted small" id="ws-find-help">{t('ws.findHelp')}</p>
           <div class="wsfind-row">
             <input id="ws-find" type="search" value={query} autoComplete="off" aria-describedby="ws-find-help" onInput={(e) => setQuery((e.target as HTMLInputElement).value)} />

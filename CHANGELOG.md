@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.40.0] - 2026-12-04
+### Added
+- A home page for signed-out visitors: what MathQuest is, the caregiver sign-in (emailed link) and the student sign-in side by side with the one-minute overview video. On a phone the ways in come first and the video follows. Signed-in people go straight to their own page as before, and other sign-in pages (such as a printed sheet's code) look as they did.
+- The same overview video on the caregiver Help page, under "Watch the overview". It is not shown to students.
+- A "What is new" card with a picture of the new home page, for caregivers who finished the tour earlier (caregiver guide version 5); the welcome step of the tour mentions the video.
+
+### Changed
+- The security policy now lets the page frame content from one address, `https://www.youtube-nocookie.com`, and nothing else from a third party. Nothing is fetched from YouTube until someone presses play: until then a still picture kept on this server (`web/public/brand/overview-poster.webp`, from the video's title card) is shown. After play the player replaces it, in a sandboxed frame, with no tracking parameter in the link. When the player cannot load (offline, blocked) there is a "Watch it on YouTube" link.
+- The "New" label on the worksheet topic search is gone now that the search has shipped; the worksheet search news item is replaced by the video's.
+
+### Notes
+- The video file in `docs/media` is kept for reference and is not used by the app. The video id is in `shared/video.ts`; to change the video, change the id there (and the still picture).
+
 ## [3.39.0] - 2026-12-03
 ### Added
 - Search for worksheet topics. On a student's progress page, the Printable worksheet card has a new Find a topic box with a grade chooser. Type a word ("fractions"), a grade ("grade 7"), or both ("grade 7 algebra"), or just choose a grade, and the matching curriculum topics appear with your words marked. A topic code ("G5.B1.4") finds that topic. Add puts a match on the sheet (up to six topics). The old Topic list is still there.

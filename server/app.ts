@@ -1,5 +1,6 @@
 import express, { type Express } from 'express';
 import helmet from 'helmet';
+import { VIDEO_FRAME_ORIGIN } from '../shared/video.js';
 import { existsSync } from 'node:fs';
 import { join, sep } from 'node:path';
 import type { Config } from './config.js';
@@ -48,6 +49,8 @@ export function createApp(deps: AppDeps): { app: Express; ctx: Ctx } {
           connectSrc: ["'self'"],
           mediaSrc: ["'self'"],
           workerSrc: ["'self'"],
+          // The overview video, once someone presses play: this one address, and nothing else, may be framed.
+          frameSrc: [VIDEO_FRAME_ORIGIN],
           manifestSrc: ["'self'"],
           objectSrc: ["'none'"],
           baseUri: ["'self'"],

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { api } from '../api';
 import { t, useLang } from '../i18n';
 
-export function SignIn({ go, note }: { go: (to: string) => void; note?: string }) {
+/** The caregiver's sign-in by emailed link. On the home page (`home`) it is a card with a small heading and no student link, because the home page has a student card of its own. */
+export function SignIn({ go, note, home }: { go: (to: string) => void; note?: string; home?: boolean }) {
   useLang();
   const [email, setEmail] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'limited' | 'error'>('idle');
@@ -15,8 +16,9 @@ export function SignIn({ go, note }: { go: (to: string) => void; note?: string }
   };
 
   return (
-    <section class="card narrow">
-      <h1>{t('signin.title')}</h1>
+    <section class={home ? 'card' : 'card narrow'} aria-labelledby="signin-h">
+      {home && <span class="who">{t('home.caregivers')}</span>}
+      {home ? <h2 id="signin-h">{t('signin.title')}</h2> : <h1 id="signin-h">{t('signin.title')}</h1>}
       {note && <p class="note" role="status">{note}</p>}
       <p>{t('signin.intro')}</p>
       <form onSubmit={submit}>
@@ -29,7 +31,7 @@ export function SignIn({ go, note }: { go: (to: string) => void; note?: string }
         {state === 'limited' && <p class="note warn">{t('signin.tooMany')}</p>}
         {state === 'error' && <p class="note warn">{t('common.error')}</p>}
       </div>
-      <p><a href="/app/student" onClick={(e) => { e.preventDefault(); go('/app/student'); }}>{t('signin.studentLink')}</a></p>
+      {!home && <p><a href="/app/student" onClick={(e) => { e.preventDefault(); go('/app/student'); }}>{t('signin.studentLink')}</a></p>}
     </section>
   );
 }

@@ -15,6 +15,8 @@ for the person who is signed in. This page says where each secret lives, how it 
 There are no database connection strings (SQLite is a local file), no private keys, and no third-party API called from the browser
 (`connect-src 'self'` in the Content Security Policy means the browser cannot send data to any other site).
 
+One exception, approved by the owner on 4 December 2026: the overview video. The policy allows frames from `https://www.youtube-nocookie.com` and nothing else from a third party (`frame-src`). The page loads no YouTube content until someone presses play (a still picture kept on this server stands in until then), the frame is sandboxed, the link carries no tracking parameter, and the video is never shown on student pages. `tests/overview-video.test.ts` checks the policy, so any wider change fails a test and needs the owner's decision.
+
 Every sensitive operation is a server endpoint that checks who is asking: sending email, calling Claude, approving drafts, creating
 students, exporting data, starting an update.
 

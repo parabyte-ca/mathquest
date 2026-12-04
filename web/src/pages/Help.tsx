@@ -4,6 +4,7 @@ import { gt, guideKind, isYounger } from '../guide';
 import { t, useLang } from '../i18n';
 import { startTour } from '../tour';
 import { NewsVisual } from '../newsVisuals';
+import { OverviewVideo } from '../OverviewVideo';
 import { HELP_TOPICS, WHATS_NEW, whatsNewTour } from '../../../shared/guide';
 
 /** Every feature in one place, in short topics. Students see the younger or older wording for their grade. */
@@ -26,6 +27,13 @@ export function Help({ me, go }: { me: Me; go: (to: string) => void }) {
           <button type="button" class="secondary" onClick={() => go(home)}>{t('help.back')}</button>
         </div>
       </section>
+      {kind === 'caregiver' && (
+        <section class="card" aria-labelledby="help-video">
+          <h2 id="help-video">{t('help.video')}</h2>
+          <p class="muted">{t('help.videoText')}</p>
+          <div class="help-video"><OverviewVideo /></div>
+        </section>
+      )}
       <section class="card" id="new" aria-labelledby="help-new">
         <h2 id="help-new">{t('help.new')}</h2>
         <div class="btnrow"><button type="button" onClick={() => { go(home); startTour(kind, true, true); }}>{t('whatsnew.show')}</button></div>
