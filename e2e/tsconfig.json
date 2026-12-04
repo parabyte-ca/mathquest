@@ -19,6 +19,7 @@
   },
   "include": [
     "./**/*.ts",
-    "../playwright.config.ts"
+    "../playwright.config.ts",
+    "../scripts/demo/**/*.ts"
   ]
 }

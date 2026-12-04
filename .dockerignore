@@ -23,3 +23,5 @@ coverage
 *.sqlite
 *.sqlite3
 *.map
+docs/media
+scripts/demo/assets
