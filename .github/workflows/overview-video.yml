@@ -1,0 +1,133 @@
+name: Overview video
+# After each release, rebuild docs/media/mathquest-overview.mp4 (and the poster the app shows before play) when anything the video
+# films has changed, and open a pull request for the owner. The app plays the video from YouTube, so the pull request also lists
+# the upload and the new video id: those steps need the owner. Run it by hand from the Actions tab with "force" to rebuild anyway.
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Rebuild even if nothing the video films has changed
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+concurrency:
+  group: overview-video
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4 # pin
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Has anything the video films changed?
+        id: check
+        env:
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          set -uo pipefail
+          python3 scripts/demo/needs_refresh.py || true
+          if [ "$FORCE" = "true" ]; then echo "needed=true" >> "$GITHUB_OUTPUT"; fi
+          v="$(tr -d '[:space:]' < VERSION)"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "branch=auto/overview-video-$v" >> "$GITHUB_OUTPUT"
+
+      - name: Skip when a refresh for this version is already open
+        id: open
+        if: steps.check.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.check.outputs.branch }}
+        run: |
+          n="$(gh pr list --head "$BRANCH" --state open --json number --jq 'length')"
+          echo "exists=$([ "$n" != "0" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4 # pin
+        if: steps.check.outputs.needed == 'true' && steps.open.outputs.exists != 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build and film the video
+        if: steps.check.outputs.needed == 'true' && steps.open.outputs.exists != 'true'
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter python3-pil
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run demo:video
+          secs="$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/media/mathquest-overview.mp4)"
+          echo "SECONDS_NOW=$(printf '%.0f' "$secs")" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4 # pin
+        if: steps.check.outputs.needed == 'true' && steps.open.outputs.exists != 'true'
+        with:
+          name: overview-video-${{ steps.check.outputs.version }}
+          path: |
+            docs/media/mathquest-overview.mp4
+            web/public/brand/overview-poster.webp
+          retention-days: 30
+
+      - name: Open a pull request (or an issue, if Actions may not open pull requests here)
+        if: steps.check.outputs.needed == 'true' && steps.open.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.check.outputs.branch }}
+          VERSION: ${{ steps.check.outputs.version }}
+          FILES: ${{ steps.check.outputs.files }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add docs/media/mathquest-overview.mp4 web/public/brand/overview-poster.webp
+          git commit -m "Refresh the overview video for $VERSION"
+          git push -u origin "$BRANCH"
+          was="$(grep -oE 'OVERVIEW_VIDEO_SECONDS = [0-9]+' shared/video.ts | grep -oE '[0-9]+$')"
+          length_note=""
+          if [ "$was" != "$SECONDS_NOW" ]; then
+            length_note="- [ ] The length changed from ${was} s to ${SECONDS_NOW} s: update \`OVERVIEW_VIDEO_SECONDS\` in \`shared/video.ts\` and the \`1:08\` expectation in \`tests/overview-video.test.ts\`."
+          fi
+          body="$(cat <<EOF
+          The overview video was rebuilt after the $VERSION release because screens it films changed:
+
+          \`\`\`
+          $FILES
+          \`\`\`
+
+          Download it from the run's artifacts (or from this branch) and watch it: $RUN_URL
+
+          **Before merging**
+          - [ ] Upload \`docs/media/mathquest-overview.mp4\` to YouTube.
+          - [ ] Put the new id in \`OVERVIEW_VIDEO_ID\` in \`shared/video.ts\` and in \`tests/overview-video.test.ts\`, and push that to this branch. That push also runs CI, which does not start on its own for a pull request opened by Actions.
+          $length_note
+          - [ ] Merge. No version bump is needed for the video alone.
+          EOF
+          )"
+          if ! gh pr create --base main --head "$BRANCH" --title "Refresh the overview video for $VERSION" --body "$body"; then
+            gh issue create --title "Overview video rebuilt for $VERSION: open a pull request from $BRANCH" \
+              --body "$(printf '%s\n\nGitHub Actions may not open pull requests in this repository, so open one from \`%s\`: %s/%s/compare/main...%s' "$body" "$BRANCH" "${{ github.server_url }}" "${{ github.repository }}" "$BRANCH")"
+          fi
+
+      - name: Summary
+        if: always()
+        env:
+          NEEDED: ${{ steps.check.outputs.needed }}
+          EXISTS: ${{ steps.open.outputs.exists }}
+        run: |
+          if [ "$NEEDED" != "true" ]; then echo "Overview video is up to date; nothing to do." >> "$GITHUB_STEP_SUMMARY";
+          elif [ "$EXISTS" = "true" ]; then echo "A refresh for this version is already open." >> "$GITHUB_STEP_SUMMARY";
+          else echo "Overview video rebuilt; see the new pull request or issue." >> "$GITHUB_STEP_SUMMARY"; fi

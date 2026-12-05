@@ -12,7 +12,9 @@ This is the v2 rewrite, delivered in phases (see `docs/v2-plan.md`). **Phase 1 (
 
 ## Overview video
 
-A 68-second tour for caregivers: [`docs/media/mathquest-overview.mp4`](docs/media/mathquest-overview.mp4) (720p). It is generated, not edited by hand: `npm run demo:video` builds the app, films a seeded throwaway copy with Playwright (made-up caregiver and student only), and draws the titles, captions and transitions in `scripts/demo/make_video.py`. Run it again after a release to keep the video current. It needs Python 3 with Pillow, ffmpeg and the Inter font. Music: "Happy Home" from Mixkit (`scripts/demo/assets/music.m4a`).
+A 68-second tour for caregivers: [`docs/media/mathquest-overview.mp4`](docs/media/mathquest-overview.mp4) (720p). It is generated, not edited by hand: `npm run demo:video` builds the app, films a seeded throwaway copy with Playwright (made-up caregiver and student only), and draws the titles, captions and transitions in `scripts/demo/make_video.py`. The app shows it from YouTube (`shared/video.ts`) with a poster kept on the server.
+
+Keeping it current is automatic: after each release the **Overview video** workflow runs `npm run demo:check`. If a screen the video films has changed (pages, styles, English strings, the question player, rewards, the fractions lesson or `scripts/demo/`), it rebuilds the video and the poster and opens a pull request. That pull request lists the remaining manual steps: upload to YouTube, set the new id, merge. To rebuild by hand, run the workflow from the Actions tab with **force**, or run `npm run demo:video` locally. It needs Python 3 with Pillow, ffmpeg and the Inter font. Music: "Happy Home" from Mixkit (`scripts/demo/assets/music.m4a`).
 
 ## Features
 
@@ -153,7 +155,8 @@ npm run dev            # API on :8086 (tsx watch); `npx vite --config web/vite.c
 npm run typecheck && npm run i18n:check && npm test
 npm run build && npm run e2e     # set PW_CHROMIUM_PATH to use a pre-installed Chromium (includes an axe WCAG 2.2 AA scan)
 npm run curriculum:build         # regenerate content/curriculum.json from content/source/ontario
-npm run demo:video               # rebuild docs/media/mathquest-overview.mp4 (Playwright capture, then Pillow + ffmpeg)
+npm run demo:check               # is the overview video out of date? (lists the filmed files changed since it was made)
+npm run demo:video               # rebuild docs/media/mathquest-overview.mp4 and the poster (Playwright capture, then Pillow + ffmpeg)
 scripts/pin-actions.sh           # pin GitHub Actions to commit SHAs (needs internet)
 ```
 
