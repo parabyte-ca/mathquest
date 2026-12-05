@@ -23,7 +23,7 @@
     "demo:check": "python3 scripts/demo/needs_refresh.py"
   },
   "dependencies": {
-    "better-sqlite3": "^12.0.0",
+    "better-sqlite3": "^13.2.0",
     "express": "^4.21.2",
     "helmet": "^8.0.0",
     "mathjs": "^15.2.0",
