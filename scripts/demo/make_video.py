@@ -576,7 +576,7 @@ def render(out: Path, music: Path | None) -> None:
     if proc.wait() != 0:
         sys.exit('ffmpeg failed')
     os.replace(tmp, out)
-    print(f'wrote {out.relative_to(ROOT)} ({tl.duration:.1f}s, {out.stat().st_size / 1e6:.1f} MB)')
+    print(f'wrote {out} ({tl.duration:.1f}s, {out.stat().st_size / 1e6:.1f} MB)')
 
 
 def main() -> None:
@@ -585,6 +585,7 @@ def main() -> None:
     ap.add_argument('--music', type=Path, default=MUSIC)
     ap.add_argument('--no-music', action='store_true')
     ap.add_argument('--preview', help='comma-separated times in seconds; writes PNGs instead of the video')
+    ap.add_argument('--poster', type=Path, help='also write the still the app shows before play (title card, 960x540 WebP)')
     args = ap.parse_args()
     if args.preview:
         tl = Timeline()
@@ -596,6 +597,19 @@ def main() -> None:
         print(f'previews in {dst.relative_to(ROOT)}')
         return
     render(args.out, None if args.no_music else args.music)
+    if args.poster:
+        write_poster(args.poster)
+
+
+def write_poster(path: Path) -> None:
+    """The title card once everything on it has settled, as the small WebP the app shows until someone presses play."""
+    still = Timeline().frame(3.2).resize((960, 540), Image.LANCZOS)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    for q in (82, 72, 62):
+        still.save(path, 'WEBP', quality=q, method=6)
+        if path.stat().st_size < 60_000:
+            break
+    print(f'wrote {path} ({path.stat().st_size // 1000} kB)')
 
 
 if __name__ == '__main__':

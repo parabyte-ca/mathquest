@@ -19,7 +19,8 @@
     "gen:lessons": "tsx scripts/gen-lesson-map.ts",
     "e2e": "playwright test --trace off",
     "demo:capture": "playwright test --config scripts/demo/playwright.config.ts",
-    "demo:video": "npm run build && npm run demo:capture && python3 scripts/demo/make_video.py"
+    "demo:video": "npm run build && npm run demo:capture && python3 scripts/demo/make_video.py --poster web/public/brand/overview-poster.webp",
+    "demo:check": "python3 scripts/demo/needs_refresh.py"
   },
   "dependencies": {
     "better-sqlite3": "^12.0.0",
