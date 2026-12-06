@@ -201,4 +201,53 @@ export const GRADE4_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G4.B2.7.a', tier: 1, seed: 7 },
   },
+  {
+    id: 'L.g4.patterns',
+    skills: ['MS.G4.C1.1.a', 'MS.G4.C1.2.a', 'MS.G4.C1.3.a', 'MS.G4.C1.4.a'],
+    title: T('Patterns and rules', 'Les suites et les règles'),
+    intro: T('A pattern follows a rule. Find the rule and you can find any term.', 'Une suite suit une règle. Trouve la règle et tu peux trouver n\'importe quel terme.'),
+    definitions: [
+      { term: T('Repeating pattern', 'Suite répétitive'), text: T('A group of numbers that repeats, like 2, 5, 2, 5, 2, 5.', 'Un groupe de nombres qui se répète, comme 2, 5, 2, 5, 2, 5.') },
+      { term: T('Growing pattern', 'Suite croissante'), text: T('The numbers go up by the same amount each time, like 3, 7, 11, 15.', 'Les nombres augmentent de la même quantité chaque fois, comme 3, 7, 11, 15.') },
+      { term: T('Pattern rule', 'Règle de la suite'), text: T('What happens from one term to the next, like "add 4".', 'Ce qui se passe d\'un terme au suivant, comme « ajoute 4 ».') },
+    ],
+    examples: [
+      { title: T('Example 1: find the rule', 'Exemple 1 : trouver la règle'), steps: [
+        { text: T('Look at 3, 7, 11, 15. Each term is 4 more than the one before.', 'Regarde 3, 7, 11, 15. Chaque terme a 4 de plus que le précédent.') },
+        { text: T('The rule is "add 4". The next term is 15 + 4 = 19.', 'La règle est « ajoute 4 ». Le terme suivant est 15 + 4 = 19.') },
+      ] },
+      { title: T('Example 2: a far term', 'Exemple 2 : un terme éloigné'), steps: [
+        { text: T('The pattern starts at 3 and adds 4. What is term 6?', 'La suite commence à 3 et ajoute 4. Quel est le terme 6 ?') },
+        { text: T('Term 6 is 5 jumps from the start: 3 + 5 × 4 = 23.', 'Le terme 6 est à 5 écarts du départ : 3 + 5 × 4 = 23.') },
+      ] },
+      { title: T('Example 3: tenths', 'Exemple 3 : les dixièmes'), steps: [
+        { text: T('0.2, 0.5, 0.8, 1.1 goes up by 0.3 each time.', '0,2, 0,5, 0,8, 1,1 augmente de 0,3 chaque fois.') },
+        { text: T('The next term is 1.1 + 0.3 = 1.4.', 'Le terme suivant est 1,1 + 0,3 = 1,4.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.C1.1.a', tier: 1, seed: 4 },
+  },
+  {
+    id: 'L.g4.equations',
+    skills: ['MS.G4.C2.1.a', 'MS.G4.C2.2.a', 'MS.G4.C2.2.b', 'MS.G4.C2.3.a'],
+    title: T('Equations and inequalities', 'Les équations et les inéquations'),
+    intro: T('An equation is like a balance. Both sides must be equal.', 'Une équation est comme une balance. Les deux côtés doivent être égaux.'),
+    definitions: [
+      { term: T('Variable', 'Variable'), text: T('A letter or a box that stands for a number we do not know yet.', 'Une lettre ou une case qui représente un nombre qu\'on ne connaît pas encore.') },
+      { term: T('Inequality', 'Inéquation'), text: T('A statement with <, > instead of =. Many numbers can make it true.', 'Un énoncé avec <, > au lieu de =. Plusieurs nombres peuvent le rendre vrai.') },
+    ],
+    examples: [
+      { title: T('Example 1: solve', 'Exemple 1 : résoudre'), steps: [
+        { text: T('n + 8 = 20. Use the opposite: subtract 8 from both sides.', 'n + 8 = 20. Utilise l\'inverse : soustrais 8 des deux côtés.') },
+        { text: T('n = 20 − 8 = 12.', 'n = 20 − 8 = 12.') },
+      ] },
+      { title: T('Example 2: check', 'Exemple 2 : vérifier'), steps: [
+        { text: T('Put 12 back in: 12 + 8 = 20. It works.', 'Remets 12 : 12 + 8 = 20. Ça fonctionne.') },
+      ] },
+      { title: T('Example 3: an inequality', 'Exemple 3 : une inéquation'), steps: [
+        { text: T('n + 5 < 12. Try n = 4: 9 < 12 is true. Try n = 8: 13 < 12 is false.', 'n + 5 < 12. Essaie n = 4 : 9 < 12 est vrai. Essaie n = 8 : 13 < 12 est faux.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.C2.2.a', tier: 1, seed: 6 },
+  },
 ];

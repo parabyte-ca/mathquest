@@ -848,10 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade4": "Les nombres de 4e année sont arrivés : la valeur de position jusqu'à 10 000, les fractions et les dixièmes, tous les faits de multiplication, et l'addition, la soustraction, la multiplication et la division de plus grands nombres. Ajoutez un élève de 4e année pour l'essayer.",
-  "news.caregiver.grade4.title": "Les nombres de 4e année sont arrivés",
-  "news.caregiver.grade4.body": "Vous pouvez maintenant ajouter des élèves de 3e ou de 4e année (les questions de 4e année viennent d'abord ; les autres domaines de la 4e année et la 3e année suivront, une version à la fois). Les nombres de 4e année couvrent les nombres entiers jusqu'à 10 000, les fractions des demis aux dixièmes, les dixièmes en notation décimale, les faits de multiplication jusqu'à 10 × 10 et les quatre opérations. Les questions utilisent des images comme des blocs de base dix, des barres de fractions et des tableaux.",
-  "help.new.caregiver.readingHelp": "Aide à la lecture : un interrupteur sur la ligne de chaque élève qui agrandit les mots et les boutons et ajoute un bouton « Lis-moi » à chaque question. Elle est activée d'office en 3e et 4e année.",
-  "news.caregiver.readingHelp.title": "Une aide à la lecture pour les jeunes élèves",
-  "news.caregiver.readingHelp.body": "Les élèves de 3e et 4e année commencent avec la lecture à voix haute activée et avec l'aide à la lecture : des mots plus grands, des boutons plus grands et un bouton « Lis-moi » à chaque question. Vous pouvez activer ou désactiver l'aide à la lecture pour chaque élève depuis sa ligne du tableau de bord. Les élèves peuvent encore changer la lecture à voix haute dans leurs réglages."
+  "help.new.caregiver.grade4Algebra": "L'algèbre de 4e année est là : suites et tableaux de valeurs, nombre manquant, résolution d'équations jusqu'à 50 et vérification de la réponse, et inéquations. Ajoutez un élève de 4e année pour l'essayer.",
+  "news.caregiver.grade4Algebra.title": "L'algèbre de 4e année est là",
+  "news.caregiver.grade4Algebra.body": "La 4e année a maintenant son volet Algèbre : suites répétitives et croissantes, tableaux de valeurs, suites qui augmentent par dixièmes, symbole pour un nombre inconnu, résolution et vérification d'équations avec des nombres entiers jusqu'à 50, et inéquations jusqu'à 20. La programmation n'est pas encore incluse. Les données, le sens de l'espace et la littératie financière de 4e année suivront, une version à la fois."
 }

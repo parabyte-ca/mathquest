@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.1",
+ "version": "2026.12.2",
  "microskills": [
   {
    "id": "MS.G5.B1.3.a",
@@ -4423,6 +4423,77 @@
    "tiers": 3,
    "prereqs": [
     "MS.G4.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C1.1.a",
+   "expectation": "G4.C1.1",
+   "name": "Find later terms of repeating and growing patterns",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.C1.2.a",
+   "expectation": "G4.C1.2",
+   "name": "Use a table of values for a growing pattern",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C1.3.a",
+   "expectation": "G4.C1.3",
+   "name": "Find the rule and the missing number in a growing pattern",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C1.4.a",
+   "expectation": "G4.C1.4",
+   "name": "Extend patterns that grow by decimal tenths",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C1.3.a",
+    "MS.G4.B1.7.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C2.1.a",
+   "expectation": "G4.C2.1",
+   "name": "Find the number a symbol stands for",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C2.2.a",
+   "expectation": "G4.C2.2",
+   "name": "Solve equations with whole numbers up to 50",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C2.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C2.2.b",
+   "expectation": "G4.C2.2",
+   "name": "Verify the solution of an equation",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.C2.3.a",
+   "expectation": "G4.C2.3",
+   "name": "Find numbers that make an inequality true",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.C2.2.b"
    ]
   }
  ]
