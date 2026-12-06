@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.3",
+ "version": "2026.12.4",
  "microskills": [
   {
    "id": "MS.G5.B1.3.a",
@@ -4556,6 +4556,89 @@
    "tiers": 3,
    "prereqs": [
     "MS.G4.D1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.E1.1.a",
+   "expectation": "G4.E1.1",
+   "name": "Describe the properties of rectangles",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.E1.2.a",
+   "expectation": "G4.E1.2",
+   "name": "Read the coordinates of a point in the first quadrant",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.E1.2.b",
+   "expectation": "G4.E1.2",
+   "name": "Slide a point on a grid and give its new position",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.E1.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.E1.3.a",
+   "expectation": "G4.E1.3",
+   "name": "Reflect a point in a vertical or horizontal line",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.E1.2.b"
+   ]
+  },
+  {
+   "id": "MS.G4.E2.1.a",
+   "expectation": "G4.E2.1",
+   "name": "Change between grams and kilograms, litres and millilitres",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G4.E2.2.a",
+   "expectation": "G4.E2.2",
+   "name": "Choose a metric unit using its prefix",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.E2.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.E2.3.a",
+   "expectation": "G4.E2.3",
+   "name": "Solve elapsed-time problems",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.E2.4.a",
+   "expectation": "G4.E2.4",
+   "name": "Classify angles as right, straight, acute or obtuse",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.E2.5.a",
+   "expectation": "G4.E2.5",
+   "name": "Find the area of a rectangle from an array",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.E2.6.a",
+   "expectation": "G4.E2.6",
+   "name": "Find an unknown side of a rectangle from its area",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.E2.5.a",
+    "MS.G4.B2.6.a"
    ]
   }
  ]

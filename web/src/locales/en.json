@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade4Data": "Grade 4 Data is here: frequency tables, stem-and-leaf plots, choosing a graph, reading multiple-bar graphs, the mean, median and mode, and words for how likely something is. Add a Grade 4 student to try it.",
-  "news.caregiver.grade4Data.title": "Grade 4 Data is here",
-  "news.caregiver.grade4Data.body": "Grade 4 now has its Data strand: telling qualitative from quantitative data, reading frequency tables and stem-and-leaf plots, choosing the best graph, reading multiple-bar graphs, finding the mean, median and mode, and describing likelihood. Making an infographic and testing predictions are not included yet. Spatial Sense and Financial Literacy for Grade 4 follow."
+  "help.new.caregiver.grade4Space": "Grade 4 Spatial Sense is here: rectangles, reading coordinates, sliding and reflecting points, grams and kilograms, litres and millilitres, elapsed time, kinds of angles, and the area of a rectangle. Add a Grade 4 student to try it.",
+  "news.caregiver.grade4Space.title": "Grade 4 Spatial Sense is here",
+  "news.caregiver.grade4Space.body": "Grade 4 now has its Spatial Sense strand: properties of rectangles, coordinates in the first quadrant, sliding and reflecting points, metric units and prefixes, elapsed time, classifying angles, and the area of a rectangle (including finding a missing side). Financial Literacy for Grade 4 follows."
 }
