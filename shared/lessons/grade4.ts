@@ -339,4 +339,45 @@ export const GRADE4_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G4.E2.1.a', tier: 1, seed: 4 },
   },
+  {
+    id: 'L.g4.pay',
+    skills: ['MS.G4.F1.1.a', 'MS.G4.F1.2.a', 'MS.G4.F1.2.b'],
+    title: T('Paying, totals and change', 'Payer, totaux et monnaie'),
+    intro: T('There are many ways to pay. Add the prices to find the total, then take it from your money to find the change.', 'Il y a beaucoup de façons de payer. Additionne les prix pour trouver le total, puis enlève-le de ton argent pour trouver la monnaie.'),
+    definitions: [
+      { term: T('Ways to pay', 'Façons de payer'), text: T('Cash, debit card, credit card, e-transfer and cheque. A debit card takes money from your account at once. A credit card is a loan you pay back later.', 'Argent comptant, carte de débit, carte de crédit, virement électronique et chèque. Une carte de débit prend l\'argent de ton compte tout de suite. Une carte de crédit est un prêt que tu rembourses plus tard.') },
+      { term: T('Change', 'Monnaie'), text: T('The money you get back when you pay with more than the cost.', 'L\'argent qu\'on te rend quand tu paies plus que le coût.') },
+    ],
+    examples: [
+      { title: T('Example 1: a total', 'Exemple 1 : un total'), steps: [
+        { text: T('A book costs 7 dollars and a pencil case costs 5 dollars. How much in all?', 'Un livre coûte 7 dollars et une trousse coûte 5 dollars. Combien en tout ?') },
+        { text: T('7 dollars plus 5 dollars is 12 dollars.', '7 dollars + 5 dollars = 12 dollars.') },
+      ] },
+      { title: T('Example 2: change', 'Exemple 2 : la monnaie'), steps: [
+        { text: T('You pay 12 dollars with a 20-dollar bill.', 'Tu paies 12 dollars avec un billet de 20 dollars.') },
+        { text: T('20 dollars minus 12 dollars leaves 8 dollars in change.', '20 dollars − 12 dollars = 8 dollars de monnaie.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.F1.2.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g4.saving',
+    skills: ['MS.G4.F1.3.a', 'MS.G4.F1.4.a', 'MS.G4.F1.5.a'],
+    title: T('Earning, saving, spending and good prices', 'Gagner, épargner, dépenser et bons prix'),
+    intro: T('Money comes in, and money goes out. What you do with it is a choice.', 'L\'argent entre et l\'argent sort. Ce que tu en fais est un choix.'),
+    definitions: [
+      { term: T('Earn, save, spend, donate, invest', 'Gagner, épargner, dépenser, donner, investir'), text: T('Earning brings money in. Saving keeps it for later. Spending buys something now. Donating gives it away. Investing tries to make it grow.', 'Gagner fait entrer de l\'argent. Épargner le garde pour plus tard. Dépenser achète quelque chose maintenant. Donner le donne. Investir essaie de le faire grandir.') },
+      { term: T('Reasonable price', 'Prix raisonnable'), text: T('To judge a price, find the cost of one and compare.', 'Pour juger un prix, trouve le coût d\'un seul et compare.') },
+    ],
+    examples: [
+      { title: T('Example 1: saving', 'Exemple 1 : épargner'), steps: [
+        { text: T('You earn 20 dollars and spend 5 dollars. You can save 20 dollars − 5 dollars = 15 dollars.', 'Tu gagnes 20 dollars et tu dépenses 5 dollars. Tu peux épargner 20 dollars − 5 dollars = 15 dollars.') },
+        { text: T('To save 60 dollars at 15 dollars a week takes 60 ÷ 15 = 4 weeks.', 'Pour épargner 60 dollars à 15 dollars par semaine, il faut 60 ÷ 15 = 4 semaines.') },
+      ] },
+      { title: T('Example 2: a good price', 'Exemple 2 : un bon prix'), steps: [
+        { text: T('A pack of 4 pencils costs 8 dollars, so one pencil is 8 dollars ÷ 4 = 2 dollars. Compare it to 3 dollars for one pencil alone.', 'Un paquet de 4 crayons coûte 8 dollars, donc un crayon coûte 8 dollars ÷ 4 = 2 dollars. Compare avec 3 dollars pour un crayon seul.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.F1.3.a', tier: 1, seed: 2 },
+  },
 ];

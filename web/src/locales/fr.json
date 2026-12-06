@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade4Space": "Le sens de l'espace de 4e année est là : rectangles, lecture de coordonnées, glissement et réflexion de points, grammes et kilogrammes, litres et millilitres, temps écoulé, sortes d'angles et aire d'un rectangle. Ajoutez un élève de 4e année pour l'essayer.",
-  "news.caregiver.grade4Space.title": "Le sens de l'espace de 4e année est là",
-  "news.caregiver.grade4Space.body": "La 4e année a maintenant son volet Sens de l'espace : propriétés des rectangles, coordonnées dans le premier quadrant, glissement et réflexion de points, unités et préfixes métriques, temps écoulé, classement des angles et aire d'un rectangle (y compris trouver un côté manquant). La littératie financière de 4e année suivra."
+  "help.new.caregiver.grade4Money": "La littératie financière de 4e année est là : façons de payer, coût de plusieurs articles et monnaie, gagner, épargner, dépenser, donner et investir, lien entre dépenses et épargne, et façon de juger un prix. Ajoutez un élève de 4e année pour l'essayer.",
+  "news.caregiver.grade4Money.title": "La littératie financière de 4e année est là",
+  "news.caregiver.grade4Money.body": "La 4e année a maintenant son volet Littératie financière, qui complète le contenu de 4e année réalisable sans outils supplémentaires : façons de payer, coût de plusieurs articles et monnaie rendue sur un billet, gagner, épargner, dépenser, donner et investir, lien entre dépenses et épargne, et façon de juger si un prix est raisonnable. La 3e année suivra, un volet à la fois."
 }

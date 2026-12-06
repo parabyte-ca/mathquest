@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.44.0 (updated 6 December 2026). Grade 4 Algebra and Data generators are in `shared/generators/algebra4.ts` and `data4.ts` and `spatial4.ts`, spread into `GENERATORS_G4`. Grades 3 to 12 are accepted (Grade 4 Number has content; Grade 3 is hidden until it does). `shared/youngLearner.ts` holds the reading-help rule (on by default for Grades 3 to 4, caregiver-only, shown as the `rh` class on `<html>`). Grade 3 to 4 lessons live in the `g34` bucket; new Visual types are `baseTen` and `groups`.
+Current as of 3.45.0 (updated 6 December 2026). Grade 4 Algebra and Data generators are in `shared/generators/algebra4.ts` and `data4.ts`, `spatial4.ts` and `finance4.ts`, spread into `GENERATORS_G4`. Grades 3 to 12 are accepted (Grade 4 Number has content; Grade 3 is hidden until it does). `shared/youngLearner.ts` holds the reading-help rule (on by default for Grades 3 to 4, caregiver-only, shown as the `rh` class on `<html>`). Grade 3 to 4 lessons live in the `g34` bucket; new Visual types are `baseTen` and `groups`.
 
 ## Modules
 

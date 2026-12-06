@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade4Space": "Grade 4 Spatial Sense is here: rectangles, reading coordinates, sliding and reflecting points, grams and kilograms, litres and millilitres, elapsed time, kinds of angles, and the area of a rectangle. Add a Grade 4 student to try it.",
-  "news.caregiver.grade4Space.title": "Grade 4 Spatial Sense is here",
-  "news.caregiver.grade4Space.body": "Grade 4 now has its Spatial Sense strand: properties of rectangles, coordinates in the first quadrant, sliding and reflecting points, metric units and prefixes, elapsed time, classifying angles, and the area of a rectangle (including finding a missing side). Financial Literacy for Grade 4 follows."
+  "help.new.caregiver.grade4Money": "Grade 4 Financial Literacy is here: ways to pay, the cost of several items and the change, earning, saving, spending, donating and investing, how spending and saving are linked, and judging a price. Add a Grade 4 student to try it.",
+  "news.caregiver.grade4Money.title": "Grade 4 Financial Literacy is here",
+  "news.caregiver.grade4Money.body": "Grade 4 now has its Financial Literacy strand, which completes the Grade 4 content that can be done without extra tools: ways to pay, the cost of several items and the change from a bill, earning, saving, spending, donating and investing, how spending and saving are linked, and judging whether a price is reasonable. Grade 3 follows, one strand at a time."
 }
