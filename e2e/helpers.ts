@@ -111,6 +111,10 @@ async function clickPoint(page: Page, x: number, y: number, size: number) {
 /** Fills the answer area for the item on screen. `right` picks the correct answer, otherwise a wrong one. Returns false for formats this helper does not drive. */
 export async function fillAnswer(page: Page, item: Item, right: boolean): Promise<boolean> {
   const a = item.answer;
+  if (a.kind === 'number' && (item.format === 'angle' || item.format === 'slider')) {
+    await page.locator(item.format === 'angle' ? '#angle-range' : '#slide').fill(right ? String(a.value) : String(item.format === 'angle' ? (a.value > 90 ? 10 : 170) : item.slider!.min));
+    return true;
+  }
   switch (a.kind) {
     case 'number': await page.locator('#ans').fill(right ? String(a.value) : '987654'); return true;
     case 'fraction': await page.locator('#fn').fill(right ? String(a.n) : '999'); await page.locator('#fd').fill(right ? String(a.d) : '1'); return true;
