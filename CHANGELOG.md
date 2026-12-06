@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.42.0] - 2026-12-06
+### Added
+- Grade 4 (Ontario) Algebra strand: 8 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: repeating and growing patterns, tables of values, finding a missing number, patterns that grow by decimal tenths, a symbol for an unknown number, solving equations with whole numbers up to 50, checking a solution, and inequalities up to 20. The Algebra quick check (placement) for Grade 4.
+- A "What is new" card for Grade 4 Algebra (caregiver guide version 7); it replaces the Grade 4 Number and reading help cards.
+
+### Notes
+- Coding (G4 C3) needs a coding tool and is not built yet; modelling (C4) has no expectations of its own.
+
 ## [3.41.0] - 2026-12-06
 ### Added
 - Grade 4 (Ontario) Number strand: 23 micro-skills (place value to 10 000, comparing and rounding, fractions and tenths, addition and subtraction, multiplication and division, mental math, facts), each with three tiers, hints and feedback in English and Canadian French, and 9 lessons. Strands C to F are loaded as expectations and show as not yet available.

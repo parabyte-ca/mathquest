@@ -4,6 +4,7 @@ import { makeRng, pick, randInt, shuffle } from '../rng.js';
 import type { Generator, Text } from '../items/types.js';
 import { bi, numGen, r6 } from './dsl.js';
 import { build, frac, t, tex } from './kit.js';
+import { GENERATORS_G4C } from './algebra4.js';
 
 const SYMS = ['<', '>', '='] as const;
 const symOptions: Text[] = SYMS.map((s) => t(tex(s), tex(s)));
@@ -705,6 +706,7 @@ export const rates4 = numGen('MS.G4.B2.8.a', (tier, r) => {
 });
 
 export const GENERATORS_G4: Record<string, Generator> = {
+  ...GENERATORS_G4C,
   'MS.G4.B1.1.a': readBlocks4,
   'MS.G4.B1.1.b': composeWhole4,
   'MS.G4.B1.2.a': compareWhole4,

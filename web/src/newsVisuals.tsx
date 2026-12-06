@@ -89,6 +89,20 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 4 Algebra: a growing pattern of dots and a balance-style equation. */
+function GradeFourAlgebra(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade4algebra" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="112" height="24" rx="12" fill="#1565c0" />
+      <text x="74" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 4 Algebra</text>
+      <g fill="#f57c00">{[1, 2, 3, 4].map((n) => Array.from({ length: n }, (_, i) => <circle key={`${n}-${i}`} cx={34 + (n - 1) * 36} cy={112 - i * 14} r="5" />))}</g>
+      <text x="206" y="74" font-size="22" font-weight="800" fill="#14263f">n + 8 = 20</text>
+      <text x="206" y="106" font-size="22" font-weight="800" fill="#1565c0">n = 12</text>
+    </svg>
+  );
+}
+
 /** A question with a big Read to me button and big answer buttons. */
 function ReadingHelp(): JSX.Element {
   return (
@@ -106,7 +120,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {

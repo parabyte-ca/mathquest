@@ -19,18 +19,19 @@ const close = (a: number, b: number, id = ''): void => expect(Math.abs(a - b), i
 const frac = (it: Item): { n: number; d: number } => it.answer as { kind: 'fraction'; n: number; d: number };
 
 const micro = (JSON.parse(readFileSync('content/microskills.json', 'utf8')) as { microskills: { id: string; prereqs: string[] }[] }).microskills;
-const g4 = micro.filter((m) => m.id.startsWith('MS.G4.'));
+const g4all = micro.filter((m) => m.id.startsWith('MS.G4.'));
+const g4 = g4all.filter((m) => m.id.startsWith('MS.G4.B'));
 
 describe('Grade 4 content is wired up', () => {
   it('has a generator for every Grade 4 micro-skill, and no generator without one', () => {
     expect(g4.length).toBe(23);
-    for (const m of g4) expect(GENERATORS[m.id], m.id).toBeDefined();
-    for (const id of Object.keys(GENERATORS).filter((k) => k.startsWith('MS.G4.'))) expect(g4.map((m) => m.id), id).toContain(id);
+    for (const m of g4all) expect(GENERATORS[m.id], m.id).toBeDefined();
+    for (const id of Object.keys(GENERATORS).filter((k) => k.startsWith('MS.G4.'))) expect(g4all.map((m) => m.id), id).toContain(id);
   });
 
   it('only lists prerequisites that exist', () => {
     const ids = new Set(micro.map((m) => m.id));
-    for (const m of g4) for (const p of m.prereqs) expect(ids.has(p), `${m.id} needs ${p}`).toBe(true);
+    for (const m of g4all) for (const p of m.prereqs) expect(ids.has(p), `${m.id} needs ${p}`).toBe(true);
   });
 
   it('puts the placement ladder in prerequisite order and covers every Grade 4 skill once', () => {
