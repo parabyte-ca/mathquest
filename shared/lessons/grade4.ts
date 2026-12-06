@@ -295,4 +295,48 @@ export const GRADE4_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G4.D1.5.a', tier: 1, seed: 2 },
   },
+  {
+    id: 'L.g4.space',
+    skills: ['MS.G4.E1.1.a', 'MS.G4.E1.2.a', 'MS.G4.E1.2.b', 'MS.G4.E1.3.a', 'MS.G4.E2.4.a'],
+    title: T('Shapes, grids and angles', 'Les formes, les grilles et les angles'),
+    intro: T('A grid tells exactly where a point is. Slides and flips move shapes around.', 'Une grille dit exactement où est un point. Les glissements et les réflexions déplacent les formes.'),
+    definitions: [
+      { term: T('Rectangle', 'Rectangle'), text: T('A shape with 4 right angles. Opposite sides are parallel and equal. A rectangle that is not a square has 2 lines of symmetry.', 'Une forme avec 4 angles droits. Les côtés opposés sont parallèles et égaux. Un rectangle qui n\'est pas un carré a 2 axes de symétrie.') },
+      { term: T('Coordinates', 'Coordonnées'), text: T('Two numbers (across, up) that name a point on a grid.', 'Deux nombres (vers la droite, vers le haut) qui désignent un point sur une grille.'), visual: { type: 'plane', size: 6, points: [{ x: 3, y: 2 }] } },
+      { term: T('Angles', 'Angles'), text: T('Acute is less than 90°. Right is 90°. Obtuse is between 90° and 180°. Straight is 180°.', 'Aigu est moins de 90°. Droit est 90°. Obtus est entre 90° et 180°. Plat est 180°.'), visual: { type: 'protractor', angle: 120 } },
+    ],
+    examples: [
+      { title: T('Example 1: slide a point', 'Exemple 1 : glisser un point'), steps: [
+        { text: T('A point is at (2, 3). Slide it 4 right and 1 up.', 'Un point est à (2, 3). Glisse-le de 4 vers la droite et de 1 vers le haut.'), visual: { type: 'plane', size: 8, points: [{ x: 2, y: 3 }] } },
+        { text: T('Right adds to the first number: 2 + 4 = 6. Up adds to the second: 3 + 1 = 4. The new point is (6, 4).', 'Vers la droite ajoute au premier nombre : 2 + 4 = 6. Vers le haut ajoute au second : 3 + 1 = 4. Le nouveau point est (6, 4).') },
+      ] },
+      { title: T('Example 2: reflect a point', 'Exemple 2 : réfléchir un point'), steps: [
+        { text: T('Reflect (3, 5) in the vertical line x = 5. The point is 2 left of the line.', 'Réfléchis (3, 5) par rapport à la droite verticale x = 5. Le point est à 2 à gauche de la droite.') },
+        { text: T('The reflection is 2 right of the line: x = 7. The new point is (7, 5).', 'Le point réfléchi est à 2 à droite de la droite : x = 7. Le nouveau point est (7, 5).') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.E1.2.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g4.measure',
+    skills: ['MS.G4.E2.1.a', 'MS.G4.E2.2.a', 'MS.G4.E2.3.a', 'MS.G4.E2.5.a', 'MS.G4.E2.6.a'],
+    title: T('Measuring: units, time and area', 'Mesurer : unités, temps et aire'),
+    intro: T('Kilo means 1 000 times bigger. Milli means 1 000 times smaller. Area counts the squares inside.', 'Kilo veut dire 1 000 fois plus grand. Milli veut dire 1 000 fois plus petit. L\'aire compte les carrés à l\'intérieur.'),
+    definitions: [
+      { term: T('Metric units', 'Unités métriques'), text: T('1 kg = 1 000 g and 1 L = 1 000 mL.', '1 kg = 1 000 g et 1 L = 1 000 mL.') },
+      { term: T('Elapsed time', 'Temps écoulé'), text: T('How much time passes from a start to an end. Jump to the next whole hour, then on.', 'Le temps qui passe d\'un début à une fin. Saute jusqu\'à l\'heure pile suivante, puis continue.') },
+      { term: T('Area of a rectangle', 'Aire d\'un rectangle'), text: T('Rows times columns. Area = length × width.', 'Rangées fois colonnes. Aire = longueur × largeur.'), visual: { type: 'areaModel', rows: 3, cols: 5, shaded: 15 } },
+    ],
+    examples: [
+      { title: T('Example 1: kilograms to grams', 'Exemple 1 : des kilogrammes aux grammes'), steps: [
+        { text: T('How many grams in 3 kg? 1 kg is 1 000 g.', 'Combien de grammes dans 3 kg ? 1 kg vaut 1 000 g.') },
+        { text: T('3 × 1 000 = 3 000 g.', '3 × 1 000 = 3 000 g.') },
+      ] },
+      { title: T('Example 2: a missing side', 'Exemple 2 : un côté manquant'), steps: [
+        { text: T('A rectangle has an area of 24 square cm and a width of 4 cm. What is its length?', 'Un rectangle a une aire de 24 cm carrés et une largeur de 4 cm. Quelle est sa longueur ?'), visual: { type: 'areaModel', rows: 4, cols: 6, shaded: 24 } },
+        { text: T('Area = length × width, so divide: 24 ÷ 4 = 6 cm.', 'Aire = longueur × largeur, donc divise : 24 ÷ 4 = 6 cm.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.E2.1.a', tier: 1, seed: 4 },
+  },
 ];

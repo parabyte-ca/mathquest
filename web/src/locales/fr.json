@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade4Data": "Les données de 4e année sont là : tableaux de fréquences, diagrammes à tiges et feuilles, choix d'un diagramme, lecture de diagrammes à bandes multiples, moyenne, médiane et mode, et mots pour dire à quel point quelque chose est probable. Ajoutez un élève de 4e année pour l'essayer.",
-  "news.caregiver.grade4Data.title": "Les données de 4e année sont là",
-  "news.caregiver.grade4Data.body": "La 4e année a maintenant son volet Traitement des données : distinguer les données qualitatives des quantitatives, lire des tableaux de fréquences et des diagrammes à tiges et feuilles, choisir le meilleur diagramme, lire des diagrammes à bandes multiples, trouver la moyenne, la médiane et le mode, et décrire la probabilité. La création d'une infographie et la mise à l'essai de prédictions ne sont pas encore incluses. Le sens de l'espace et la littératie financière de 4e année suivront."
+  "help.new.caregiver.grade4Space": "Le sens de l'espace de 4e année est là : rectangles, lecture de coordonnées, glissement et réflexion de points, grammes et kilogrammes, litres et millilitres, temps écoulé, sortes d'angles et aire d'un rectangle. Ajoutez un élève de 4e année pour l'essayer.",
+  "news.caregiver.grade4Space.title": "Le sens de l'espace de 4e année est là",
+  "news.caregiver.grade4Space.body": "La 4e année a maintenant son volet Sens de l'espace : propriétés des rectangles, coordonnées dans le premier quadrant, glissement et réflexion de points, unités et préfixes métriques, temps écoulé, classement des angles et aire d'un rectangle (y compris trouver un côté manquant). La littératie financière de 4e année suivra."
 }

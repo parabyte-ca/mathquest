@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.44.0] - 2026-12-06
+### Added
+- Grade 4 (Ontario) Spatial Sense strand: 10 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: rectangle properties, reading coordinates, sliding and reflecting points, kinds of angles, grams and kilograms, litres and millilitres, metric prefixes, elapsed time, the area of a rectangle and finding a missing side. The Spatial Sense quick check (placement) for Grade 4.
+- A "What is new" card for Grade 4 Spatial Sense (caregiver guide version 9); it replaces the Grade 4 Data card.
+
+### Notes
+- Translations and reflections are asked one coordinate at a time with numbers; drawing the moved shape needs a drawing tool and is not built yet.
+
 ## [3.43.0] - 2026-12-06
 ### Added
 - Grade 4 (Ontario) Data strand: 7 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: qualitative and quantitative data, frequency tables, stem-and-leaf plots, choosing a graph (including multiple-bar), the mode, median and mean, reading a multiple-bar graph, and likelihood words. The Data quick check (placement) for Grade 4.

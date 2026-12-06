@@ -89,6 +89,22 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 4 Spatial Sense: a grid with a point and its reflection, and a right angle. */
+function GradeFourSpace(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade4space" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="140" height="24" rx="12" fill="#1565c0" />
+      <text x="88" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 4 Spatial Sense</text>
+      <line x1="160" y1="50" x2="160" y2="132" stroke="#14263f" stroke-width="2" stroke-dasharray="5 4" />
+      <circle cx="110" cy="84" r="7" fill="#1565c0" />
+      <circle cx="210" cy="84" r="7" fill="#f57c00" />
+      <path d="M250 130 L250 70 L300 70" fill="none" stroke="#14263f" stroke-width="3" />
+      <rect x="250" y="70" width="14" height="14" fill="none" stroke="#14263f" stroke-width="2" />
+    </svg>
+  );
+}
+
 /** Grade 4 Data: a small multiple-bar graph. */
 function GradeFourData(): JSX.Element {
   return (
@@ -133,7 +149,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {
