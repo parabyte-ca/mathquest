@@ -89,6 +89,21 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 4 Financial Literacy: coins, a bill and a piggy-bank slot. */
+function GradeFourMoney(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade4money" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="170" height="24" rx="12" fill="#1565c0" />
+      <text x="103" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 4 Financial Literacy</text>
+      <rect x="30" y="64" width="110" height="56" rx="6" fill="#e3f4e1" stroke="#2e7d32" stroke-width="3" />
+      <text x="85" y="102" font-size="28" font-weight="800" fill="#2e7d32" text-anchor="middle">$20</text>
+      <g fill="#f9a825" stroke="#8d6e00" stroke-width="2"><circle cx="190" cy="100" r="18" /><circle cx="232" cy="100" r="18" /><circle cx="274" cy="100" r="18" /></g>
+      <g font-size="14" font-weight="800" fill="#6d5200" text-anchor="middle"><text x="190" y="105">$1</text><text x="232" y="105">$2</text><text x="274" y="105">$5</text></g>
+    </svg>
+  );
+}
+
 /** Grade 4 Spatial Sense: a grid with a point and its reflection, and a right angle. */
 function GradeFourSpace(): JSX.Element {
   return (
@@ -149,7 +164,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Money: GradeFourMoney, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {

@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.45.0] - 2026-12-06
+### Added
+- Grade 4 (Ontario) Financial Literacy strand: 6 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: ways to pay, the cost of several items, change from a bill, earning, saving, spending, donating and investing, how spending and saving are linked, and judging a price. The Financial Literacy quick check (placement) for Grade 4.
+- A "What is new" card for Grade 4 Financial Literacy (caregiver guide version 10); it replaces the Grade 4 Spatial Sense card.
+
+### Notes
+- Grade 4 now has Number, Algebra (without coding), Data (without infographics and prediction testing), Spatial Sense and Financial Literacy. Grade 3 is next.
+
 ## [3.44.0] - 2026-12-06
 ### Added
 - Grade 4 (Ontario) Spatial Sense strand: 10 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: rectangle properties, reading coordinates, sliding and reflecting points, kinds of angles, grams and kilograms, litres and millilitres, metric prefixes, elapsed time, the area of a rectangle and finding a missing side. The Spatial Sense quick check (placement) for Grade 4.

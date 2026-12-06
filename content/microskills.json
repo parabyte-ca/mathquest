@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.4",
+ "version": "2026.12.5",
  "microskills": [
   {
    "id": "MS.G5.B1.3.a",
@@ -4638,6 +4638,58 @@
    "tiers": 3,
    "prereqs": [
     "MS.G4.E2.5.a",
+    "MS.G4.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G4.F1.1.a",
+   "expectation": "G4.F1.1",
+   "name": "Identify methods of payment",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.F1.2.a",
+   "expectation": "G4.F1.2",
+   "name": "Find the cost of several items in whole dollars",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.F1.2.b",
+   "expectation": "G4.F1.2",
+   "name": "Find the change from a bill",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.F1.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.F1.3.a",
+   "expectation": "G4.F1.3",
+   "name": "Explain spending, saving, earning, investing and donating",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.F1.4.a",
+   "expectation": "G4.F1.4",
+   "name": "Explain how spending and saving are linked",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.F1.3.a",
+    "MS.G4.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G4.F1.5.a",
+   "expectation": "G4.F1.5",
+   "name": "Judge whether a price is reasonable",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.F1.2.a",
     "MS.G4.B2.6.a"
    ]
   }

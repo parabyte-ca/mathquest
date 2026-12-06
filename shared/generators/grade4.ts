@@ -7,6 +7,7 @@ import { build, frac, t, tex } from './kit.js';
 import { GENERATORS_G4C } from './algebra4.js';
 import { GENERATORS_G4D } from './data4.js';
 import { GENERATORS_G4E } from './spatial4.js';
+import { GENERATORS_G4F } from './finance4.js';
 
 const SYMS = ['<', '>', '='] as const;
 const symOptions: Text[] = SYMS.map((s) => t(tex(s), tex(s)));
@@ -711,6 +712,7 @@ export const GENERATORS_G4: Record<string, Generator> = {
   ...GENERATORS_G4C,
   ...GENERATORS_G4D,
   ...GENERATORS_G4E,
+  ...GENERATORS_G4F,
   'MS.G4.B1.1.a': readBlocks4,
   'MS.G4.B1.1.b': composeWhole4,
   'MS.G4.B1.2.a': compareWhole4,
