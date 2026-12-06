@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade4Algebra": "Grade 4 Algebra is here: patterns and tables of values, finding a missing number, solving equations up to 50 and checking the answer, and inequalities. Add a Grade 4 student to try it.",
-  "news.caregiver.grade4Algebra.title": "Grade 4 Algebra is here",
-  "news.caregiver.grade4Algebra.body": "Grade 4 now has its Algebra strand: repeating and growing patterns, tables of values, patterns that grow by tenths, using a symbol for an unknown number, solving and checking equations with whole numbers up to 50, and inequalities up to 20. Coding is not included yet. Data, Spatial Sense and Financial Literacy for Grade 4 follow, one release at a time."
+  "help.new.caregiver.grade4Data": "Grade 4 Data is here: frequency tables, stem-and-leaf plots, choosing a graph, reading multiple-bar graphs, the mean, median and mode, and words for how likely something is. Add a Grade 4 student to try it.",
+  "news.caregiver.grade4Data.title": "Grade 4 Data is here",
+  "news.caregiver.grade4Data.body": "Grade 4 now has its Data strand: telling qualitative from quantitative data, reading frequency tables and stem-and-leaf plots, choosing the best graph, reading multiple-bar graphs, finding the mean, median and mode, and describing likelihood. Making an infographic and testing predictions are not included yet. Spatial Sense and Financial Literacy for Grade 4 follow."
 }

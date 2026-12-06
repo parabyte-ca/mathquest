@@ -34,7 +34,7 @@ The owner wants another parent to help test the app, so household and family acc
 | 22 | 3.39.0 (shipped) | Search for worksheet topics by word and grade in the printable worksheet builder, with a "What is new" picture. | S |
 | 23 | 3.40.0 (shipped) | Home page for signed-out visitors with both sign-in options and the overview video (YouTube, click to play, no-cookie address), and the video on the caregiver Help page. | M |
 | 24 | 3.41.0 (shipped) | Grades 3 and 4 platform (grade range, migration 20, reading help for young learners) and the Grade 4 Number strand: 23 skills, 9 lessons, base-ten and group pictures. | L |
-| 25 | 3.42.0 (in build) | Grade 4 Algebra (strand C): 8 skills, 2 lessons. Next: D (data), E (spatial sense), F (financial literacy), one release each; tool-dependent expectations such as coding deferred. Clock and number-line pictures. | L |
+| 25 | 3.42.0 (shipped), 3.43.0 (in build) | Grade 4 Algebra (strand C, 8 skills, 2 lessons) and Data (strand D, 7 skills, 2 lessons). Next: E (spatial sense), F (financial literacy), one release each; tool-dependent expectations such as coding deferred. Clock and number-line pictures. | L |
 | 26 | proposed | Grade 3, strand by strand, with its own placement ladder, chains and lessons; then show Grade 3 in the grade list. | L |
 | 19 | proposed | Optional certificate borders: offer the filigree lace and art deco borders (already drawn in `web/src/certBorders.ts`, set `available`) as a caregiver choice beside the baroque one, and perhaps more designs. | S | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
 
