@@ -9,6 +9,7 @@ import { publicStudent, sendSignInLink } from './auth.js';
 import { studentExport } from '../export.js';
 import { MAX_CAREGIVERS, addLink, caregiverCount, linkRole, notifyOwnersShared, notifyShared, ownerIds, usernameInUse } from '../household.js';
 import { noteSchema } from '../note.js';
+import { startingSettings } from '../../shared/youngLearner.js';
 
 const username = z.string().trim().regex(/^[a-z0-9_]{3,20}$/i, 'username');
 const pin = z.string().regex(/^\d{4}$/, 'pin');
@@ -17,6 +18,7 @@ const settings = z
     voice: z.boolean().optional(),
     voiceRate: z.number().min(0.5).max(2).optional(),
     autoRead: z.boolean().optional(),
+    readingHelp: z.boolean().optional(),
     dailyGoalMinutes: z.number().int().min(0).max(240).optional(),
     sessionLimitMinutes: z.number().int().min(0).max(240).optional(),
     theme: z.enum(['auto', 'playful', 'hud', 'pro']).optional(),
@@ -26,7 +28,7 @@ const settings = z
     plainBackground: z.boolean().optional(),
   })
   .strict();
-const allowed = z.object({ grades: z.array(z.number().int().min(5).max(12)).max(8), courses: z.array(z.string().regex(/^[A-Z0-9]{5}$/)).max(20) }).strict();
+const allowed = z.object({ grades: z.array(z.number().int().min(3).max(12)).max(10), courses: z.array(z.string().regex(/^[A-Z0-9]{5}$/)).max(20) }).strict();
 
 const me = (req: Request): UserRow => (req.auth as { kind: 'user'; user: UserRow }).user;
 
@@ -58,7 +60,7 @@ export function studentRoutes(ctx: Ctx): Router {
 
   r.post('/students', requireUser('caregiver'), (req, res) => {
     const parsed = z
-      .object({ displayName: z.string().trim().min(1).max(40), username, pin, grade: z.number().int().min(5).max(12), language: z.enum(['en', 'fr']).default('en') })
+      .object({ displayName: z.string().trim().min(1).max(40), username, pin, grade: z.number().int().min(3).max(12), language: z.enum(['en', 'fr']).default('en') })
       .safeParse(req.body);
     if (!parsed.success) return void res.status(400).json({ error: 'invalid_request', fields: parsed.error.issues.map((i) => i.message) });
     const user = me(req);
@@ -67,8 +69,8 @@ export function studentRoutes(ctx: Ctx): Router {
     const id = newId();
     ctx.db.transaction(() => {
       ctx.db
-        .prepare('INSERT INTO students (id, username, display_name, pin_hash, grade, language, created_by, created_at) VALUES (?,?,?,?,?,?,?,?)')
-        .run(id, d.username, d.displayName, hashPin(d.pin), d.grade, d.language, user.id, nowIso());
+        .prepare('INSERT INTO students (id, username, display_name, pin_hash, grade, language, settings_json, created_by, created_at) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(id, d.username, d.displayName, hashPin(d.pin), d.grade, d.language, JSON.stringify(startingSettings(d.grade)), user.id, nowIso());
       ctx.db.prepare("INSERT INTO student_caregivers (student_id, caregiver_id, role, added_by, added_at) VALUES (?,?,'owner',?,?)").run(id, user.id, user.id, nowIso());
     })();
     audit(ctx.db, { kind: 'caregiver', id: user.id }, 'student.create', id);
@@ -77,7 +79,7 @@ export function studentRoutes(ctx: Ctx): Router {
 
   r.patch('/students/:id', (req, res) => {
     const parsed = z
-      .object({ displayName: z.string().trim().min(1).max(40), grade: z.number().int().min(5).max(12), language: z.enum(['en', 'fr']), settings, allowed, pin })
+      .object({ displayName: z.string().trim().min(1).max(40), grade: z.number().int().min(3).max(12), language: z.enum(['en', 'fr']), settings, allowed, pin })
       .partial()
       .strict()
       .safeParse(req.body);

@@ -16,6 +16,8 @@ export function describeVisual(v: Visual): string {
       const rows = graphTable(v).map(([x, y]) => `${v.xlabel.split(' ')[0]} = ${x}, ${v.ylabel.split(' ')[0]} = ${y}`).join('; ');
       return fr ? `Graphique de ${v.ylabel} en fonction de ${v.xlabel}, de ${v.xmin} à ${v.xmax}. Valeurs : ${rows}.` : `Graph of ${v.ylabel} against ${v.xlabel}, from ${v.xmin} to ${v.xmax}. Values: ${rows}.`;
     }
+    case 'baseTen': return fr ? `Blocs de base dix : ${v.thousands} gros cubes (1 000), ${v.hundreds} plaques (100), ${v.tens} barres (10) et ${v.ones} petits cubes (1).` : `Base-ten blocks: ${v.thousands} big cubes (1,000 each), ${v.hundreds} flats (100 each), ${v.tens} rods (10 each) and ${v.ones} small cubes (1 each).`;
+    case 'groups': return fr ? `${v.groups} rangées de ${v.per} ${v.icon === 'apple' ? 'pommes' : v.icon === 'star' ? 'étoiles' : 'points'}.` : `${v.groups} rows of ${v.per} ${v.icon === 'apple' ? 'apples' : v.icon === 'star' ? 'stars' : 'dots'}.`;
     case 'blocks': return fr ? `${v.tenths} bandes de dixièmes et ${v.hundredths} petits carrés de centièmes.` : `${v.tenths} tenths strips and ${v.hundredths} hundredths squares.`;
   }
 }
@@ -190,6 +192,32 @@ export function Visual({ v, picked, onPick, onAngle }: { v: Visual; picked?: { x
           ))}
         </svg>
       );
+    case 'baseTen': {
+      const grid = (n: number, size: number, gap: number, x0: number, y0: number, cls: string, round = false) => Array.from({ length: n }, (_, i) => (
+        <rect key={`${cls}${i}`} class={`${cls} grow`} x={x0 + (i % 3) * (size + gap)} y={y0 + Math.floor(i / 3) * (size + gap)} width={size} height={size} rx={round ? size / 2 : 3} />
+      ));
+      return (
+        <svg viewBox="0 0 320 120" class="vis" role="img" aria-label={label}>
+          {grid(v.thousands, 22, 4, 8, 8, 'seg fill')}
+          {grid(v.hundreds, 22, 4, 88, 8, 'seg fill2')}
+          {Array.from({ length: v.tens }, (_, i) => <rect key={`t${i}`} class="seg fill grow" x={168 + (i % 5) * 11} y={8 + Math.floor(i / 5) * 54} width={8} height={48} rx={2} />)}
+          {grid(v.ones, 10, 4, 248, 8, 'seg fill2', true)}
+        </svg>
+      );
+    }
+    case 'groups': {
+      const c = 26;
+      return (
+        <svg viewBox={`0 0 ${v.per * c + 20} ${v.groups * c + 20}`} class="vis" role="img" aria-label={label}>
+          {Array.from({ length: v.groups * v.per }, (_, i) => {
+            const x = 10 + (i % v.per) * c + c / 2, y = 10 + Math.floor(i / v.per) * c + c / 2;
+            return v.icon === 'star'
+              ? <text key={i} class="vlabel" x={x} y={y + 6} text-anchor="middle">★</text>
+              : <circle key={i} class={v.icon === 'apple' ? 'seg fill grow' : 'seg fill2 grow'} cx={x} cy={y} r={9} />;
+          })}
+        </svg>
+      );
+    }
     case 'protractor':
       return <Protractor v={v} onAngle={onAngle} />;
     case 'graph':

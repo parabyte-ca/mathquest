@@ -844,7 +844,14 @@
   "video.youtube": "Watch it on YouTube",
   "help.video": "Watch the overview",
   "help.videoText": "A one-minute video tour for caregivers: adding a child, approving a device, progress, worksheets and goals.",
-  "help.new.caregiver.overviewVideo": "A one-minute video overview of MathQuest is on the home page, next to the sign-in options, and on this Help page.",
-  "news.caregiver.overviewVideo.title": "Watch the overview video",
-  "news.caregiver.overviewVideo.body": "The home page now shows a one-minute video tour of MathQuest next to the caregiver and student sign-in options, and the Help page has it too, under Watch the overview. Nothing is loaded from YouTube until you press play, and the video is not shown to students."
+  "caregiver.readingHelp": "Reading help",
+  "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
+  "caregiver.readingHelpSaved": "Saved.",
+  "play.readToMe": "Read to me",
+  "help.new.caregiver.grade4": "Grade 4 Number is here: place value to 10 000, fractions and decimal tenths, all the multiplication facts, and adding, subtracting, multiplying and dividing bigger numbers. Add a Grade 4 student to try it.",
+  "news.caregiver.grade4.title": "Grade 4 Number is here",
+  "news.caregiver.grade4.body": "Students can now be in Grade 3 or Grade 4 when you add them (Grade 4 questions come first; the other Grade 4 strands and Grade 3 follow, one release at a time). Grade 4 Number covers whole numbers to 10 000, fractions from halves to tenths, decimal tenths, multiplication facts to 10 × 10, and the four operations. Questions use pictures such as base-ten blocks, fraction bars and arrays.",
+  "help.new.caregiver.readingHelp": "Reading help: a switch on each student row that makes words and buttons bigger and adds a Read to me button to every question. It is on by default for Grades 3 and 4.",
+  "news.caregiver.readingHelp.title": "Reading help for young learners",
+  "news.caregiver.readingHelp.body": "Students in Grades 3 and 4 start with read-aloud turned on, and with reading help: bigger words, bigger buttons, and a Read to me button on every question. You can switch reading help on or off for any student from their row on your dashboard. Students can still change read-aloud in their own settings."
 }

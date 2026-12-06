@@ -2,7 +2,7 @@
 
 Contents: modules · data tables · the answer path · worksheets · rewards and the cosmetic ladder · caregivers, households and auth · devices and sign-in · the AI question writer and photo reading · offline practice · upgrades · front end and look · testing map.
 
-Current as of 3.40.0 (updated 29 November 2026).
+Current as of 3.41.0 (updated 6 December 2026). Grades 3 to 12 are accepted (Grade 4 Number has content; Grade 3 is hidden until it does). `shared/youngLearner.ts` holds the reading-help rule (on by default for Grades 3 to 4, caregiver-only, shown as the `rh` class on `<html>`). Grade 3 to 4 lessons live in the `g34` bucket; new Visual types are `baseTen` and `groups`.
 
 ## Modules
 
@@ -24,7 +24,7 @@ Current as of 3.40.0 (updated 29 November 2026).
 
 ## Data (SQLite, WAL, numbered migrations in `server/db.ts`)
 
-Migrations: 1 foundation · 2 learning · 3 AI bank · 4 rewards · 5 tours · 6 offline packs · 7 placement by strand · 8 challenges and family goals · 9 caregiver notes and messages · 10 usernames per household · 11 account deletion (`users.delete_at`) · 12 student activity (`audit_log.student_id`) · 13 avatar frames · 14 worksheet marking (`worksheet_marked`) · 15 device sessions (`sessions.device_id`) · 16 idle sign-out (`sessions.idle_ms`) · 17 kept colours (`cosmetic_kept`) · 18 printed sheets (`worksheet_sheet`) · 19 sheet hints (`worksheet_help`). Add a migration instead of editing an old one; a test checks that the count equals the highest id.
+Migrations: 1 foundation · 2 learning · 3 AI bank · 4 rewards · 5 tours · 6 offline packs · 7 placement by strand · 8 challenges and family goals · 9 caregiver notes and messages · 10 usernames per household · 11 account deletion (`users.delete_at`) · 12 student activity (`audit_log.student_id`) · 13 avatar frames · 14 worksheet marking (`worksheet_marked`) · 15 device sessions (`sessions.device_id`) · 16 idle sign-out (`sessions.idle_ms`) · 17 kept colours (`cosmetic_kept`) · 18 printed sheets (`worksheet_sheet`) · 19 sheet hints (`worksheet_help`) · 20 grades 3 and 4 (students grade CHECK widened to 3 to 12, table rebuild). Add a migration instead of editing an old one; a test checks that the count equals the highest id.
 
 Time zone for streak days and the weekly email is `MATHQUEST_TZ` (default `America/Toronto`).
 

@@ -96,7 +96,7 @@ test('the Help page explains everything in short topics, in the younger or older
   await signInCaregiver(page, `help-${vp}@e2e.test`);
   // a caregiver who finished the tour before the news existed is offered it once, and not again after dismissing
   const d = db();
-  d.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-5' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
+  d.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-6' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
   d.close();
   await page.reload();
   const news = page.getByRole('region', { name: 'What is new in MathQuest' });
@@ -106,17 +106,20 @@ test('the Help page explains everything in short topics, in the younger or older
   // "Show me" walks through only what is new, then remembers it
   await news.getByRole('button', { name: 'Show me' }).click();
   const newTour = page.getByRole('region', { name: 'What is new', exact: true });
-  await expect(newTour.locator('.eyebrow')).toContainText('Step 1 of 1');
-  await expect(page.locator('#tour-title')).toHaveText('Watch the overview video');
-  await expect(newTour.locator('figure.newsvis > svg.nv-video')).toBeVisible();
+  await expect(newTour.locator('.eyebrow')).toContainText('Step 1 of 2');
+  await expect(page.locator('#tour-title')).toHaveText('Grade 4 Number is here');
+  await expect(newTour.locator('figure.newsvis > svg.nv-grade4')).toBeVisible();
   await scan(page, 'what is new tour');
+  await newTour.getByRole('button', { name: 'Next' }).click();
+  await expect(newTour.locator('.eyebrow')).toContainText('Step 2 of 2');
+  await expect(page.locator('#tour-title')).toHaveText('Reading help for young learners');
   await newTour.getByRole('button', { name: 'Done' }).click();
   await expect(page.locator('.tour')).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('region', { name: 'What is new in MathQuest' })).toHaveCount(0);
   // and "Not now" is remembered too
   const d2 = db();
-  d2.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-5' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
+  d2.prepare("DELETE FROM tour_seen WHERE subject_kind = 'user' AND tour = 'whatsnew-6' AND subject_id = (SELECT id FROM users WHERE email = ?)").run(`help-${vp}@e2e.test`);
   d2.close();
   await page.reload();
   await expect(news).toBeVisible();
@@ -131,7 +134,7 @@ test('the Help page explains everything in short topics, in the younger or older
   await page.getByRole('button', { name: 'Help' }).click();
   await expect(page.getByRole('heading', { name: 'Help', exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'What is new' })).toBeVisible();
-  await expect(page.locator('#new figure.newsvis > svg')).toBeVisible();
+  await expect(page.locator('#new figure.newsvis > svg').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Watch the overview', level: 2 })).toBeVisible(); // the video, for caregivers only
   await expect(page.locator('button.overview-poster')).toBeVisible();
   await page.getByText('Printed worksheets and marking', { exact: true }).click();
