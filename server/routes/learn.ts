@@ -99,7 +99,7 @@ export function learnRoutes(ctx: Ctx): Router {
   r.get('/learn/options', handle((_req, res) => svc.options(ctx, student(res))));
 
   r.post('/learn/session', handle((req, res) => {
-    const body = z.object({ grade: z.number().int().min(5).max(12), course: z.string().regex(/^[A-Z0-9]{5}$/).nullable().optional(), strands: z.array(z.string().regex(/^[A-F]\d?$/)).max(10).optional(), focus: z.string().regex(/^[A-Z0-9]{2,6}\.[A-F][0-9.]{0,8}$/).nullable().optional() }).safeParse(req.body);
+    const body = z.object({ grade: z.number().int().min(3).max(12), course: z.string().regex(/^[A-Z0-9]{5}$/).nullable().optional(), strands: z.array(z.string().regex(/^[A-F]\d?$/)).max(10).optional(), focus: z.string().regex(/^[A-Z0-9]{2,6}\.[A-F][0-9.]{0,8}$/).nullable().optional() }).safeParse(req.body);
     if (!body.success) throw new svc.LearnError('invalid_request');
     const started = svc.startSession(ctx, student(res), body.data);
     return { ...started, step: svc.next(ctx, student(res), started.sessionId) };
@@ -107,7 +107,7 @@ export function learnRoutes(ctx: Ctx): Router {
 
   // Practice without a connection: download a pack while online, send the answers back later. The server grades everything itself.
   r.post('/learn/offline/pack', handle((req, res) => {
-    const body = z.object({ grade: z.number().int().min(5).max(12), course: z.string().regex(/^[A-Z0-9]{5}$/).nullable().optional(), strands: z.array(z.string().regex(/^[A-F]\d?$/)).max(10).optional(), focus: z.string().regex(/^[A-Z0-9]{2,6}\.[A-F][0-9.]{0,8}$/).nullable().optional() }).safeParse(req.body);
+    const body = z.object({ grade: z.number().int().min(3).max(12), course: z.string().regex(/^[A-Z0-9]{5}$/).nullable().optional(), strands: z.array(z.string().regex(/^[A-F]\d?$/)).max(10).optional(), focus: z.string().regex(/^[A-Z0-9]{2,6}\.[A-F][0-9.]{0,8}$/).nullable().optional() }).safeParse(req.body);
     if (!body.success) throw new svc.LearnError('invalid_request');
     return svc.offlinePack(ctx, student(res), body.data);
   }));
@@ -148,13 +148,13 @@ export function learnRoutes(ctx: Ctx): Router {
 
   r.get('/learn/skillmap', handle((req, res) => {
     const grade = Number(req.query.grade);
-    if (!Number.isInteger(grade) || grade < 5 || grade > 12) throw new svc.LearnError('invalid_request');
+    if (!Number.isInteger(grade) || grade < 3 || grade > 12) throw new svc.LearnError('invalid_request');
     const course = typeof req.query.course === 'string' && /^[A-Z0-9]{5}$/.test(req.query.course) ? req.query.course : null;
     return svc.skillMap(ctx, student(res), grade, course);
   }));
 
   r.post('/learn/placement/start', handle((req, res) => {
-    const body = z.object({ grade: z.number().int().min(5).max(12), strand: z.enum(['B', 'C', 'D', 'E', 'F']).optional(), course: z.string().regex(/^[A-Z0-9]{5}$/).optional() }).strict().safeParse(req.body);
+    const body = z.object({ grade: z.number().int().min(3).max(12), strand: z.enum(['B', 'C', 'D', 'E', 'F']).optional(), course: z.string().regex(/^[A-Z0-9]{5}$/).optional() }).strict().safeParse(req.body);
     if (!body.success) throw new svc.LearnError('invalid_request');
     return svc.placementStart(ctx, student(res), body.data.grade, body.data.strand, body.data.course);
   }));

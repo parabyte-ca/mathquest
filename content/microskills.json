@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.11.4",
+ "version": "2026.12.1",
  "microskills": [
   {
    "id": "MS.G5.B1.3.a",
@@ -4221,6 +4221,208 @@
    "tiers": 3,
    "prereqs": [
     "MS.G11.MEL3E.A3.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.1.a",
+   "expectation": "G4.B1.1",
+   "name": "Read base-ten blocks to 10 000",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.B1.1.b",
+   "expectation": "G4.B1.1",
+   "name": "Write a number from its parts, holding empty places with 0",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.2.a",
+   "expectation": "G4.B1.2",
+   "name": "Compare and order whole numbers to 10 000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.3.a",
+   "expectation": "G4.B1.3",
+   "name": "Round to the nearest ten, hundred or thousand",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.4.a",
+   "expectation": "G4.B1.4",
+   "name": "Name a fraction from a picture, halves to tenths",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.B1.5.a",
+   "expectation": "G4.B1.5",
+   "name": "Compare fractions from two different fair shares",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.6.a",
+   "expectation": "G4.B1.6",
+   "name": "Count by fractions",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.7.a",
+   "expectation": "G4.B1.7",
+   "name": "Read a decimal tenth from a picture",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.B1.7.b",
+   "expectation": "G4.B1.7",
+   "name": "Compare and order decimal tenths",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.7.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.8.a",
+   "expectation": "G4.B1.8",
+   "name": "Round a decimal to the nearest whole number",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.7.b"
+   ]
+  },
+  {
+   "id": "MS.G4.B1.9.a",
+   "expectation": "G4.B1.9",
+   "name": "Match fractions and decimal tenths",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.4.a",
+    "MS.G4.B1.7.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.1.a",
+   "expectation": "G4.B2.1",
+   "name": "Use properties and the opposite operation to solve and check",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.2.a",
+   "expectation": "G4.B2.2",
+   "name": "Multiplication facts to 10 × 10",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G4.B2.2.b",
+   "expectation": "G4.B2.2",
+   "name": "Related division facts",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.3.a",
+   "expectation": "G4.B2.3",
+   "name": "Multiply by 10, 100 and 1000; divide by 10",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.3.b",
+   "expectation": "G4.B2.3",
+   "name": "Add and subtract decimal tenths in your head",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.7.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.4.a",
+   "expectation": "G4.B2.4",
+   "name": "Add and subtract whole numbers up to 10 000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.4.b",
+   "expectation": "G4.B2.4",
+   "name": "Add and subtract decimal tenths",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.3.b",
+    "MS.G4.B2.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.5.a",
+   "expectation": "G4.B2.5",
+   "name": "Multiply a 2- or 3-digit number by a 1-digit number (area model)",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.6.a",
+   "expectation": "G4.B2.6",
+   "name": "Divide a 2- or 3-digit number by a 1-digit number",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.b"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.6.b",
+   "expectation": "G4.B2.6",
+   "name": "Division with a remainder written as a fraction",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.6.a",
+    "MS.G4.B1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.7.a",
+   "expectation": "G4.B2.7",
+   "name": "Repeated addition of a unit fraction is multiplication",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G4.B2.8.a",
+   "expectation": "G4.B2.8",
+   "name": "Whole-number rates",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G4.B2.2.a"
    ]
   }
  ]

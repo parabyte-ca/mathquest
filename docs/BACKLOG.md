@@ -32,7 +32,10 @@ The owner wants another parent to help test the app, so household and family acc
 | 20 | 3.37.0 (shipped) | A small picture for each "What is new" item (card, walkthrough, Help page); a rule for every future release. | S |
 | 21 | 3.38.0 (shipped) | Pictures for the orientation tour steps that have nothing to highlight (ten pictures, caregiver and student). | S |
 | 22 | 3.39.0 (shipped) | Search for worksheet topics by word and grade in the printable worksheet builder, with a "What is new" picture. | S |
-| 23 | 3.40.0 (in build) | Home page for signed-out visitors with both sign-in options and the overview video (YouTube, click to play, no-cookie address), and the video on the caregiver Help page. | M |
+| 23 | 3.40.0 (shipped) | Home page for signed-out visitors with both sign-in options and the overview video (YouTube, click to play, no-cookie address), and the video on the caregiver Help page. | M |
+| 24 | 3.41.0 (in build) | Grades 3 and 4 platform (grade range, migration 20, reading help for young learners) and the Grade 4 Number strand: 23 skills, 9 lessons, base-ten and group pictures. | L |
+| 25 | proposed | Grade 4 strands C (algebra), D (data), E (spatial sense), F (financial literacy), one release each; tool-dependent expectations such as coding deferred. Clock and number-line pictures. | L |
+| 26 | proposed | Grade 3, strand by strand, with its own placement ladder, chains and lessons; then show Grade 3 in the grade list. | L |
 | 19 | proposed | Optional certificate borders: offer the filigree lace and art deco borders (already drawn in `web/src/certBorders.ts`, set `available`) as a caregiver choice beside the baroque one, and perhaps more designs. | S | An Erase button on the student scratchpad: turned on, the pen (or finger) rubs out the individual strokes it touches instead of drawing. | S |
 
 Another parent can already test today without any of this: the admin invites their email from the Admin page, they sign in and add their own children, and the household isolation in 3.12.0 keeps their family apart from every other.

@@ -1262,6 +1262,486 @@
    "text": "proportional relationships; consequences of proportional-reasoning errors; work and everyday problems"
   },
   {
+   "code": "G4.B1.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Read, represent, compose and decompose whole numbers to 10 000"
+  },
+  {
+   "code": "G4.B1.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Compare and order whole numbers to 10 000"
+  },
+  {
+   "code": "G4.B1.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Round whole numbers to the nearest ten, hundred or thousand"
+  },
+  {
+   "code": "G4.B1.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Represent fractions from halves to tenths with drawings, tools and standard notation; explain numerator and denominator"
+  },
+  {
+   "code": "G4.B1.5",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Use drawings/models to represent, compare and order fractions from two different fair-share scenarios (any combination of 2, 3, 4, 5, 6, 8 and 10 sharers)"
+  },
+  {
+   "code": "G4.B1.6",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Count to 10 by halves, thirds, fourths, fifths, sixths, eighths and tenths"
+  },
+  {
+   "code": "G4.B1.7",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Read, represent, compare and order decimal tenths"
+  },
+  {
+   "code": "G4.B1.8",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Round decimal numbers to the nearest whole number"
+  },
+  {
+   "code": "G4.B1.9",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Describe relationships and show equivalences among fractions and decimal tenths"
+  },
+  {
+   "code": "G4.B2.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Use properties of operations and relationships among all four operations to solve multi-operation whole-number problems; check calculations"
+  },
+  {
+   "code": "G4.B2.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Recall and demonstrate multiplication facts for 1 × 1 to 10 × 10, and related division facts"
+  },
+  {
+   "code": "G4.B2.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Use mental math to multiply by 10, 100 and 1000, divide by 10, and add/subtract decimal tenths"
+  },
+  {
+   "code": "G4.B2.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Solve addition/subtraction of whole numbers up to 10 000 and of decimal tenths, including with algorithms"
+  },
+  {
+   "code": "G4.B2.5",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Represent and solve multiplication of two- or three-digit numbers by one-digit numbers and by 10, 100 and 1000, including with arrays"
+  },
+  {
+   "code": "G4.B2.6",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Represent and solve division of two- or three-digit numbers by one-digit numbers, expressing remainders as fractions when appropriate"
+  },
+  {
+   "code": "G4.B2.7",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Relate repeated addition of a unit fraction to multiplying it by a whole number (⅕ + ⅕ + ⅕ = 3 × ⅕)"
+  },
+  {
+   "code": "G4.B2.8",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Show simple multiplicative relationships involving whole-number rates"
+  },
+  {
+   "code": "G4.C1.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Identify and describe repeating and growing patterns"
+  },
+  {
+   "code": "G4.C1.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Create and translate repeating and growing patterns, including with tables of values and graphs"
+  },
+  {
+   "code": "G4.C1.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Determine pattern rules to extend, predict and find missing elements in repeating and growing patterns"
+  },
+  {
+   "code": "G4.C1.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Create and describe patterns showing relationships among whole numbers and decimal tenths"
+  },
+  {
+   "code": "G4.C2.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Identify and use symbols as variables in expressions and equations"
+  },
+  {
+   "code": "G4.C2.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Solve equations involving whole numbers up to 50; verify solutions"
+  },
+  {
+   "code": "G4.C2.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Solve inequalities involving addition/subtraction of whole numbers up to 20; verify and graph solutions"
+  },
+  {
+   "code": "G4.C3.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C3 Coding",
+   "text": "Write and execute code, including **sequential, concurrent, repeating and nested events**"
+  },
+  {
+   "code": "G4.C3.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C3 Coding",
+   "text": "Read and alter such code; describe effects"
+  },
+  {
+   "code": "G4.D1.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Describe the difference between qualitative and quantitative data and when each is used"
+  },
+  {
+   "code": "G4.D1.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Collect data from primary and secondary sources to compare two or more data sets; organize it in frequency tables and stem-and-leaf plots"
+  },
+  {
+   "code": "G4.D1.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Select the best graph type, including multiple-bar graphs; display with titles, labels and scales; justify the choice"
+  },
+  {
+   "code": "G4.D1.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Create an infographic about a data set"
+  },
+  {
+   "code": "G4.D1.5",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Determine the mean and median and identify the mode(s); explain each"
+  },
+  {
+   "code": "G4.D1.6",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Analyse stem-and-leaf plots and multiple-bar graphs; draw conclusions and make decisions"
+  },
+  {
+   "code": "G4.D2.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D2 Probability",
+   "text": "Use the five likelihood terms and represent likelihood on a **probability line**"
+  },
+  {
+   "code": "G4.D2.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D2 Probability",
+   "text": "Make and test predictions about whether mean, median and mode(s) will match across populations"
+  },
+  {
+   "code": "G4.E1.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Identify properties of rectangles: right angles, parallel and perpendicular sides, lines of symmetry"
+  },
+  {
+   "code": "G4.E1.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Plot and read coordinates in the first quadrant; describe translations between points"
+  },
+  {
+   "code": "G4.E1.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Describe and perform translations and reflections on a grid; predict the results"
+  },
+  {
+   "code": "G4.E2.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Explain g/kg and L/mL relationships; use benchmarks to estimate mass and capacity"
+  },
+  {
+   "code": "G4.E2.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use metric prefixes to describe relative unit size; choose units and tools"
+  },
+  {
+   "code": "G4.E2.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Solve elapsed-time problems using relationships between units of time"
+  },
+  {
+   "code": "G4.E2.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Identify angles and classify them as right, straight, acute or obtuse"
+  },
+  {
+   "code": "G4.E2.5",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use an array's rows and columns to measure rectangle area; show that area = side length × side length"
+  },
+  {
+   "code": "G4.E2.6",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Apply the rectangle area formula to find an unknown measurement given two of the three"
+  },
+  {
+   "code": "G4.F1.1",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Identify methods of payment for goods and services"
+  },
+  {
+   "code": "G4.F1.2",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Estimate and calculate the cost of multi-item transactions in whole dollars (no tax) and the cash change, using mental math"
+  },
+  {
+   "code": "G4.F1.3",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Explain spending, saving, earning, investing and donating; identify key decision factors"
+  },
+  {
+   "code": "G4.F1.4",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Explain the relationship between spending and saving; describe how behaviours differ between people"
+  },
+  {
+   "code": "G4.F1.5",
+   "grade": 4,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Describe ways to judge whether something is reasonably priced and a good purchase"
+  },
+  {
    "code": "G5.B1.1",
    "grade": 5,
    "course": null,

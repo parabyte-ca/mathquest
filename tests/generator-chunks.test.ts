@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { GENERATORS, generate } from '../shared/generators/index.js';
+import { GENERATORS_G4 } from '../shared/generators/grade4.js';
 import { GENERATORS_G5 } from '../shared/generators/grade5.js';
 import { GENERATORS_G6 } from '../shared/generators/grade6.js';
 import { GENERATORS_G7 } from '../shared/generators/grade7.js';
@@ -12,7 +13,7 @@ import { GENERATORS_G12 } from '../shared/generators/grade12.js';
 import { generateLoaded, generatorLoaded, loadGenerators } from '../web/src/generators.js';
 
 // The web app loads the question generators one grade at a time (so a lesson or an offline pack does not download all of them).
-const GRADES = { 5: GENERATORS_G5, 6: GENERATORS_G6, 7: GENERATORS_G7, 8: GENERATORS_G8, 9: GENERATORS_G9, 10: GENERATORS_G10, 11: GENERATORS_G11, 12: GENERATORS_G12 } as const;
+const GRADES = { 4: GENERATORS_G4, 5: GENERATORS_G5, 6: GENERATORS_G6, 7: GENERATORS_G7, 8: GENERATORS_G8, 9: GENERATORS_G9, 10: GENERATORS_G10, 11: GENERATORS_G11, 12: GENERATORS_G12 } as const;
 
 describe('generators by grade', () => {
   it('splits the registry cleanly: each grade file holds only its own skills, and together they are the whole registry', () => {
@@ -47,11 +48,11 @@ describe('the web loader', () => {
   });
 
   it('loads several grades at once, each only once, and ignores skills it does not know', async () => {
-    await Promise.all([loadGenerators(['MS.G5.F1.1.a', 'MS.G9.C1.2.a']), loadGenerators(['MS.G5.F1.1.a', 'not-a-skill', 'MS.G4.B1.1.a'])]);
+    await Promise.all([loadGenerators(['MS.G5.F1.1.a', 'MS.G9.C1.2.a']), loadGenerators(['MS.G5.F1.1.a', 'not-a-skill', 'MS.G3.B1.1.a'])]);
     expect(generatorLoaded('MS.G5.F1.1.a')).toBe(true);
     expect(generatorLoaded('MS.G9.C1.2.a')).toBe(true);
     expect(generatorLoaded('not-a-skill')).toBe(false);
-    expect(() => generateLoaded('MS.G4.B1.1.a', 1, 1)).toThrow();
+    expect(() => generateLoaded('MS.G3.B1.1.a', 1, 1)).toThrow();
   });
 
   it('keeps the whole-registry import out of the lesson and offline pages', () => {

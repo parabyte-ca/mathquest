@@ -72,7 +72,41 @@ function Eraser(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser };
+/** Grade 4 arrives: base-ten blocks for place value and a fraction bar, under a Grade 4 badge. */
+function GradeFour(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade4" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="72" height="24" rx="12" fill="#1565c0" />
+      <text x="54" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 4</text>
+      <g fill="#1565c0">{[0, 1].map((i) => <rect key={`t${i}`} x={22 + i * 30} y="54" width="26" height="26" rx="4" />)}</g>
+      <g fill="#f57c00">{[0, 1, 2].map((i) => <rect key={`h${i}`} x={22 + i * 30} y="92" width="26" height="26" rx="4" opacity=".85" />)}</g>
+      <g fill="#1565c0">{[0, 1, 2, 3].map((i) => <rect key={`r${i}`} x={118 + i * 14} y="54" width="9" height="52" rx="2" />)}</g>
+      <g fill="#f57c00">{[0, 1, 2, 3, 4].map((i) => <circle key={`o${i}`} cx={124 + i * 13} cy="124" r="5" />)}</g>
+      <text x="206" y="78" font-size="26" font-weight="800" fill="#14263f">2 345</text>
+      <g transform="translate(200 94)">{[0, 1, 2, 3, 4].map((i) => <rect key={i} x={i * 22} y="0" width="20" height="26" rx="3" fill={i < 3 ? '#1565c0' : '#e3eefb'} stroke="#1565c0" stroke-width="1.5" />)}</g>
+    </svg>
+  );
+}
+
+/** A question with a big Read to me button and big answer buttons. */
+function ReadingHelp(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-reading" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="112" height="30" rx="15" fill="#fbc02d" />
+      <path d="M36 25v12l8-4h4v-4h-4z" fill="#7a4a00" /><path d="M52 27q5 4 0 8M57 24q9 7 0 14" fill="none" stroke="#7a4a00" stroke-width="2.200" stroke-linecap="round" />
+      <text x="66" y="36" font-size="12" font-weight="800" fill="#7a4a00">Read to me</text>
+      <text x="18" y="68" font-size="17" font-weight="700" fill="#14263f">What is 4 × 6?</text>
+      <rect x="18" y="82" width="132" height="48" rx="12" fill="#e3eefb" stroke="#1565c0" stroke-width="2.500" />
+      <text x="84" y="113" font-size="20" font-weight="800" fill="#14263f" text-anchor="middle">24</text>
+      <rect x="168" y="82" width="132" height="48" rx="12" fill="#e3eefb" stroke="#c9d4e8" stroke-width="2.500" />
+      <text x="234" y="113" font-size="20" font-weight="800" fill="#14263f" text-anchor="middle">10</text>
+    </svg>
+  );
+}
+
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {

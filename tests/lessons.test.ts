@@ -21,8 +21,8 @@ describe('lessons', () => {
     }
   });
 
-  it('give every Grade 5-7 Number micro-skill a lesson to fall back on', () => {
-    const missing = micro.filter((m) => /^MS\.G[567]\.B/.test(m) && !lessonForSkill(m));
+  it('give every Grade 4-7 Number micro-skill a lesson to fall back on', () => {
+    const missing = micro.filter((m) => /^MS\.G[4567]\.B/.test(m) && !lessonForSkill(m));
     expect(missing).toEqual([]);
   });
 
@@ -62,7 +62,7 @@ describe('lessons', () => {
 describe('lessons by grade group', () => {
   it('put every lesson in exactly one group, and each lesson only in a group for its own grade', async () => {
     const { LESSON_BUCKETS } = await import('../shared/lessons/index.js');
-    const range: Record<string, number[]> = { g56: [5, 6], g7: [7], g8: [8], g9: [9], g10: [10], g11: [11], g12: [12] };
+    const range: Record<string, number[]> = { g34: [3, 4], g56: [5, 6], g7: [7], g8: [8], g9: [9], g10: [10], g11: [11], g12: [12] };
     const seen = new Set<string>();
     for (const [bucket, lessons] of Object.entries(LESSON_BUCKETS)) {
       for (const l of lessons) {

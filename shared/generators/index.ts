@@ -1,5 +1,6 @@
 import type { Generator, Item } from '../items/types.js';
 
+import { GENERATORS_G4 } from './grade4.js';
 import { GENERATORS_G5 } from './grade5.js';
 import { GENERATORS_G6 } from './grade6.js';
 import { GENERATORS_G7 } from './grade7.js';
@@ -14,6 +15,7 @@ import { GENERATORS_G12 } from './grade12.js';
  * They are registered in the per-grade files (grade5.ts to grade12.ts), which the web app loads one grade at a time.
  */
 export const GENERATORS: Record<string, Generator> = {
+  ...GENERATORS_G4,
   ...GENERATORS_G5,
   ...GENERATORS_G6,
   ...GENERATORS_G7,

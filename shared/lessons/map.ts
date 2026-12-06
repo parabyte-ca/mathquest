@@ -2,6 +2,15 @@
 import type { LessonBucket } from './index.js';
 
 export const LESSON_BUCKET_OF: Record<string, LessonBucket> = {
+  'L.g4.place-value': 'g34',
+  'L.g4.compare-round': 'g34',
+  'L.g4.fractions': 'g34',
+  'L.g4.tenths': 'g34',
+  'L.g4.facts': 'g34',
+  'L.g4.mental': 'g34',
+  'L.g4.add-subtract': 'g34',
+  'L.g4.multiply-divide': 'g34',
+  'L.g4.unit-fractions-rates': 'g34',
   'L.number.place-value': 'g56',
   'L.number.rounding': 'g56',
   'L.number.add-subtract': 'g56',

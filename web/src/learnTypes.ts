@@ -36,6 +36,8 @@ export interface StudentSettings {
   voice?: boolean;
   voiceRate?: number;
   autoRead?: boolean;
+  /** Set by a caregiver: bigger text and buttons, and a read-aloud button on every question. */
+  readingHelp?: boolean;
   theme?: string;
   highContrast?: boolean;
   plainBackground?: boolean;

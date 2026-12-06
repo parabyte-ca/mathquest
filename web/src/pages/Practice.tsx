@@ -130,7 +130,7 @@ export function Practice({ settings, go }: { settings: StudentSettings; go: (to:
         <div class="qhead">
           <p class="eyebrow" id="q-title">{step.kind === 'review' ? t('play.review') : t('play.question')} · {t(`tier.${item.tier}`)}</p>
           <div class="qtools">
-            {settings.voice && speechSupported() && <button type="button" class="secondary small" onClick={() => say(tt(item.prompt))} aria-label={t('play.readAloud')}>🔊</button>}
+            {settings.voice && speechSupported() && <button type="button" class="secondary small" onClick={() => say(tt(item.prompt))} aria-label={settings.readingHelp ? t('play.readToMe') : t('play.readAloud')}>🔊{settings.readingHelp ? ` ${t('play.readToMe')}` : ''}</button>}
             <button type="button" class="secondary small" aria-pressed={scratch} onClick={() => setScratch(!scratch)}>✏️ {t('scratch.toggle')}</button>
           </div>
         </div>

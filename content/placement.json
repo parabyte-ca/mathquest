@@ -1,6 +1,31 @@
 {
   "_note": "Placement ladders: micro-skills ordered easiest to hardest, per grade. A student's placement test is a short adaptive search along this list. Keys are a grade for the Number check ('7') or grade.strand for the other strands ('7.C'); each strand ladder also holds the same strand's earlier-grade skills. Grade 10 to 12 courses have one quick check per course, keyed grade.course (for example '10.MPM2D'), ordered by how many prerequisites sit below each skill.",
   "ladders": {
+    "4": [
+      "MS.G4.B1.1.a",
+      "MS.G4.B1.4.a",
+      "MS.G4.B1.7.a",
+      "MS.G4.B2.2.a",
+      "MS.G4.B1.1.b",
+      "MS.G4.B1.2.a",
+      "MS.G4.B1.7.b",
+      "MS.G4.B1.5.a",
+      "MS.G4.B2.2.b",
+      "MS.G4.B1.3.a",
+      "MS.G4.B1.6.a",
+      "MS.G4.B1.9.a",
+      "MS.G4.B2.3.a",
+      "MS.G4.B2.3.b",
+      "MS.G4.B2.7.a",
+      "MS.G4.B2.4.a",
+      "MS.G4.B1.8.a",
+      "MS.G4.B2.1.a",
+      "MS.G4.B2.5.a",
+      "MS.G4.B2.6.a",
+      "MS.G4.B2.8.a",
+      "MS.G4.B2.4.b",
+      "MS.G4.B2.6.b"
+    ],
     "5": [
       "MS.G5.B1.1.a",
       "MS.G5.B1.2.a",

@@ -54,7 +54,7 @@ function expectationOf(ctx: Ctx, micro: string): string | null {
 
 function allowedGrades(student: StudentRow): number[] {
   const allowed = (JSON.parse(student.allowed_json) as { grades?: number[] }).grades ?? [];
-  return allowed.length ? allowed : [5, 6, 7, 8, 9, 10, 11, 12];
+  return allowed.length ? allowed : [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 }
 
 export function options(ctx: Ctx, student: StudentRow) {
@@ -70,7 +70,7 @@ export function options(ctx: Ctx, student: StudentRow) {
       g.strands.set(r.strand, s);
     }
     return { grade, groups: [...groups.values()].map((g) => ({ course: g.course, strands: [...g.strands.values()] })) };
-  });
+  }).filter((g) => g.groups.length > 0); // a grade with no curriculum loaded yet (Grade 3) is not offered
   return { defaultGrade: student.grade, grades };
 }
 

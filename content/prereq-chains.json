@@ -1,7 +1,7 @@
 {
   "_note": "Ordered chains from the ontario-math-curriculum skill 'Progression logic'. Consecutive codes become prerequisite edges (earlier -> later). Senior-course links are recommendations, not blocks.",
   "chains": {
-    "place-value": ["G5.B1.1", "G5.B1.2", "G6.B1.1"],
+    "place-value": ["G4.B1.1", "G4.B1.2", "G5.B1.1", "G5.B1.2", "G6.B1.1"],
     "rounding": ["G5.B1.6", "G6.B1.5"],
     "multiplication": ["G5.B2.2", "G5.B2.6", "G5.B2.7"],
     "unit-fractions": ["G5.B2.8", "G6.B2.9", "G6.B2.10"],
@@ -23,7 +23,22 @@
     "central-tendency": ["G5.D1.5", "G6.D1.5", "G7.D1.5", "MTH1W.D1.2"],
     "probability": ["G5.D2.1", "G6.D2.1", "G6.D2.2", "G7.D2.1", "G8.D2.1", "G8.D2.2"],
     "data-graphs": ["G5.D1.3", "G6.D1.3", "G7.D1.3", "G8.D1.3", "MTH1W.D1.3"],
-    "finance": ["G5.F1.2", "G6.F1.4", "G7.F1.5", "G8.F1.5", "MTH1W.F1.3"]
+    "finance": ["G5.F1.2", "G6.F1.4", "G7.F1.5", "G8.F1.5", "MTH1W.F1.3"],
+    "g4-rounding": ["G4.B1.3", "G4.B1.8"],
+    "g4-round-decimals": ["G4.B1.7", "G4.B1.8", "G5.B1.6"],
+    "g4-fractions": ["G4.B1.4", "G4.B1.5", "G5.B1.3"],
+    "g4-fraction-counting": ["G4.B1.4", "G4.B1.6", "G5.B1.3"],
+    "g4-decimals": ["G4.B1.7", "G5.B1.5"],
+    "g4-equivalences": ["G4.B1.4", "G4.B1.9", "G5.B1.7"],
+    "g4-decimal-equivalences": ["G4.B1.7", "G4.B1.9"],
+    "g4-mental-math": ["G4.B1.1", "G4.B2.3", "G4.B2.4", "G5.B2.4"],
+    "g4-tenths-add": ["G4.B1.7", "G4.B2.4"],
+    "g4-facts": ["G4.B2.2", "G4.B2.5", "G5.B2.6"],
+    "g4-facts-properties": ["G4.B2.2", "G4.B2.1"],
+    "g4-multiply-divide": ["G4.B2.5", "G4.B2.6", "G5.B2.7"],
+    "g4-unit-fractions": ["G4.B1.6", "G4.B2.7", "G5.B2.5"],
+    "g4-unit-fractions-notation": ["G4.B1.4", "G4.B2.7", "G5.B2.8"],
+    "g4-rates": ["G4.B2.2", "G4.B2.8", "G5.B2.9"]
   },
   "course_prerequisites": {
     "_note": "Recommended, never blocking. 'any' means at least one of the listed courses (or Grade 9 for MEL3E).",

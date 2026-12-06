@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.41.0] - 2026-12-06
+### Added
+- Grade 4 (Ontario) Number strand: 23 micro-skills (place value to 10 000, comparing and rounding, fractions and tenths, addition and subtraction, multiplication and division, mental math, facts), each with three tiers, hints and feedback in English and Canadian French, and 9 lessons. Strands C to F are loaded as expectations and show as not yet available.
+- Pictures for questions: base-ten blocks and equal groups.
+- Grades 3 and 4 can be chosen when adding or editing a student (Grade 3 stays hidden from students until its content exists).
+- Reading help, set by a caregiver for each student (on by default for Grades 3 and 4): read-aloud on, a "Read to me" button, larger text and bigger tap targets. Students cannot change it.
+- "What is new" cards for Grade 4 and reading help (caregiver guide version 6).
+
+### Changed
+- Database migration 20 widens the student grade limit to 3 to 12.
+- The overview video "What is new" card is replaced.
+
+### Notes
+- Expectation wording for Grade 4 is paraphrased from the curriculum report in `content/source/ontario/grade4.md`; spot-check it against dcp.edu.gov.on.ca.
+
 ## [3.40.0] - 2026-12-04
 ### Added
 - A home page for signed-out visitors: what MathQuest is, the caregiver sign-in (emailed link) and the student sign-in side by side with the one-minute overview video. On a phone the ways in come first and the video follows. Signed-in people go straight to their own page as before, and other sign-in pages (such as a printed sheet's code) look as they did.
