@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade4Algebra": "L'algèbre de 4e année est là : suites et tableaux de valeurs, nombre manquant, résolution d'équations jusqu'à 50 et vérification de la réponse, et inéquations. Ajoutez un élève de 4e année pour l'essayer.",
-  "news.caregiver.grade4Algebra.title": "L'algèbre de 4e année est là",
-  "news.caregiver.grade4Algebra.body": "La 4e année a maintenant son volet Algèbre : suites répétitives et croissantes, tableaux de valeurs, suites qui augmentent par dixièmes, symbole pour un nombre inconnu, résolution et vérification d'équations avec des nombres entiers jusqu'à 50, et inéquations jusqu'à 20. La programmation n'est pas encore incluse. Les données, le sens de l'espace et la littératie financière de 4e année suivront, une version à la fois."
+  "help.new.caregiver.grade4Data": "Les données de 4e année sont là : tableaux de fréquences, diagrammes à tiges et feuilles, choix d'un diagramme, lecture de diagrammes à bandes multiples, moyenne, médiane et mode, et mots pour dire à quel point quelque chose est probable. Ajoutez un élève de 4e année pour l'essayer.",
+  "news.caregiver.grade4Data.title": "Les données de 4e année sont là",
+  "news.caregiver.grade4Data.body": "La 4e année a maintenant son volet Traitement des données : distinguer les données qualitatives des quantitatives, lire des tableaux de fréquences et des diagrammes à tiges et feuilles, choisir le meilleur diagramme, lire des diagrammes à bandes multiples, trouver la moyenne, la médiane et le mode, et décrire la probabilité. La création d'une infographie et la mise à l'essai de prédictions ne sont pas encore incluses. Le sens de l'espace et la littératie financière de 4e année suivront."
 }

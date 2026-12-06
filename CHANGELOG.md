@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.43.0] - 2026-12-06
+### Added
+- Grade 4 (Ontario) Data strand: 7 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: qualitative and quantitative data, frequency tables, stem-and-leaf plots, choosing a graph (including multiple-bar), the mode, median and mean, reading a multiple-bar graph, and likelihood words. The Data quick check (placement) for Grade 4.
+- A "What is new" card for Grade 4 Data (caregiver guide version 8); it replaces the Grade 4 Algebra card.
+
+### Notes
+- Not built yet: making an infographic (G4 D1.4) and testing predictions about mean, median and mode (D2.2). Graphs are described in words and numbers, like Grade 5 Data.
+
 ## [3.42.0] - 2026-12-06
 ### Added
 - Grade 4 (Ontario) Algebra strand: 8 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: repeating and growing patterns, tables of values, finding a missing number, patterns that grow by decimal tenths, a symbol for an unknown number, solving equations with whole numbers up to 50, checking a solution, and inequalities up to 20. The Algebra quick check (placement) for Grade 4.

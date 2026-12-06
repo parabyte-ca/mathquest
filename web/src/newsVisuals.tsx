@@ -89,6 +89,19 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 4 Data: a small multiple-bar graph. */
+function GradeFourData(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade4data" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="100" height="24" rx="12" fill="#1565c0" />
+      <text x="68" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 4 Data</text>
+      <line x1="30" y1="126" x2="300" y2="126" stroke="#14263f" stroke-width="2" />
+      {[[30, 50], [58, 70], [100, 80], [128, 40], [170, 60], [198, 90], [240, 30], [268, 55]].map(([x, h], i) => <rect key={i} x={x} y={126 - h!} width="22" height={h} fill={i % 2 ? '#f57c00' : '#1565c0'} />)}
+    </svg>
+  );
+}
+
 /** Grade 4 Algebra: a growing pattern of dots and a balance-style equation. */
 function GradeFourAlgebra(): JSX.Element {
   return (
@@ -120,7 +133,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {

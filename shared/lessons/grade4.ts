@@ -250,4 +250,49 @@ export const GRADE4_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G4.C2.2.a', tier: 1, seed: 6 },
   },
+  {
+    id: 'L.g4.data',
+    skills: ['MS.G4.D1.1.a', 'MS.G4.D1.2.a', 'MS.G4.D1.2.b', 'MS.G4.D1.3.a', 'MS.G4.D1.6.a'],
+    title: T('Collecting and reading data', 'Recueillir et lire des données'),
+    intro: T('Data tells a story. Tables and graphs help us read it.', 'Les données racontent une histoire. Les tableaux et les diagrammes nous aident à la lire.'),
+    definitions: [
+      { term: T('Qualitative and quantitative', 'Qualitatif et quantitatif'), text: T('Qualitative data is kinds or words, like favourite colours. Quantitative data is numbers, like heights.', 'Les données qualitatives sont des sortes ou des mots, comme les couleurs préférées. Les données quantitatives sont des nombres, comme les tailles.') },
+      { term: T('Frequency table', 'Tableau de fréquences'), text: T('A table that shows how many times each choice happened.', 'Un tableau qui montre combien de fois chaque choix est arrivé.') },
+      { term: T('Stem-and-leaf plot', 'Diagramme à tiges et feuilles'), text: T('The stem is the tens and the leaf is the ones. 2 | 4 means 24.', 'La tige est les dizaines et la feuille est les unités. 2 | 4 veut dire 24.') },
+      { term: T('Multiple-bar graph', 'Diagramme à bandes multiples'), text: T('A bar graph with two or more bars for each choice, to compare sets side by side.', 'Un diagramme à bandes avec deux bandes ou plus pour chaque choix, pour comparer des ensembles côte à côte.') },
+    ],
+    examples: [
+      { title: T('Example 1: a frequency table', 'Exemple 1 : un tableau de fréquences'), steps: [
+        { text: T('Cats 6, dogs 9, fish 3. How many students in all?', 'Chats 6, chiens 9, poissons 3. Combien d\'élèves en tout ?') },
+        { text: T('6 + 9 + 3 = 18 students.', '6 + 9 + 3 = 18 élèves.') },
+      ] },
+      { title: T('Example 2: a stem-and-leaf plot', 'Exemple 2 : un diagramme à tiges et feuilles'), steps: [
+        { text: T('1 | 2 5; 2 | 0 3 3 means 12, 15, 20, 23, 23.', '1 | 2 5; 2 | 0 3 3 veut dire 12, 15, 20, 23, 23.') },
+        { text: T('There are 5 leaves, so 5 values. The greatest is 23.', 'Il y a 5 feuilles, donc 5 valeurs. La plus grande est 23.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.D1.2.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g4.centre-chance',
+    skills: ['MS.G4.D1.5.a', 'MS.G4.D2.1.a'],
+    title: T('Mean, median, mode and chance', 'Moyenne, médiane, mode et chance'),
+    intro: T('The mean, median and mode each tell us about the middle of a data set. Chance words tell us how likely something is.', 'La moyenne, la médiane et le mode nous renseignent sur le milieu d\'un ensemble de données. Les mots de chance disent à quel point quelque chose est probable.'),
+    definitions: [
+      { term: T('Mode', 'Mode'), text: T('The number that shows up most often.', 'Le nombre qui revient le plus souvent.') },
+      { term: T('Median', 'Médiane'), text: T('Put the numbers in order. The median is the one in the middle.', 'Mets les nombres en ordre. La médiane est celui du milieu.') },
+      { term: T('Mean', 'Moyenne'), text: T('Add the numbers and share the total equally: divide by how many there are.', 'Additionne les nombres et partage le total également : divise par combien il y en a.') },
+      { term: T('Likelihood', 'Probabilité'), text: T('Impossible, unlikely, equally likely, likely, certain. On a probability line they go from left to right.', 'Impossible, peu probable, également probable, probable, certain. Sur une ligne de probabilité, ils vont de gauche à droite.') },
+    ],
+    examples: [
+      { title: T('Example 1: median and mean', 'Exemple 1 : médiane et moyenne'), steps: [
+        { text: T('Data: 4, 9, 6, 7, 9. In order: 4, 6, 7, 9, 9. The median is 7 and the mode is 9.', 'Données : 4, 9, 6, 7, 9. En ordre : 4, 6, 7, 9, 9. La médiane est 7 et le mode est 9.') },
+        { text: T('The mean: 4 + 6 + 7 + 9 + 9 = 35, and 35 ÷ 5 = 7.', 'La moyenne : 4 + 6 + 7 + 9 + 9 = 35, et 35 ÷ 5 = 7.') },
+      ] },
+      { title: T('Example 2: chance', 'Exemple 2 : la chance'), steps: [
+        { text: T('A bag has 2 red and 6 blue marbles. Taking red is unlikely: there are fewer red than blue.', 'Un sac contient 2 billes rouges et 6 bleues. Prendre une rouge est peu probable : il y a moins de rouges que de bleues.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G4.D1.5.a', tier: 1, seed: 2 },
+  },
 ];

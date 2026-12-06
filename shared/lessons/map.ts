@@ -13,6 +13,8 @@ export const LESSON_BUCKET_OF: Record<string, LessonBucket> = {
   'L.g4.unit-fractions-rates': 'g34',
   'L.g4.patterns': 'g34',
   'L.g4.equations': 'g34',
+  'L.g4.data': 'g34',
+  'L.g4.centre-chance': 'g34',
   'L.number.place-value': 'g56',
   'L.number.rounding': 'g56',
   'L.number.add-subtract': 'g56',

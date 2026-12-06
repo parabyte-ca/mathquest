@@ -33,7 +33,7 @@ for (const vp of ['phone', 'tablet', 'desktop']) {
   for (const [email, role, seen] of [[`admin-${vp}@e2e.test`, 'admin', true], [`parent-${vp}@e2e.test`, 'caregiver', true], [`tour-${vp}@e2e.test`, 'caregiver', false], [`offline-${vp}@e2e.test`, 'caregiver', true], [`inviter-${vp}@e2e.test`, 'caregiver', true], [`guest-${vp}@e2e.test`, 'caregiver', false], [`interactive-${vp}@e2e.test`, 'caregiver', true], [`help-${vp}@e2e.test`, 'caregiver', true], [`grade4-${vp}@e2e.test`, 'caregiver', true]] as const) {
     const id = newId();
     db.prepare("INSERT INTO users (id, email, role, status, created_at) VALUES (?,?,?,'active',?)").run(id, email, role, nowIso());
-    if (seen) for (const tour of ['caregiver', 'whatsnew-7']) db.prepare("INSERT INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('user', ?, ?, ?)").run(id, tour, Date.now());
+    if (seen) for (const tour of ['caregiver', 'whatsnew-8']) db.prepare("INSERT INTO tour_seen (subject_kind, subject_id, tour, seen_at) VALUES ('user', ?, ?, ?)").run(id, tour, Date.now());
   }
 }
 db.close();
