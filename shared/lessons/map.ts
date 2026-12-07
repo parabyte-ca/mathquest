@@ -8,6 +8,8 @@ export const LESSON_BUCKET_OF: Record<string, LessonBucket> = {
   'L.g3.mental': 'g34',
   'L.g3.add-subtract': 'g34',
   'L.g3.shares-fractions': 'g34',
+  'L.g3.patterns': 'g34',
+  'L.g3.equations': 'g34',
   'L.g4.place-value': 'g34',
   'L.g4.compare-round': 'g34',
   'L.g4.fractions': 'g34',

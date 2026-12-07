@@ -147,4 +147,54 @@ export const GRADE3_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G3.B1.6.a', tier: 1, seed: 3 },
   },
+  {
+    id: 'L.g3.patterns',
+    skills: ['MS.G3.C1.1.a', 'MS.G3.C1.1.b', 'MS.G3.C1.2.a', 'MS.G3.C1.3.a', 'MS.G3.C1.3.b', 'MS.G3.C1.4.a'],
+    title: T('Patterns and rules', 'Les suites et les règles'),
+    intro: T('A pattern follows a rule. Find what repeats, or what changes each time, and you can keep it going.', 'Une suite suit une règle. Trouve ce qui se répète, ou ce qui change chaque fois, et tu peux la continuer.'),
+    definitions: [
+      { term: T('Repeating pattern', 'Suite répétitive'), text: T('A part that repeats again and again, like red, blue, red, blue, red, blue.', 'Une partie qui se répète encore et encore, comme rouge, bleu, rouge, bleu, rouge, bleu.') },
+      { term: T('Pattern rule', 'Règle de la suite'), text: T('What happens from one number to the next, like "add 5" or "subtract 10".', 'Ce qui se passe d\'un nombre au suivant, comme « ajoute 5 » ou « soustrais 10 ».') },
+    ],
+    examples: [
+      { title: T('Example 1: a far term', 'Exemple 1 : un terme éloigné'), steps: [
+        { text: T('The pattern is red, blue, green, red, blue, green. What colour is the 8th term?', 'La suite est rouge, bleu, vert, rouge, bleu, vert. De quelle couleur est le 8e terme ?') },
+        { text: T('The part that repeats has 3 colours. Terms 7, 8, 9 are red, blue, green, so the 8th is blue.', 'La partie qui se répète a 3 couleurs. Les termes 7, 8, 9 sont rouge, bleu, vert, donc le 8e est bleu.') },
+      ] },
+      { title: T('Example 2: find the rule', 'Exemple 2 : trouver la règle'), steps: [
+        { text: T('Look at 15, 20, 25, 30. Each number is 5 more than the one before.', 'Regarde 15, 20, 25, 30. Chaque nombre a 5 de plus que le précédent.') },
+        { text: T('The rule is "add 5". The next number is 30 + 5 = 35.', 'La règle est « ajoute 5 ». Le nombre suivant est 30 + 5 = 35.') },
+      ] },
+      { title: T('Example 3: colours to numbers', 'Exemple 3 : des couleurs aux nombres'), steps: [
+        { text: T('Write red as 1 and blue as 2. The pattern red, blue, red, blue becomes 1, 2, 1, 2.', 'Écris rouge comme 1 et bleu comme 2. La suite rouge, bleu, rouge, bleu devient 1, 2, 1, 2.') },
+        { text: T('Odd terms are 1 and even terms are 2, so the 7th term is 1.', 'Les termes impairs sont 1 et les termes pairs sont 2, donc le 7e terme est 1.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.C1.3.b', tier: 1, seed: 4 },
+  },
+  {
+    id: 'L.g3.equations',
+    skills: ['MS.G3.C2.1.a', 'MS.G3.C2.2.a', 'MS.G3.C2.3.a'],
+    title: T('Letters, equal and balanced', 'Des lettres, de l\'égalité et de l\'équilibre'),
+    intro: T('A letter can stand for a number. Both sides of an equal sign must have the same value.', 'Une lettre peut représenter un nombre. Les deux côtés d\'un signe égal doivent avoir la même valeur.'),
+    definitions: [
+      { term: T('Variable', 'Variable'), text: T('A letter that stands for a number, like n in n + 3 = 10.', 'Une lettre qui représente un nombre, comme n dans n + 3 = 10.') },
+      { term: T('Equal expressions', 'Expressions égales'), text: T('Different expressions can have the same value. 3 + 4 and 5 + 2 are both 7.', 'Des expressions différentes peuvent avoir la même valeur. 3 + 4 et 5 + 2 font toutes les deux 7.') },
+    ],
+    examples: [
+      { title: T('Example 1: find the letter', 'Exemple 1 : trouver la lettre'), steps: [
+        { text: T('n + 8 = 20. What number is n?', 'n + 8 = 20. Quel nombre est n ?') },
+        { text: T('Use the opposite operation: 20 − 8 = 12, so n is 12.', 'Utilise l\'opération inverse : 20 − 8 = 12, donc n vaut 12.') },
+      ] },
+      { title: T('Example 2: equal expressions', 'Exemple 2 : expressions égales'), steps: [
+        { text: T('Is 3 × 4 equal to 2 × 6?', 'Est-ce que 3 × 4 est égal à 2 × 6 ?') },
+        { text: T('3 × 4 = 12 and 2 × 6 = 12, so yes, they are equal.', '3 × 4 = 12 et 2 × 6 = 12, donc oui, elles sont égales.') },
+      ] },
+      { title: T('Example 3: keep it balanced', 'Exemple 3 : garder l\'équilibre'), steps: [
+        { text: T('150 + □ = 100 + 200. Find the total of the right side: 100 + 200 = 300.', '150 + □ = 100 + 200. Trouve le total du côté droit : 100 + 200 = 300.') },
+        { text: T('The left side must make 300 too: 300 − 150 = 150.', 'Le côté gauche doit aussi faire 300 : 300 − 150 = 150.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.C2.1.a', tier: 1, seed: 3 },
+  },
 ];

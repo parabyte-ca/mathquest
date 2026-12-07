@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade3Number": "Les nombres de 3e année sont là : valeur de position jusqu'à 1 000, comparer et arrondir, multiplier et diviser par 2, 5 et 10, additionner et soustraire jusqu'à 1 000, partages équitables et fractions. Ajoutez un élève de 3e année pour l'essayer.",
-  "news.caregiver.grade3Number.title": "Les nombres de 3e année sont là",
-  "news.caregiver.grade3Number.body": "La 3e année a maintenant son volet Nombres : valeur de position jusqu'à 1 000, comparer et arrondir, compter par bonds de 50, 100 et 200, multiplier et diviser par 2, 5 et 10 avec des tableaux, additionner de tête et estimer, additionner et soustraire jusqu'à 1 000 en regroupant, partages équitables et fractions. L'algèbre, les données, le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
+  "help.new.caregiver.grade3Algebra": "L'algèbre de 3e année est là : suites répétitives, règles numériques, lettres pour des nombres, expressions égales et équilibre des deux côtés. Ajoutez un élève de 3e année pour l'essayer.",
+  "news.caregiver.grade3Algebra.title": "L'algèbre de 3e année est là",
+  "news.caregiver.grade3Algebra.body": "La 3e année a maintenant son volet Algèbre : trouver la partie qui se répète, prolonger des suites, règles qui ajoutent ou soustraient, transformer des couleurs en nombres, lettres qui représentent des nombres, expressions égales et équilibre des deux côtés d'une équation. La programmation n'est pas encore offerte. Les données, le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
 }
