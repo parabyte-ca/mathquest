@@ -1,6 +1,8 @@
 {
   "_note": "Ordered chains from the ontario-math-curriculum skill 'Progression logic'. Consecutive codes become prerequisite edges (earlier -> later). Senior-course links are recommendations, not blocks.",
   "chains": {
+    "g3-patterns": ["G3.C1.3", "G3.C1.4", "G4.C1.3"],
+    "g3-equations": ["G3.C2.1", "G3.C2.2", "G4.C2.1"],
     "g3-place-value": ["G3.B1.1", "G3.B1.2", "G3.B1.5", "G4.B1.1"],
     "g3-rounding": ["G3.B1.3", "G4.B1.3"],
     "g3-multiplication": ["G3.B2.6", "G3.B2.2", "G4.B2.2"],

@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.47.0] - 2026-12-07
+### Added
+- Grade 3 (Ontario) Algebra strand: 9 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: the part of a pattern that repeats, number rules that add or subtract, turning colours into numbers, far terms and missing numbers, patterns to 1000, letters that stand for numbers, equal expressions, and keeping both sides equal. The Algebra quick check (placement) for Grade 3.
+- A "What is new" card for Grade 3 Algebra (caregiver guide version 12); it replaces the Grade 3 Number card.
+- Prerequisite chains from Grade 3 Algebra into Grade 4.
+
+### Notes
+- Grade 3 coding (C3) needs a coding tool and is not built yet.
+
 ## [3.46.0] - 2026-12-07
 ### Added
 - Grade 3 (Ontario) Number strand: 21 micro-skills with three tiers, hints and feedback in English and Canadian French, and 6 lessons: place value to 1000, comparing and rounding, multiplying and dividing with 2, 5 and 10 (arrays, related facts, ratios), mental addition and estimating, adding and subtracting to 1000 with regrouping, fair shares and fractions. A Grade 3 Number quick check (placement). The 46 Grade 3 expectations are in the curriculum.

@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.6",
+ "version": "2026.12.7",
  "microskills": [
   {
    "id": "MS.G3.B1.1.a",
@@ -187,6 +187,81 @@
    "tiers": 3,
    "prereqs": [
     "MS.G3.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.C1.1.a",
+   "expectation": "G3.C1.1",
+   "name": "Find the part of a pattern that repeats",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.C1.1.b",
+   "expectation": "G3.C1.1",
+   "name": "Describe the rule of a number pattern that adds or subtracts",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.C1.2.a",
+   "expectation": "G3.C1.2",
+   "name": "Turn a pattern of colours into numbers",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C1.3.a"
+   ]
+  },
+  {
+   "id": "MS.G3.C1.3.a",
+   "expectation": "G3.C1.3",
+   "name": "Extend a repeating pattern to a far term",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.C1.3.b",
+   "expectation": "G3.C1.3",
+   "name": "Find a missing number in a pattern",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G3.C1.4.a",
+   "expectation": "G3.C1.4",
+   "name": "Follow a pattern rule with numbers to 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C1.3.b"
+   ]
+  },
+  {
+   "id": "MS.G3.C2.1.a",
+   "expectation": "G3.C2.1",
+   "name": "Find the number a letter stands for",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.C2.2.a",
+   "expectation": "G3.C2.2",
+   "name": "Find an equal expression",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C2.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.C2.3.a",
+   "expectation": "G3.C2.3",
+   "name": "Keep both sides equal with numbers to 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.C2.1.a"
    ]
   },
   {

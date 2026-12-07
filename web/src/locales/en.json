@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade3Number": "Grade 3 Number is here: place value to 1000, comparing and rounding, multiplying and dividing with 2, 5 and 10, adding and subtracting to 1000, fair shares and fractions. Add a Grade 3 student to try it.",
-  "news.caregiver.grade3Number.title": "Grade 3 Number is here",
-  "news.caregiver.grade3Number.body": "Grade 3 now has its Number strand: place value to 1000, comparing and rounding, counting by 50s, 100s and 200s, multiplying and dividing with 2, 5 and 10 using arrays, mental addition and estimating, adding and subtracting to 1000 with regrouping, fair shares and fractions. Algebra, Data, Spatial Sense and Financial Literacy for Grade 3 follow, one strand at a time."
+  "help.new.caregiver.grade3Algebra": "Grade 3 Algebra is here: repeating patterns, number rules, letters for numbers, equal expressions and keeping both sides equal. Add a Grade 3 student to try it.",
+  "news.caregiver.grade3Algebra.title": "Grade 3 Algebra is here",
+  "news.caregiver.grade3Algebra.body": "Grade 3 now has its Algebra strand: finding the part of a pattern that repeats, extending patterns, rules that add or subtract, turning colours into numbers, letters that stand for numbers, equal expressions and keeping both sides of an equation equal. Coding is not built yet. Data, Spatial Sense and Financial Literacy for Grade 3 follow, one strand at a time."
 }

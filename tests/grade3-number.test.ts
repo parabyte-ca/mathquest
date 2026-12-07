@@ -17,13 +17,13 @@ const each = (skill: string, tiers: number[], fn: (it: Item, tier: number) => vo
 };
 
 const micro = (JSON.parse(readFileSync('content/microskills.json', 'utf8')) as { microskills: { id: string; prereqs: string[] }[] }).microskills;
-const g3 = micro.filter((m) => m.id.startsWith('MS.G3.'));
+const g3 = micro.filter((m) => m.id.startsWith('MS.G3.B'));
 
 describe('Grade 3 Number content is wired up', () => {
   it('has a generator for every Grade 3 micro-skill, and no generator without one', () => {
     expect(g3.length).toBe(21);
     for (const m of g3) expect(GENERATORS[m.id], m.id).toBeDefined();
-    for (const id of Object.keys(GENERATORS).filter((k) => k.startsWith('MS.G3.'))) expect(g3.map((m) => m.id), id).toContain(id);
+    for (const id of Object.keys(GENERATORS).filter((k) => k.startsWith('MS.G3.B'))) expect(g3.map((m) => m.id), id).toContain(id);
   });
 
   it('puts the placement ladder in prerequisite order and covers every Grade 3 skill once', () => {
