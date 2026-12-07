@@ -45,7 +45,7 @@ describe('Grades 3 and 4: student accounts and young-learner supports', () => {
     const opts = (await s.agent.get('/api/learn/options')).body;
     const g4 = opts.grades.find((g: { grade: number }) => g.grade === 4);
     expect(opts.defaultGrade).toBe(4);
-    expect(opts.grades.some((g: { grade: number }) => g.grade === 3)).toBe(false); // Grade 3 content comes later
+    expect(opts.grades.some((g: { grade: number }) => g.grade === 3)).toBe(true);
     const strands = Object.fromEntries(g4.groups[0].strands.map((x: { strand: string; available: boolean }) => [x.strand, x.available]));
     expect(strands.B).toBe(true);
     const res = await s.agent.post('/api/learn/session').set('x-csrf-token', s.csrf).send({ grade: 4, strands: ['B'] }).expect(200);

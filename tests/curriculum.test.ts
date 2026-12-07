@@ -15,9 +15,9 @@ describe('curriculum seed data', () => {
     expect(cur.expectations).toEqual(buildCurriculum().expectations);
   });
 
-  it('covers Grades 4-12 and all 12 senior courses plus MTH1W', () => {
+  it('covers Grades 3-12 and all 12 senior courses plus MTH1W', () => {
     const grades = new Set(cur.expectations.map((e) => e.grade));
-    expect([...grades].sort((a, b) => a - b)).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect([...grades].sort((a, b) => a - b)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
     const courses = new Set(cur.expectations.map((e) => e.course));
     for (const c of [...COURSES, 'MTH1W']) expect(courses.has(c)).toBe(true);
   });

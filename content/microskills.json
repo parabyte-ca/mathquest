@@ -1,7 +1,194 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.5",
+ "version": "2026.12.6",
  "microskills": [
+  {
+   "id": "MS.G3.B1.1.a",
+   "expectation": "G3.B1.1",
+   "name": "Read base-ten blocks to 1000",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.B1.1.b",
+   "expectation": "G3.B1.1",
+   "name": "Write a number from its parts, holding empty places with 0",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.2.a",
+   "expectation": "G3.B1.2",
+   "name": "Compare and order numbers to 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.3.a",
+   "expectation": "G3.B1.3",
+   "name": "Round to the nearest ten or hundred",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.4.a",
+   "expectation": "G3.B1.4",
+   "name": "Count by 50s, 100s and 200s",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.5.a",
+   "expectation": "G3.B1.5",
+   "name": "Find the value of a digit by its place",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.6.a",
+   "expectation": "G3.B1.6",
+   "name": "Share up to 20 items fairly among sharers",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.2.b"
+   ]
+  },
+  {
+   "id": "MS.G3.B1.7.a",
+   "expectation": "G3.B1.7",
+   "name": "Find equivalent fractions from fair shares",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.6.a",
+    "MS.G3.B2.8.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.1.a",
+   "expectation": "G3.B2.1",
+   "name": "Use multiplication and division as opposites",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.2.a",
+   "expectation": "G3.B2.2",
+   "name": "Recall multiplication facts of 2, 5 and 10",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.2.b",
+   "expectation": "G3.B2.2",
+   "name": "Recall related division facts of 2, 5 and 10",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.3.a",
+   "expectation": "G3.B2.3",
+   "name": "Add and subtract in your head within 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.5.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.3.b",
+   "expectation": "G3.B2.3",
+   "name": "Estimate sums and differences by rounding",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.3.a",
+    "MS.G3.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.4.a",
+   "expectation": "G3.B2.4",
+   "name": "Regroup ones and tens in addition and subtraction",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.5.a",
+   "expectation": "G3.B2.5",
+   "name": "Add whole numbers with totals to 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.4.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.5.b",
+   "expectation": "G3.B2.5",
+   "name": "Subtract whole numbers within 1000",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.4.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.6.a",
+   "expectation": "G3.B2.6",
+   "name": "Multiply with arrays up to 10 × 10",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.B2.6.b",
+   "expectation": "G3.B2.6",
+   "name": "Divide with equal groups up to 100 ÷ 10",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.7.a",
+   "expectation": "G3.B2.7",
+   "name": "Find one half, one third or one fourth of a group",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.b"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.8.a",
+   "expectation": "G3.B2.8",
+   "name": "Write a fraction as repeated unit fractions",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B1.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.B2.9.a",
+   "expectation": "G3.B2.9",
+   "name": "Scale up with the ratios 1 to 2, 1 to 5 and 1 to 10",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.2.a"
+   ]
+  },
   {
    "id": "MS.G5.B1.3.a",
    "expectation": "G5.B1.3",

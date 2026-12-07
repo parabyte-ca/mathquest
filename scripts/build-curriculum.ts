@@ -28,7 +28,7 @@ const clean = (s: string) => s.replace(/\s+/g, ' ').replace(/[ ;.]+$/, '').trim(
 
 export function parseFile(file: string, text: string): Expectation[] {
   const out: Expectation[] = [];
-  const elem = /^grade([4-8])\.md$/.exec(file);
+  const elem = /^grade([3-8])\.md$/.exec(file);
   const isG9 = file === 'grade9-mth1w.md';
   let course: string | null = isG9 ? 'MTH1W' : null;
   let grade = elem ? Number(elem[1]) : isG9 ? 9 : 0;

@@ -2,7 +2,7 @@
  *  so people who finished an earlier tour are offered the new material once (see docs/skill-updates, release checklist). */
 export type GuideKind = 'caregiver' | 'student';
 /** Caregivers and students have their own version, so news for one kind is not offered to the other. */
-export const GUIDE_VERSION: Record<GuideKind, number> = { caregiver: 10, student: 2 };
+export const GUIDE_VERSION: Record<GuideKind, number> = { caregiver: 11, student: 2 };
 export const whatsNewTour = (kind: GuideKind, v: number = GUIDE_VERSION[kind]): string => `whatsnew-${v}`;
 export const isWhatsNewTour = (s: string): boolean => /^whatsnew-\d{1,3}$/.test(s);
 
@@ -14,7 +14,7 @@ export const HELP_TOPICS: Record<GuideKind, readonly string[]> = {
 
 /** What is new in the current version of each kind's guide: help.new.<kind>.<id> and news.<kind>.<id>.title|body in the locale files. */
 export const WHATS_NEW: Record<GuideKind, readonly string[]> = {
-  caregiver: ['grade4Money'],
+  caregiver: ['grade3Number'],
   student: ['sheet', 'eraser'],
 };
 
