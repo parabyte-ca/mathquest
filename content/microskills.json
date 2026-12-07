@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.7",
+ "version": "2026.12.8",
  "microskills": [
   {
    "id": "MS.G3.B1.1.a",
@@ -262,6 +262,96 @@
    "tiers": 3,
    "prereqs": [
     "MS.G3.C2.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.1.a",
+   "expectation": "G3.D1.1",
+   "name": "Sort data with a Venn diagram",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.D2.1.a",
+   "expectation": "G3.D2.1",
+   "name": "Describe how likely an event is with the five words",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.D1.2.a",
+   "expectation": "G3.D1.2",
+   "name": "Collect data and organize it in a frequency table",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.1.b",
+   "expectation": "G3.D1.1",
+   "name": "Count the combinations in a tree diagram",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.3.a",
+   "expectation": "G3.D1.3",
+   "name": "Read a pictograph with many-to-one correspondence",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.2.a",
+    "MS.G3.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.3.b",
+   "expectation": "G3.D1.3",
+   "name": "Read a bar graph with a scale",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.3.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.4.a",
+   "expectation": "G3.D1.4",
+   "name": "Find the mode or modes",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.4.b",
+   "expectation": "G3.D1.4",
+   "name": "Find the mean by sharing equally",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.4.a",
+    "MS.G3.B1.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.D1.5.a",
+   "expectation": "G3.D1.5",
+   "name": "Read a graph and make a decision",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.3.b",
+    "MS.G3.B2.5.b"
+   ]
+  },
+  {
+   "id": "MS.G3.D2.2.a",
+   "expectation": "G3.D2.2",
+   "name": "Predict whether the mean and mode will match",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.D1.4.b",
+    "MS.G3.D2.1.a"
    ]
   },
   {

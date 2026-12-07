@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.48.0] - 2026-12-07
+### Added
+- Grade 3 (Ontario) Data strand: 10 micro-skills with three tiers, hints and feedback in English and Canadian French, and 1 lesson: sorting with Venn diagrams, counting the combinations in a tree diagram, frequency tables from votes, pictographs and bar graphs with a scale, the mode and the mean (sharing equally), reading graphs to decide, the five likelihood words, and predicting whether the mean and mode match. The Data quick check (placement) and the Data ladders for Grades 5 to 9 now start at Grade 3.
+- A "What is new" card for Grade 3 Data (caregiver guide version 13); it replaces the Grade 3 Algebra card.
+- Prerequisite chains from Grade 3 Data into Grade 4.
+
+### Notes
+- Grade 3 graphs are described in words and numbers; drawn pictographs and bar graphs come later.
+
 ## [3.47.0] - 2026-12-07
 ### Added
 - Grade 3 (Ontario) Algebra strand: 9 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: the part of a pattern that repeats, number rules that add or subtract, turning colours into numbers, far terms and missing numbers, patterns to 1000, letters that stand for numbers, equal expressions, and keeping both sides equal. The Algebra quick check (placement) for Grade 3.

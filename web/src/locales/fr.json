@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade3Algebra": "L'algèbre de 3e année est là : suites répétitives, règles numériques, lettres pour des nombres, expressions égales et équilibre des deux côtés. Ajoutez un élève de 3e année pour l'essayer.",
-  "news.caregiver.grade3Algebra.title": "L'algèbre de 3e année est là",
-  "news.caregiver.grade3Algebra.body": "La 3e année a maintenant son volet Algèbre : trouver la partie qui se répète, prolonger des suites, règles qui ajoutent ou soustraient, transformer des couleurs en nombres, lettres qui représentent des nombres, expressions égales et équilibre des deux côtés d'une équation. La programmation n'est pas encore offerte. Les données, le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
+  "help.new.caregiver.grade3Data": "La gestion de données de 3e année est là : diagrammes de Venn et en arbre, tableaux de fréquences, pictogrammes et diagrammes à bandes avec une échelle, mode et moyenne, mots de probabilité. Ajoutez un élève de 3e année pour l'essayer.",
+  "news.caregiver.grade3Data.title": "La gestion de données de 3e année est là",
+  "news.caregiver.grade3Data.body": "La 3e année a maintenant son volet Gestion de données : trier avec des diagrammes de Venn, compter les combinaisons d'un diagramme en arbre, tableaux de fréquences, pictogrammes et diagrammes à bandes avec une échelle, le mode, la moyenne comme partage égal, lire des graphiques pour prendre des décisions, les cinq mots de probabilité et prédire si la moyenne et le mode sont égaux. Le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
 }
