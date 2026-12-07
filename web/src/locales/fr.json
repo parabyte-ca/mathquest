@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade4Money": "La littératie financière de 4e année est là : façons de payer, coût de plusieurs articles et monnaie, gagner, épargner, dépenser, donner et investir, lien entre dépenses et épargne, et façon de juger un prix. Ajoutez un élève de 4e année pour l'essayer.",
-  "news.caregiver.grade4Money.title": "La littératie financière de 4e année est là",
-  "news.caregiver.grade4Money.body": "La 4e année a maintenant son volet Littératie financière, qui complète le contenu de 4e année réalisable sans outils supplémentaires : façons de payer, coût de plusieurs articles et monnaie rendue sur un billet, gagner, épargner, dépenser, donner et investir, lien entre dépenses et épargne, et façon de juger si un prix est raisonnable. La 3e année suivra, un volet à la fois."
+  "help.new.caregiver.grade3Number": "Les nombres de 3e année sont là : valeur de position jusqu'à 1 000, comparer et arrondir, multiplier et diviser par 2, 5 et 10, additionner et soustraire jusqu'à 1 000, partages équitables et fractions. Ajoutez un élève de 3e année pour l'essayer.",
+  "news.caregiver.grade3Number.title": "Les nombres de 3e année sont là",
+  "news.caregiver.grade3Number.body": "La 3e année a maintenant son volet Nombres : valeur de position jusqu'à 1 000, comparer et arrondir, compter par bonds de 50, 100 et 200, multiplier et diviser par 2, 5 et 10 avec des tableaux, additionner de tête et estimer, additionner et soustraire jusqu'à 1 000 en regroupant, partages équitables et fractions. L'algèbre, les données, le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
 }

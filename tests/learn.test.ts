@@ -70,7 +70,7 @@ describe('options and sessions', () => {
     const g9 = res.body.grades.find((g: { grade: number }) => g.grade === 9);
     const s9 = Object.fromEntries(g9.groups[0].strands.map((x: { strand: string; available: boolean }) => [x.strand, x.available]));
     expect(['B', 'C', 'D', 'E', 'F'].every((k) => s9[k])).toBe(true); // every Grade 9 strand has content from 2.17.0
-    expect(res.body.grades.map((g: { grade: number }) => g.grade)).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    expect(res.body.grades.map((g: { grade: number }) => g.grade)).toEqual([3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
   });
 
   it('practices one expectation only when asked to focus on it', async () => {

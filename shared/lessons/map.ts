@@ -2,6 +2,12 @@
 import type { LessonBucket } from './index.js';
 
 export const LESSON_BUCKET_OF: Record<string, LessonBucket> = {
+  'L.g3.place-value': 'g34',
+  'L.g3.compare-round': 'g34',
+  'L.g3.facts': 'g34',
+  'L.g3.mental': 'g34',
+  'L.g3.add-subtract': 'g34',
+  'L.g3.shares-fractions': 'g34',
   'L.g4.place-value': 'g34',
   'L.g4.compare-round': 'g34',
   'L.g4.fractions': 'g34',

@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.46.0] - 2026-12-07
+### Added
+- Grade 3 (Ontario) Number strand: 21 micro-skills with three tiers, hints and feedback in English and Canadian French, and 6 lessons: place value to 1000, comparing and rounding, multiplying and dividing with 2, 5 and 10 (arrays, related facts, ratios), mental addition and estimating, adding and subtracting to 1000 with regrouping, fair shares and fractions. A Grade 3 Number quick check (placement). The 46 Grade 3 expectations are in the curriculum.
+- Prerequisite chains from Grade 3 Number into Grade 4.
+
+- A "What is new" card for Grade 3 Number (caregiver guide version 11); it replaces the Grade 4 Financial Literacy card.
+
+### Changed
+- Grade 3 now appears in the grade list, with Number available. Its other strands show as coming later, as Grade 4 did.
+
 ## [3.45.0] - 2026-12-06
 ### Added
 - Grade 4 (Ontario) Financial Literacy strand: 6 micro-skills with three tiers, hints and feedback in English and Canadian French, and 2 lessons: ways to pay, the cost of several items, change from a bill, earning, saving, spending, donating and investing, how spending and saving are linked, and judging a price. The Financial Literacy quick check (placement) for Grade 4.

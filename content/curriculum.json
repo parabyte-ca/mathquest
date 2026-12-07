@@ -1262,6 +1262,466 @@
    "text": "proportional relationships; consequences of proportional-reasoning errors; work and everyday problems"
   },
   {
+   "code": "G3.B1.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Read, represent, compose and decompose whole numbers to 1000"
+  },
+  {
+   "code": "G3.B1.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Compare and order whole numbers to 1000"
+  },
+  {
+   "code": "G3.B1.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Round whole numbers to the nearest ten or hundred"
+  },
+  {
+   "code": "G3.B1.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Count to 1000, including by 50s, 100s and 200s"
+  },
+  {
+   "code": "G3.B1.5",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Use place value to describe and represent multi-digit numbers, including with base ten materials"
+  },
+  {
+   "code": "G3.B1.6",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Use drawings to solve and compare fair-share problems sharing up to 20 items among 2, 3, 4, 5, 6, 8 and 10 sharers"
+  },
+  {
+   "code": "G3.B1.7",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B1 Number Sense",
+   "text": "Solve fair-share problems using equivalent fractions: halves/fourths/eighths, thirds/sixths, fifths/tenths"
+  },
+  {
+   "code": "G3.B2.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Use properties of operations and the relationship between multiplication and division to solve and check"
+  },
+  {
+   "code": "G3.B2.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Recall and demonstrate multiplication facts of 2, 5 and 10, and related division facts"
+  },
+  {
+   "code": "G3.B2.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Use mental math, including estimation, to add/subtract whole numbers that add up to no more than 1000"
+  },
+  {
+   "code": "G3.B2.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Demonstrate understanding of addition/subtraction algorithms by connecting them to other tools and strategies"
+  },
+  {
+   "code": "G3.B2.5",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Represent and solve addition/subtraction problems with totals up to 1000 using tools and algorithms"
+  },
+  {
+   "code": "G3.B2.6",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Represent multiplication up to 10 × 10 and division up to 100 ÷ 10 with tools and drawings, including arrays"
+  },
+  {
+   "code": "G3.B2.7",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Represent and solve multiplication and division problems, including groups of one half, one fourth and one third"
+  },
+  {
+   "code": "G3.B2.8",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Connect the numerator to repeated addition of the unit fraction, using standard fractional notation"
+  },
+  {
+   "code": "G3.B2.9",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "B",
+   "strandName": "Number",
+   "substrand": "B2 Operations",
+   "text": "Use the ratios 1 to 2, 1 to 5 and 1 to 10 to scale up numbers and solve problems"
+  },
+  {
+   "code": "G3.C1.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Identify and describe repeating elements and operations in patterns"
+  },
+  {
+   "code": "G3.C1.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Create and translate patterns with repeating elements, movements or operations using shapes, numbers and tables of values"
+  },
+  {
+   "code": "G3.C1.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Determine pattern rules to extend, predict and find missing elements in such patterns"
+  },
+  {
+   "code": "G3.C1.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C1 Patterns and Relationships",
+   "text": "Create and describe patterns showing relationships among whole numbers up to 1000"
+  },
+  {
+   "code": "G3.C2.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Describe how variables are used; use them"
+  },
+  {
+   "code": "G3.C2.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Determine whether sets of +, −, × and ÷ expressions are equivalent"
+  },
+  {
+   "code": "G3.C2.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C2 Equations and Inequalities",
+   "text": "Identify and use equivalent relationships for whole numbers up to 1000"
+  },
+  {
+   "code": "G3.C3.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C3 Coding",
+   "text": "Write and execute code, including sequential, concurrent and repeating events (loops)"
+  },
+  {
+   "code": "G3.C3.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "C",
+   "strandName": "Algebra",
+   "substrand": "C3 Coding",
+   "text": "Read and alter such code; describe effects"
+  },
+  {
+   "code": "G3.D1.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Sort data by two and three attributes using Venn, Carroll and tree diagrams"
+  },
+  {
+   "code": "G3.D1.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Collect qualitative and quantitative data; organize it in frequency tables"
+  },
+  {
+   "code": "G3.D1.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Display data with many-to-one correspondence in pictographs and bar graphs with appropriate scales"
+  },
+  {
+   "code": "G3.D1.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Determine the mean and identify the mode(s) of whole-number data; explain each"
+  },
+  {
+   "code": "G3.D1.5",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D1 Data Literacy",
+   "text": "Analyse frequency tables and graphs with different scales; draw conclusions and make decisions"
+  },
+  {
+   "code": "G3.D2.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D2 Probability",
+   "text": "Use \"impossible\", \"unlikely\", \"equally likely\", \"likely\" and \"certain\"; make predictions"
+  },
+  {
+   "code": "G3.D2.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "D",
+   "strandName": "Data",
+   "substrand": "D2 Probability",
+   "text": "Make and test predictions about whether mean and mode(s) will match across populations"
+  },
+  {
+   "code": "G3.E1.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Sort, construct and identify cubes, prisms, pyramids, cylinders and cones by faces, edges, vertices and angles"
+  },
+  {
+   "code": "G3.E1.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Compose and decompose structures; identify the 2D shapes and 3D objects they contain"
+  },
+  {
+   "code": "G3.E1.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Identify congruent lengths, angles and faces of 3D objects; determine congruence"
+  },
+  {
+   "code": "G3.E1.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E1 Geometric and Spatial Reasoning",
+   "text": "Give and follow multistep movement instructions, including distances and half- and quarter-turns"
+  },
+  {
+   "code": "G3.E2.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Estimate, measure and compare perimeters of polygons and curved shapes; construct polygons with a given perimeter"
+  },
+  {
+   "code": "G3.E2.2",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Explain relationships among mm, cm, m and km; use benchmarks"
+  },
+  {
+   "code": "G3.E2.3",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use non-standard units for capacity; explain the effects of overfilling, underfilling and gaps"
+  },
+  {
+   "code": "G3.E2.4",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Compare, estimate and measure mass with a pan balance and non-standard units"
+  },
+  {
+   "code": "G3.E2.5",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Show that different-sized units give different counts for the same attribute, but the attribute's size is unchanged"
+  },
+  {
+   "code": "G3.E2.6",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use analog and digital clocks and timers to tell time in hours, minutes and seconds"
+  },
+  {
+   "code": "G3.E2.7",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Compare areas by matching, covering, or decomposing and recomposing; different shapes can have the same area"
+  },
+  {
+   "code": "G3.E2.8",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use non-standard units for area; explain the effect of gaps and overlaps"
+  },
+  {
+   "code": "G3.E2.9",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "E",
+   "strandName": "Spatial Sense",
+   "substrand": "E2 Measurement",
+   "text": "Use cm² and m² to estimate, measure and compare areas, including shapes with curved sides"
+  },
+  {
+   "code": "G3.F1.1",
+   "grade": 3,
+   "course": null,
+   "schema": "strand-AF",
+   "strand": "F",
+   "strandName": "Financial Literacy",
+   "substrand": "F1 Money and Finances",
+   "text": "Estimate and calculate change for simple cash transactions involving whole-dollar amounts and amounts under one dollar"
+  },
+  {
    "code": "G4.B1.1",
    "grade": 4,
    "course": null,

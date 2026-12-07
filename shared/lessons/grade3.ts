@@ -1,0 +1,150 @@
+// Grade 3 Number lessons. Short sentences, one idea at a time, and a picture wherever one helps.
+import type { Text } from '../items/types.js';
+import type { Lesson } from './types.js';
+import { frac, t, tex } from '../generators/kit.js';
+
+const T = (en: string, fr: string): Text => t(en, fr);
+const f = (n: number, d: number): string => tex(frac(n, d));
+
+export const GRADE3_LESSONS: Lesson[] = [
+  {
+    id: 'L.g3.place-value',
+    skills: ['MS.G3.B1.1.a', 'MS.G3.B1.1.b', 'MS.G3.B1.5.a', 'MS.G3.B1.4.a'],
+    title: T('Place value to 1000', 'La valeur de position jusqu\'à 1 000'),
+    intro: T('Every digit has a place. The place tells how much the digit is worth.', 'Chaque chiffre a une position. La position indique ce que vaut le chiffre.'),
+    definitions: [
+      { term: T('Base-ten blocks', 'Blocs de base dix'), text: T('A flat is 100. A rod is 10. A small cube is 1.', 'Une plaque vaut 100. Une barre vaut 10. Un petit cube vaut 1.'), visual: { type: 'baseTen', thousands: 0, hundreds: 2, tens: 3, ones: 4 } },
+      { term: T('Zero as a placeholder', 'Le zéro qui tient la place'), text: T('When a place is empty, write a 0 so the other digits stay in the right places.', 'Quand une position est vide, écris un 0 pour que les autres chiffres restent à la bonne position.') },
+      { term: T('Skip counting', 'Compter par bonds'), text: T('Count by 50s, 100s or 200s by adding the same jump each time.', 'Compte par bonds de 50, de 100 ou de 200 en ajoutant le même bond chaque fois.') },
+    ],
+    examples: [
+      { title: T('Example 1: read the blocks', 'Exemple 1 : lire les blocs'), steps: [
+        { text: T('Count each kind: 3 flats, 4 rods and 2 small cubes.', 'Compte chaque sorte : 3 plaques, 4 barres et 2 petits cubes.'), visual: { type: 'baseTen', thousands: 0, hundreds: 3, tens: 4, ones: 2 } },
+        { text: T('300 + 40 + 2 = 342.', '300 + 40 + 2 = 342.') },
+      ] },
+      { title: T('Example 2: an empty place', 'Exemple 2 : une position vide'), steps: [
+        { text: T('Write 5 hundreds and 7 ones.', 'Écris 5 centaines et 7 unités.'), visual: { type: 'baseTen', thousands: 0, hundreds: 5, tens: 0, ones: 7 } },
+        { text: T('There are no tens, so write a 0 there: 507.', 'Il n\'y a pas de dizaines, alors écris un 0 : 507.') },
+      ] },
+      { title: T('Example 3: count by 50', 'Exemple 3 : compter par bonds de 50'), steps: [
+        { text: T('Count: 150, 200, 250, and then?', 'Compte : 150, 200, 250, et ensuite ?') },
+        { text: T('The jump is 50, so the next number is 250 + 50 = 300.', 'Le bond est de 50, donc le nombre suivant est 250 + 50 = 300.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B1.1.a', tier: 1, seed: 5 },
+  },
+  {
+    id: 'L.g3.compare-round',
+    skills: ['MS.G3.B1.2.a', 'MS.G3.B1.3.a'],
+    title: T('Comparing and rounding numbers', 'Comparer et arrondir des nombres'),
+    intro: T('Compare from the left. Round by looking at the digit to the right.', 'Compare à partir de la gauche. Arrondis en regardant le chiffre de droite.'),
+    definitions: [
+      { term: T('Compare', 'Comparer'), text: T('Find the first place where the digits are different. The bigger digit there makes the bigger number.', 'Trouve la première position où les chiffres sont différents. Le plus grand chiffre à cette position donne le plus grand nombre.') },
+      { term: T('Round', 'Arrondir'), text: T('Find the nearest ten or hundred. A 5 or more in the next place rounds up.', 'Trouve la dizaine ou la centaine la plus proche. Un 5 ou plus à la position suivante, on arrondit vers le haut.') },
+    ],
+    examples: [
+      { title: T('Example 1: compare', 'Exemple 1 : comparer'), steps: [
+        { text: T('Compare 457 and 463. Both have 4 hundreds.', 'Compare 457 et 463. Les deux ont 4 centaines.') },
+        { text: T('The tens are different: 5 is less than 6, so 457 is less than 463.', 'Les dizaines sont différentes : 5 est plus petit que 6, donc 457 est plus petit que 463.') },
+      ] },
+      { title: T('Example 2: round', 'Exemple 2 : arrondir'), steps: [
+        { text: T('Round 276 to the nearest ten. It is between 270 and 280.', 'Arrondis 276 à la dizaine près. Il est entre 270 et 280.') },
+        { text: T('The ones digit is 6, which is 5 or more, so round up to 280.', 'Le chiffre des unités est 6, soit 5 ou plus, alors arrondis vers le haut : 280.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B1.3.a', tier: 1, seed: 4 },
+  },
+  {
+    id: 'L.g3.facts',
+    skills: ['MS.G3.B2.6.a', 'MS.G3.B2.2.a', 'MS.G3.B2.2.b', 'MS.G3.B2.1.a', 'MS.G3.B2.6.b', 'MS.G3.B2.9.a'],
+    title: T('Multiplying and dividing: 2, 5 and 10', 'Multiplier et diviser : 2, 5 et 10'),
+    intro: T('Multiplying is equal groups. Dividing is sharing into equal groups. They undo each other.', 'Multiplier, c\'est faire des groupes égaux. Diviser, c\'est partager en groupes égaux. Les deux se défont.'),
+    definitions: [
+      { term: T('Array', 'Tableau'), text: T('An array has equal rows. Rows times the number in each row is the total.', 'Un tableau a des rangées égales. Le nombre de rangées fois le nombre dans chaque rangée donne le total.'), visual: { type: 'groups', groups: 3, per: 5, icon: 'dot' } },
+      { term: T('Related facts', 'Faits liés'), text: T('A multiplication fact and a division fact use the same three numbers.', 'Un fait de multiplication et un fait de division utilisent les trois mêmes nombres.') },
+      { term: T('Ratio 1 to 5', 'Rapport de 1 à 5'), text: T('A ratio of 1 to 5 means 5 for every 1. To scale up, multiply by 5.', 'Un rapport de 1 à 5 veut dire 5 pour chaque 1. Pour agrandir, multiplie par 5.') },
+    ],
+    examples: [
+      { title: T('Example 1: an array', 'Exemple 1 : un tableau'), steps: [
+        { text: T('There are 4 rows of 5 dots.', 'Il y a 4 rangées de 5 points.'), visual: { type: 'groups', groups: 4, per: 5, icon: 'star' } },
+        { text: T('Count by 5, four times: 5, 10, 15, 20. So 4 × 5 = 20.', 'Compte par bonds de 5, quatre fois : 5, 10, 15, 20. Donc 4 × 5 = 20.') },
+      ] },
+      { title: T('Example 2: related facts', 'Exemple 2 : faits liés'), steps: [
+        { text: T('You know 2 × 7 = 14.', 'Tu sais que 2 × 7 = 14.') },
+        { text: T('So 14 ÷ 2 = 7, because division undoes multiplication.', 'Donc 14 ÷ 2 = 7, parce que la division défait la multiplication.') },
+      ] },
+      { title: T('Example 3: a ratio', 'Exemple 3 : un rapport'), steps: [
+        { text: T('Each hand has 5 fingers. How many fingers on 4 hands?', 'Chaque main a 5 doigts. Combien de doigts sur 4 mains ?') },
+        { text: T('Scale up: 4 × 5 = 20 fingers.', 'Agrandis : 4 × 5 = 20 doigts.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B2.2.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g3.mental',
+    skills: ['MS.G3.B2.3.a', 'MS.G3.B2.3.b'],
+    title: T('Adding and subtracting in your head', 'Additionner et soustraire dans ta tête'),
+    intro: T('Use place value and friendly numbers. Estimating tells you if an answer makes sense.', 'Utilise la valeur de position et des nombres faciles. Estimer te dit si une réponse est raisonnable.'),
+    definitions: [
+      { term: T('Friendly number', 'Nombre facile'), text: T('A number like 100 or 200 is easy to add. Use it, then fix the small difference.', 'Un nombre comme 100 ou 200 est facile à additionner. Utilise-le, puis corrige la petite différence.') },
+      { term: T('Estimate', 'Estimer'), text: T('Round each number first, then add or subtract the rounded numbers.', 'Arrondis d\'abord chaque nombre, puis additionne ou soustrais les nombres arrondis.') },
+    ],
+    examples: [
+      { title: T('Example 1: a friendly number', 'Exemple 1 : un nombre facile'), steps: [
+        { text: T('Find 245 + 99. Think 245 + 100 = 345.', 'Trouve 245 + 99. Pense 245 + 100 = 345.') },
+        { text: T('You added 1 too many, so take 1 away: 344.', 'Tu as ajouté 1 de trop, alors enlève 1 : 344.') },
+      ] },
+      { title: T('Example 2: estimate', 'Exemple 2 : estimer'), steps: [
+        { text: T('Estimate 389 + 212 by rounding to the nearest hundred.', 'Estime 389 + 212 en arrondissant à la centaine près.') },
+        { text: T('389 rounds to 400 and 212 rounds to 200. 400 + 200 = 600.', '389 s\'arrondit à 400 et 212 s\'arrondit à 200. 400 + 200 = 600.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B2.3.a', tier: 2, seed: 2 },
+  },
+  {
+    id: 'L.g3.add-subtract',
+    skills: ['MS.G3.B2.4.a', 'MS.G3.B2.5.a', 'MS.G3.B2.5.b'],
+    title: T('Adding and subtracting to 1000', 'Additionner et soustraire jusqu\'à 1 000'),
+    intro: T('Line up the places. Work from the ones. Regroup when you need to.', 'Aligne les positions. Travaille à partir des unités. Regroupe au besoin.'),
+    definitions: [
+      { term: T('Regroup', 'Regrouper'), text: T('Trade 10 ones for 1 ten, or 1 ten for 10 ones. The number stays the same.', 'Échange 10 unités contre 1 dizaine, ou 1 dizaine contre 10 unités. Le nombre reste le même.'), visual: { type: 'baseTen', thousands: 0, hundreds: 0, tens: 2, ones: 13 } },
+    ],
+    examples: [
+      { title: T('Example 1: add with regrouping', 'Exemple 1 : additionner en regroupant'), steps: [
+        { text: T('Find 268 + 175. Ones: 8 + 5 = 13. Write 3 and regroup 1 ten.', 'Trouve 268 + 175. Unités : 8 + 5 = 13. Écris 3 et regroupe 1 dizaine.') },
+        { text: T('Tens: 6 + 7 + 1 = 14. Write 4 and regroup 1 hundred. Hundreds: 2 + 1 + 1 = 4. So 268 + 175 = 443.', 'Dizaines : 6 + 7 + 1 = 14. Écris 4 et regroupe 1 centaine. Centaines : 2 + 1 + 1 = 4. Donc 268 + 175 = 443.') },
+      ] },
+      { title: T('Example 2: subtract with regrouping', 'Exemple 2 : soustraire en regroupant'), steps: [
+        { text: T('Find 503 − 178. Ones: 3 is less than 8, so regroup. 500 becomes 4 hundreds and 10 tens.', 'Trouve 503 − 178. Unités : 3 est plus petit que 8, alors regroupe. 500 devient 4 centaines et 10 dizaines.') },
+        { text: T('Keep regrouping, then subtract each place. 503 − 178 = 325.', 'Continue de regrouper, puis soustrais chaque position. 503 − 178 = 325.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B2.5.a', tier: 1, seed: 6 },
+  },
+  {
+    id: 'L.g3.shares-fractions',
+    skills: ['MS.G3.B1.6.a', 'MS.G3.B1.7.a', 'MS.G3.B2.7.a', 'MS.G3.B2.8.a'],
+    title: T('Fair shares and fractions', 'Partages équitables et fractions'),
+    intro: T('Share fairly into equal parts. A fraction names the parts.', 'Partage équitablement en parties égales. Une fraction nomme les parties.'),
+    definitions: [
+      { term: T('Fair share', 'Partage équitable'), text: T('Each person gets the same amount. Deal the items out one at a time.', 'Chaque personne reçoit la même quantité. Distribue les objets un à un.') },
+      { term: T('Unit fraction', 'Fraction unitaire'), text: T(`A unit fraction has 1 on top, like ${f(1, 4)}. ${f(3, 4)} is ${f(1, 4)} added 3 times.`, `Une fraction unitaire a 1 en haut, comme ${f(1, 4)}. ${f(3, 4)} est ${f(1, 4)} additionné 3 fois.`) },
+      { term: T('Equivalent fractions', 'Fractions équivalentes'), text: T(`Two fractions can name the same amount, like ${f(1, 2)} and ${f(2, 4)}. Multiply the top and the bottom by the same number.`, `Deux fractions peuvent nommer la même quantité, comme ${f(1, 2)} et ${f(2, 4)}. Multiplie le haut et le bas par le même nombre.`) },
+    ],
+    examples: [
+      { title: T('Example 1: a fair share', 'Exemple 1 : un partage équitable'), steps: [
+        { text: T('Share 12 stickers equally among 4 children.', 'Partage 12 autocollants également entre 4 enfants.') },
+        { text: T('12 ÷ 4 = 3. Each child gets 3.', '12 ÷ 4 = 3. Chaque enfant en reçoit 3.') },
+      ] },
+      { title: T('Example 2: a fraction of a group', 'Exemple 2 : une fraction d\'un groupe'), steps: [
+        { text: T('Find one third of 12. Share 12 into 3 equal groups.', 'Trouve le tiers de 12. Partage 12 en 3 groupes égaux.') },
+        { text: T('12 ÷ 3 = 4. One third of 12 is 4.', '12 ÷ 3 = 4. Le tiers de 12 est 4.') },
+      ] },
+      { title: T('Example 3: equivalent fractions', 'Exemple 3 : fractions équivalentes'), steps: [
+        { text: T(`Find the missing number: ${tex(`${frac(1, 2)} = ${frac('\\square', 8)}`)}`, `Trouve le nombre manquant : ${tex(`${frac(1, 2)} = ${frac('\\square', 8)}`)}`) },
+        { text: T('The bottom went from 2 to 8, which is times 4. So the top is 1 × 4 = 4.', 'Le bas est passé de 2 à 8, soit fois 4. Donc le haut est 1 × 4 = 4.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.B1.6.a', tier: 1, seed: 3 },
+  },
+];
