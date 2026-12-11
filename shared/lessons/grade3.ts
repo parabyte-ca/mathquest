@@ -197,4 +197,30 @@ export const GRADE3_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G3.C2.1.a', tier: 1, seed: 3 },
   },
+  {
+    id: 'L.g3.data',
+    skills: ['MS.G3.D1.1.a', 'MS.G3.D1.1.b', 'MS.G3.D1.2.a', 'MS.G3.D1.3.a', 'MS.G3.D1.3.b', 'MS.G3.D1.4.a', 'MS.G3.D1.4.b', 'MS.G3.D1.5.a', 'MS.G3.D2.1.a', 'MS.G3.D2.2.a'],
+    title: T('Data, graphs and chance', 'Les données, les graphiques et le hasard'),
+    intro: T('Sort data, show it in tables and graphs, find the mode and the mean, and say how likely things are.', 'Trie des données, montre-les dans des tableaux et des graphiques, trouve le mode et la moyenne, et dis quelle est la probabilité des événements.'),
+    definitions: [
+      { term: T('Mode', 'Mode'), text: T('The value that shows up the most. A set can have more than one mode.', 'La valeur qui apparaît le plus souvent. Un ensemble peut avoir plus d\'un mode.') },
+      { term: T('Mean', 'Moyenne'), text: T('The amount each one gets when everything is put together and shared equally.', 'La quantité que chacun reçoit quand on met tout ensemble et qu\'on partage également.') },
+      { term: T('Key or scale', 'Légende ou échelle'), text: T('On a pictograph, one symbol can stand for many. On a bar graph, the gridlines can count by 2s, 5s or 10s.', 'Sur un pictogramme, un symbole peut en représenter plusieurs. Sur un diagramme à bandes, les lignes peuvent compter par 2, 5 ou 10.') },
+    ],
+    examples: [
+      { title: T('Example 1: read a pictograph', 'Exemple 1 : lire un pictogramme'), steps: [
+        { text: T('Each symbol stands for 5 books. A class has 6 symbols. How many books?', 'Chaque symbole représente 5 livres. Une classe a 6 symboles. Combien de livres ?') },
+        { text: T('Skip count by 5, six times: 6 × 5 = 30 books.', 'Compte par bonds de 5, six fois : 6 × 5 = 30 livres.') },
+      ] },
+      { title: T('Example 2: the mean', 'Exemple 2 : la moyenne'), steps: [
+        { text: T('Four friends have 3, 5, 7 and 5 stickers. Put them together: 3 + 5 + 7 + 5 = 20.', 'Quatre amis ont 3, 5, 7 et 5 autocollants. Mets-les ensemble : 3 + 5 + 7 + 5 = 20.') },
+        { text: T('Share equally: 20 ÷ 4 = 5. The mean is 5. The mode is also 5, because it shows up twice.', 'Partage également : 20 ÷ 4 = 5. La moyenne est 5. Le mode est aussi 5, parce qu\'il apparaît deux fois.') },
+      ] },
+      { title: T('Example 3: how likely?', 'Exemple 3 : quelle probabilité ?'), steps: [
+        { text: T('A bag has 8 red cubes and 2 blue cubes. How likely is a red cube?', 'Un sac contient 8 cubes rouges et 2 cubes bleus. Quelle est la probabilité d\'obtenir un cube rouge ?') },
+        { text: T('Most of the cubes are red, so it is likely. If all were red it would be certain.', 'La plupart des cubes sont rouges : c\'est probable. Si tous étaient rouges, ce serait certain.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.D1.4.b', tier: 1, seed: 3 },
+  },
 ];
