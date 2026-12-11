@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.50.0] - 2026-12-11
+### Added
+- Grade 3 (Ontario) Financial Literacy strand: 4 micro-skills with three tiers, hints and feedback in English and Canadian French, and 1 lesson: change from a whole-dollar bill, change from one dollar in cents, estimating change by rounding prices, and how much more money is needed. The Financial Literacy quick check (placement) and the Financial Literacy ladders for Grades 5 to 9 now start at Grade 3.
+- A "What is new" card for Grade 3 Financial Literacy (caregiver guide version 15); it replaces the Grade 3 Spatial Sense card.
+- A prerequisite chain from Grade 3 change into Grade 4 cost and change.
+
 ## [3.49.0] - 2026-12-11
 ### Added
 - Grade 3 (Ontario) Spatial Sense strand: 17 micro-skills with three tiers, hints and feedback in English and Canadian French, and 3 lessons: faces, edges and vertices of solids, the shapes inside solids and joined cubes, congruent faces, half-turns and quarter-turns, distance in movement instructions, perimeter, mm, cm, m and km with benchmarks, capacity, pan balances, unit counts, clocks and timers, comparing area by covering and rearranging, gaps and overlaps, and cm² and m². The Spatial Sense quick check (placement) and the Spatial Sense ladders for Grades 5 to 9 now start at Grade 3.

@@ -291,4 +291,29 @@ export const GRADE3_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G3.E2.9.a', tier: 1, seed: 3 },
   },
+  {
+    id: 'L.g3.money',
+    skills: ['MS.G3.F1.1.a', 'MS.G3.F1.1.b', 'MS.G3.F1.1.c', 'MS.G3.F1.1.d'],
+    title: T('Change and money', 'La monnaie et l\'argent'),
+    intro: T('Change is the money you get back when you pay with more than the cost. Subtract the cost from what you paid, or count up from the cost.', 'La monnaie est l\'argent qu\'on te rend quand tu paies plus que le coût. Soustrais le coût de ce que tu as payé, ou compte à partir du coût.'),
+    definitions: [
+      { term: T('Change', 'Monnaie'), text: T('What you get back: the amount you paid minus the cost.', 'Ce qu\'on te rend : le montant payé moins le coût.') },
+      { term: T('Cent', 'Cent'), text: T('There are 100 cents in one dollar.', 'Il y a 100 cents dans un dollar.') },
+    ],
+    examples: [
+      { title: T('Example 1: dollars', 'Exemple 1 : les dollars'), steps: [
+        { text: T('A book costs 7 dollars. You pay with a 10 dollar bill.', 'Un livre coûte 7 dollars. Tu paies avec un billet de 10 dollars.') },
+        { text: T('Count up from 7 to 10: that is 3 dollars of change.', 'Compte de 7 à 10 : cela fait 3 dollars de monnaie.') },
+      ] },
+      { title: T('Example 2: cents', 'Exemple 2 : les cents'), steps: [
+        { text: T('A pencil costs 65 cents. You pay with 100 cents.', 'Un crayon coûte 65 cents. Tu paies avec 100 cents.') },
+        { text: T('Count up from 65 to 100: 5 to get to 70, then 30 more. The change is 35 cents.', 'Compte de 65 à 100 : 5 pour aller à 70, puis 30 de plus. La monnaie est de 35 cents.') },
+      ] },
+      { title: T('Example 3: estimate', 'Exemple 3 : estimer'), steps: [
+        { text: T('Round 38 cents to 40 cents and 21 cents to 20 cents. The cost is about 60 cents.', 'Arrondis 38 cents à 40 cents et 21 cents à 20 cents. Le coût est d\'environ 60 cents.') },
+        { text: T('100 - 60 = 40, so the change is about 40 cents.', '100 - 60 = 40, donc la monnaie est d\'environ 40 cents.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.F1.1.a', tier: 1, seed: 3 },
+  },
 ];

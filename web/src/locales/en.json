@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade3Space": "Grade 3 Spatial Sense is here: solids, turns and directions, perimeter, metric units, capacity and mass, time, and area in cm² and m². Add a Grade 3 student to try it.",
-  "news.caregiver.grade3Space.title": "Grade 3 Spatial Sense is here",
-  "news.caregiver.grade3Space.body": "Grade 3 now has its Spatial Sense strand: faces, edges and vertices of solids, congruent faces, half-turns and quarter-turns, perimeter, mm, cm, m and km, capacity and mass with non-standard units, clocks and timers, and area in square units, cm² and m². Financial Literacy for Grade 3 is the last strand to come."
+  "help.new.caregiver.grade3Money": "Grade 3 Financial Literacy is here: estimating and finding change in dollars and cents. Add a Grade 3 student to try it.",
+  "news.caregiver.grade3Money.title": "Grade 3 Financial Literacy is here",
+  "news.caregiver.grade3Money.body": "Grade 3 now has its Financial Literacy strand: change from a whole-dollar bill, change from one dollar in cents, estimating change by rounding prices, and how much more money is needed. That completes the Grade 3 strands, except coding."
 }

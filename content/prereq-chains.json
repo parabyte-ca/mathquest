@@ -16,6 +16,7 @@
     "g3-metric": ["G3.E2.2", "G4.E2.2"],
     "g3-time": ["G3.E2.6", "G4.E2.3"],
     "g3-area": ["G3.E2.7", "G3.E2.9", "G4.E2.5"],
+    "g3-change": ["G3.F1.1", "G4.F1.2"],
     "place-value": ["G4.B1.1", "G4.B1.2", "G5.B1.1", "G5.B1.2", "G6.B1.1"],
     "rounding": ["G5.B1.6", "G6.B1.5"],
     "multiplication": ["G5.B2.2", "G5.B2.6", "G5.B2.7"],

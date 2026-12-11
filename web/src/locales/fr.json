@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade3Space": "Le sens de l'espace de 3e année est là : solides, virages et directions, périmètre, unités métriques, capacité et masse, temps, et aire en cm² et m². Ajoutez un élève de 3e année pour l'essayer.",
-  "news.caregiver.grade3Space.title": "Le sens de l'espace de 3e année est là",
-  "news.caregiver.grade3Space.body": "La 3e année a maintenant son volet Sens de l'espace : faces, arêtes et sommets des solides, faces isométriques, demi-tours et quarts de tour, périmètre, mm, cm, m et km, capacité et masse avec des unités non standards, horloges et minuteries, et aire en unités carrées, cm² et m². La littératie financière de 3e année est le dernier volet à venir."
+  "help.new.caregiver.grade3Money": "La littératie financière de 3e année est là : estimer et calculer la monnaie en dollars et en cents. Ajoutez un élève de 3e année pour l'essayer.",
+  "news.caregiver.grade3Money.title": "La littératie financière de 3e année est là",
+  "news.caregiver.grade3Money.body": "La 3e année a maintenant son volet Littératie financière : la monnaie à rendre sur un billet en dollars, la monnaie sur un dollar en cents, l'estimation de la monnaie en arrondissant les prix, et la somme qu'il manque. Les volets de 3e année sont maintenant tous là, sauf le codage."
 }

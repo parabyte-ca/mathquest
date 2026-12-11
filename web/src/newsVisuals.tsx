@@ -89,6 +89,24 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 3 Financial Literacy: a bill, a coin and the change. */
+function GradeThreeMoney(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade3money" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="200" height="24" rx="12" fill="#1565c0" />
+      <text x="118" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 3 Financial Literacy</text>
+      <g stroke="#14263f" stroke-width="2.5"><rect x="30" y="62" width="100" height="56" rx="6" fill="#a5d6a7" /><circle cx="80" cy="90" r="16" fill="#c8e6c9" /></g>
+      <text x="80" y="96" font-size="16" font-weight="800" fill="#14263f" text-anchor="middle">$10</text>
+      <text x="160" y="96" font-size="24" font-weight="800" fill="#14263f" text-anchor="middle">−</text>
+      <g stroke="#14263f" stroke-width="2.5"><circle cx="205" cy="90" r="24" fill="#fdd835" /></g>
+      <text x="205" y="96" font-size="16" font-weight="800" fill="#14263f" text-anchor="middle">$7</text>
+      <text x="245" y="96" font-size="24" font-weight="800" fill="#14263f" text-anchor="middle">=</text>
+      <text x="283" y="97" font-size="18" font-weight="800" fill="#2e7d32" text-anchor="middle">$3</text>
+    </svg>
+  );
+}
+
 /** Grade 3 Spatial Sense: a cube and a ruler. */
 function GradeThreeSpace(): JSX.Element {
   return (
@@ -225,7 +243,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade3Space: GradeThreeSpace, grade3Data: GradeThreeData, grade3Algebra: GradeThreeAlgebra, grade3Number: GradeThreeNumber, grade4Money: GradeFourMoney, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade3Money: GradeThreeMoney, grade3Space: GradeThreeSpace, grade3Data: GradeThreeData, grade3Algebra: GradeThreeAlgebra, grade3Number: GradeThreeNumber, grade4Money: GradeFourMoney, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {
