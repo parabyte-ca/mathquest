@@ -65,7 +65,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg fonts-inter python3-pil
-          npm ci --ignore-scripts && npm rebuild better-sqlite3
+          npm ci --ignore-scripts
           npx playwright install --with-deps chromium
           npm run demo:video
           secs="$(ffprobe -v error -show_entries format=duration -of csv=p=0 docs/media/mathquest-overview.mp4)"

@@ -2,7 +2,8 @@
 FROM node:22-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+# No install scripts: better-sqlite3 ships prebuilt binaries, and the slim image has no compiler to build it from source.
+RUN npm ci --ignore-scripts
 COPY tsconfig.json tsconfig.build.json VERSION ./
 COPY server ./server
 COPY shared ./shared
@@ -14,7 +15,7 @@ RUN npm run build
 FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev --ignore-scripts
 
 FROM node:22-bookworm-slim
 ARG GIT_SHA=unknown
