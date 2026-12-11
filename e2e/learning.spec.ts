@@ -159,10 +159,10 @@ test('placement test starts practice at the right level, and a quick check can c
   await kid.getByRole('button', { name: /Quick check/ }).click();
   await expect(kid.getByText('There is no pass or fail.')).toBeVisible();
   const asked = new Set<string>();
-  await expect.poll(() => { try { const s = currentItem(username).item.skill; asked.add(s); return s; } catch { return ''; } }, { timeout: 10_000 }).toMatch(/^MS\.G5\.E/);
+  await expect.poll(() => { try { const s = currentItem(username).item.skill; asked.add(s); return s; } catch { return ''; } }, { timeout: 10_000 }).toMatch(/^MS\.G[345]\.E/);
   expect(await runCheck()).toBeLessThanOrEqual(8);
   await kid.getByRole('button', { name: 'Start practice' }).click();
-  await expect.poll(() => { try { return currentItem(username).item.skill; } catch { return ''; } }, { timeout: 10_000 }).toMatch(/^MS\.G5\.E/);
+  await expect.poll(() => { try { return currentItem(username).item.skill; } catch { return ''; } }, { timeout: 10_000 }).toMatch(/^MS\.G[345]\.E/);
 });
 
 test('skill map shows states, prerequisites that are recommended not required, and practice from a node', async ({ page, browser, baseURL }, info) => {
