@@ -602,4 +602,8 @@ html.rh button, html.rh .btn, html.rh input:not([type='checkbox']):not([type='ra
 html.rh .choices { gap: 0.85rem; }
 html.rh .choice { min-height: 64px; padding: 0.75rem 1rem; font-size: 1.2rem; }
 html.rh .choice input { width: 30px; height: 30px; }
+/* Pre-reader mode (Grades 1 and 2): one big replay button, bigger answer tiles, fewer distractions. */
+html.pr .qtools .speaker { width: 72px; height: 72px; min-height: 72px; border-radius: 50%; font-size: 2rem; padding: 0; }
+html.pr .prompt { font-size: 1.7rem; }
+html.pr .choice { min-height: 80px; font-size: 1.6rem; }
 html.rh .qtools .small { min-height: 48px; min-width: 48px; font-size: 1.1rem; }

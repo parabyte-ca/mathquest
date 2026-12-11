@@ -581,7 +581,7 @@ describe('skill map', () => {
     const env = env0();
     const s = await makeStudent(env, { allowed: { grades: [5], courses: [] } });
     await s.agent.get('/api/learn/skillmap?grade=8').expect(403);
-    await s.agent.get('/api/learn/skillmap?grade=2').expect(400);
+    await s.agent.get('/api/learn/skillmap?grade=0').expect(400);
   });
 });
 

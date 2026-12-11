@@ -27,8 +27,9 @@ export function StudentArea({ me, path, go }: { me: Extract<Me, { kind: 'student
     el.classList.toggle('dys', !!settings.dyslexiaFont);
     el.classList.toggle('rm', !!settings.reducedMotion);
     el.classList.toggle('rh', !!settings.readingHelp);
-    return () => { el.classList.remove('hc', 'dys', 'rm', 'rh'); };
-  }, [settings.highContrast, settings.dyslexiaFont, settings.reducedMotion, settings.readingHelp]);
+    el.classList.toggle('pr', !!settings.preReader);
+    return () => { el.classList.remove('hc', 'dys', 'rm', 'rh', 'pr'); };
+  }, [settings.highContrast, settings.dyslexiaFont, settings.reducedMotion, settings.readingHelp, settings.preReader]);
 
   // Answers given offline are sent by themselves as soon as the student is online and signed in.
   const online = useOnline();

@@ -19,6 +19,7 @@ const settings = z
     voiceRate: z.number().min(0.5).max(2).optional(),
     autoRead: z.boolean().optional(),
     readingHelp: z.boolean().optional(),
+    preReader: z.boolean().optional(),
     dailyGoalMinutes: z.number().int().min(0).max(240).optional(),
     sessionLimitMinutes: z.number().int().min(0).max(240).optional(),
     theme: z.enum(['auto', 'playful', 'hud', 'pro']).optional(),
@@ -28,7 +29,7 @@ const settings = z
     plainBackground: z.boolean().optional(),
   })
   .strict();
-const allowed = z.object({ grades: z.array(z.number().int().min(3).max(12)).max(10), courses: z.array(z.string().regex(/^[A-Z0-9]{5}$/)).max(20) }).strict();
+const allowed = z.object({ grades: z.array(z.number().int().min(1).max(12)).max(10), courses: z.array(z.string().regex(/^[A-Z0-9]{5}$/)).max(20) }).strict();
 
 const me = (req: Request): UserRow => (req.auth as { kind: 'user'; user: UserRow }).user;
 
@@ -60,7 +61,7 @@ export function studentRoutes(ctx: Ctx): Router {
 
   r.post('/students', requireUser('caregiver'), (req, res) => {
     const parsed = z
-      .object({ displayName: z.string().trim().min(1).max(40), username, pin, grade: z.number().int().min(3).max(12), language: z.enum(['en', 'fr']).default('en') })
+      .object({ displayName: z.string().trim().min(1).max(40), username, pin, grade: z.number().int().min(1).max(12), language: z.enum(['en', 'fr']).default('en') })
       .safeParse(req.body);
     if (!parsed.success) return void res.status(400).json({ error: 'invalid_request', fields: parsed.error.issues.map((i) => i.message) });
     const user = me(req);
@@ -79,7 +80,7 @@ export function studentRoutes(ctx: Ctx): Router {
 
   r.patch('/students/:id', (req, res) => {
     const parsed = z
-      .object({ displayName: z.string().trim().min(1).max(40), grade: z.number().int().min(3).max(12), language: z.enum(['en', 'fr']), settings, allowed, pin })
+      .object({ displayName: z.string().trim().min(1).max(40), grade: z.number().int().min(1).max(12), language: z.enum(['en', 'fr']), settings, allowed, pin })
       .partial()
       .strict()
       .safeParse(req.body);

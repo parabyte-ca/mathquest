@@ -38,6 +38,8 @@ export interface StudentSettings {
   autoRead?: boolean;
   /** Set by a caregiver: bigger text and buttons, and a read-aloud button on every question. */
   readingHelp?: boolean;
+  /** Set by a caregiver for children who cannot read yet (Grades 1 and 2): the question is spoken first, and answers are big tiles. */
+  preReader?: boolean;
   theme?: string;
   highContrast?: boolean;
   plainBackground?: boolean;

@@ -54,7 +54,7 @@ function expectationOf(ctx: Ctx, micro: string): string | null {
 
 function allowedGrades(student: StudentRow): number[] {
   const allowed = (JSON.parse(student.allowed_json) as { grades?: number[] }).grades ?? [];
-  return allowed.length ? allowed : [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+  return allowed.length ? allowed : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 }
 
 export function options(ctx: Ctx, student: StudentRow) {

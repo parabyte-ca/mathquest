@@ -4,14 +4,16 @@ import { startingSettings } from '../shared/youngLearner.js';
 import { loadCurriculum } from '../server/curriculum.js';
 
 describe('Grades 3 and 4: student accounts and young-learner supports', () => {
-  it('accepts Grades 3 to 12 and nothing outside them', async () => {
+  it('accepts Grades 1 to 12 and nothing outside them', async () => {
     const env = makeEnv();
     addUser(env, 'g@example.com');
     const cg = await signIn(env, 'g@example.com');
     const make = (grade: number, username: string) => cg.agent.post('/api/students').set('x-csrf-token', cg.csrf).send({ displayName: 'Kid', username, pin: '1234', grade });
     await make(3, 'kid_three').expect(201);
     await make(4, 'kid_four').expect(201);
-    await make(2, 'kid_two').expect(400);
+    await make(2, 'kid_two').expect(201);
+    await make(1, 'kid_one').expect(201);
+    await make(0, 'kid_zero').expect(400);
     await make(13, 'kid_13').expect(400);
   });
 
@@ -19,6 +21,8 @@ describe('Grades 3 and 4: student accounts and young-learner supports', () => {
     expect(startingSettings(3)).toEqual({ voice: true, autoRead: true, readingHelp: true });
     expect(startingSettings(4)).toEqual({ voice: true, autoRead: true, readingHelp: true });
     expect(startingSettings(5)).toEqual({});
+    expect(startingSettings(1)).toEqual({ voice: true, autoRead: true, readingHelp: true, preReader: true });
+    expect(startingSettings(2)).toEqual({ voice: true, autoRead: true, readingHelp: true, preReader: true });
     const env = makeEnv();
     const four = await makeStudent(env, { grade: 4 });
     expect((await four.agent.get('/api/me')).body.student.settings).toMatchObject({ voice: true, autoRead: true, readingHelp: true });
@@ -69,7 +73,8 @@ describe('the move to Grades 3 and 4 keeps the students and everything tied to t
     expect(db.prepare("SELECT count(*) AS n FROM student_caregivers WHERE student_id = 's1'").get()).toEqual({ n: 1 });
     db.prepare("INSERT INTO students (id, username, display_name, pin_hash, grade, created_by, created_at) VALUES ('s3','k3','K','h',3,'u1','2026-01-01')").run();
     db.prepare("INSERT INTO students (id, username, display_name, pin_hash, grade, created_by, created_at) VALUES ('s4','k4','K','h',4,'u1','2026-01-01')").run();
-    expect(() => db.prepare("INSERT INTO students (id, username, display_name, pin_hash, grade, created_by, created_at) VALUES ('s2','k2','K','h',2,'u1','2026-01-01')").run()).toThrow();
+    expect(() => db.prepare("INSERT INTO students (id, username, display_name, pin_hash, grade, created_by, created_at) VALUES ('s2','k2','K','h',2,'u1','2026-01-01')").run()).not.toThrow(); // Grades 1 and 2 since 3.51.0
+    expect(() => db.prepare("INSERT INTO students (id, username, display_name, pin_hash, grade, created_by, created_at) VALUES ('s5','k5','K','h',0,'u1','2026-01-01')").run()).toThrow();
     expect(db.pragma('foreign_key_check')).toEqual([]);
   });
 });

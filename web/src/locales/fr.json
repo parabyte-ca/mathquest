@@ -846,6 +846,8 @@
   "help.videoText": "Une visite vidéo d'une minute pour les parents et tuteurs : ajouter un enfant, approuver un appareil, les progrès, les feuilles de travail et les objectifs.",
   "caregiver.readingHelp": "Aide à la lecture",
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
+  "caregiver.preReader": "Mode prélecteur",
+  "caregiver.preReaderHelp": "Pour les enfants qui ne savent pas encore lire : chaque question est d'abord lue à voix haute, avec un grand bouton pour la réécouter, et des tuiles de réponse plus grandes. Activé d'office en 1re et 2e année.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
   "help.new.caregiver.grade3Money": "La littératie financière de 3e année est là : estimer et calculer la monnaie en dollars et en cents. Ajoutez un élève de 3e année pour l'essayer.",
