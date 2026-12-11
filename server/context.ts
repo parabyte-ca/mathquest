@@ -85,6 +85,12 @@ export function makeLimits(now: () => number): Ctx['limits'] {
 
 export const clientIp = (req: Request): string => req.ip ?? 'unknown';
 
+/** A route parameter as one string. Express 5 types a parameter as string | string[] because a `*name` wildcard gives an array; MathQuest routes only use `:name`. */
+export const param = (req: Request, name: string): string => {
+  const v = req.params[name];
+  return typeof v === 'string' ? v : '';
+};
+
 export function requireUser(role?: 'admin' | 'caregiver') {
   return (req: Request, res: Response, next: NextFunction): void => {
     if (req.auth?.kind !== 'user') {
