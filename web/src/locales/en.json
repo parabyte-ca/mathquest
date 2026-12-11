@@ -850,7 +850,7 @@
   "caregiver.preReaderHelp": "For children who cannot read yet: each question is spoken aloud first, with one big button to hear it again, and bigger answer tiles. On by default for the youngest students.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
-  "help.new.caregiver.grade3Money": "Grade 3 Financial Literacy is here: estimating and finding change in dollars and cents. Add a Grade 3 student to try it.",
-  "news.caregiver.grade3Money.title": "Grade 3 Financial Literacy is here",
-  "news.caregiver.grade3Money.body": "Grade 3 now has its Financial Literacy strand: change from a whole-dollar bill, change from one dollar in cents, estimating change by rounding prices, and how much more money is needed. That completes the Grade 3 strands, except coding."
+  "help.new.caregiver.grade2Number": "Grade 2 Number is here, with spoken questions for children who cannot read yet: tens and ones, facts to 20, adding and subtracting to 100, and fair shares. Add a Grade 2 student to try it.",
+  "news.caregiver.grade2Number.title": "Grade 2 Number is here",
+  "news.caregiver.grade2Number.body": "Grade 2 now has its Number strand: numbers to 200, counting by 20s, 25s and 50s, even and odd, fair shares, facts to 20, adding and subtracting to 100, and equal groups. Pre-reader mode reads each question aloud. The other Grade 2 strands come next."
 }

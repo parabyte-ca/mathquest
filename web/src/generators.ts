@@ -5,6 +5,7 @@ import type { Generator, Item } from '../../shared/items/types.js';
 
 type GradeMap = Record<string, Generator>;
 const LOADERS: Record<number, () => Promise<GradeMap>> = {
+  2: () => import('../../shared/generators/grade2.js').then((m) => m.GENERATORS_G2),
   3: () => import('../../shared/generators/grade3.js').then((m) => m.GENERATORS_G3),
   4: () => import('../../shared/generators/grade4.js').then((m) => m.GENERATORS_G4),
   5: () => import('../../shared/generators/grade5.js').then((m) => m.GENERATORS_G5),

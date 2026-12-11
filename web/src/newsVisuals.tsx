@@ -89,6 +89,21 @@ function GradeFour(): JSX.Element {
   );
 }
 
+/** Grade 2 Number: tens and ones blocks. */
+function GradeTwoNumber(): JSX.Element {
+  return (
+    <svg {...BASE} viewBox="0 0 320 150" class="nv nv-grade2number" font-family="Inter, system-ui, sans-serif">
+      <rect x="6" y="6" width="308" height="138" rx="12" fill="#fff" stroke="currentColor" stroke-width="2.5" />
+      <rect x="18" y="16" width="150" height="24" rx="12" fill="#1565c0" />
+      <text x="93" y="33" font-size="12" font-weight="800" fill="#fff" text-anchor="middle">Grade 2 Number</text>
+      <g stroke="#14263f" stroke-width="2" fill="#90caf9">{[0, 1, 2].map((i) => <rect key={i} x={40 + i * 22} y="56" width="16" height="70" rx="2" />)}</g>
+      <g stroke="#14263f" stroke-width="2" fill="#fdd835">{[0, 1, 2, 3].map((i) => <rect key={i} x={140 + i * 20} y="106" width="16" height="16" rx="2" />)}</g>
+      <text x="260" y="96" font-size="30" font-weight="800" fill="#14263f" text-anchor="middle">34</text>
+      <text x="260" y="120" font-size="11" fill="#14263f" text-anchor="middle">3 tens, 4 ones</text>
+    </svg>
+  );
+}
+
 /** Grade 3 Financial Literacy: a bill, a coin and the change. */
 function GradeThreeMoney(): JSX.Element {
   return (
@@ -243,7 +258,7 @@ function ReadingHelp(): JSX.Element {
   );
 }
 
-export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade3Money: GradeThreeMoney, grade3Space: GradeThreeSpace, grade3Data: GradeThreeData, grade3Algebra: GradeThreeAlgebra, grade3Number: GradeThreeNumber, grade4Money: GradeFourMoney, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
+export const NEWS_VISUALS: Record<string, () => JSX.Element> = { overviewVideo: OverviewVideoPic, sheet: Sheet, eraser: Eraser, grade2Number: GradeTwoNumber, grade3Money: GradeThreeMoney, grade3Space: GradeThreeSpace, grade3Data: GradeThreeData, grade3Algebra: GradeThreeAlgebra, grade3Number: GradeThreeNumber, grade4Money: GradeFourMoney, grade4Space: GradeFourSpace, grade4Data: GradeFourData, grade4Algebra: GradeFourAlgebra, grade4: GradeFour, readingHelp: ReadingHelp };
 
 /** The picture for one "What is new" item, or nothing when there is none (a test makes sure every item has one). */
 export function NewsVisual({ id }: { id: string }): JSX.Element | null {
