@@ -286,5 +286,5 @@ describe('math to speech', () => {
         }
       }
     }
-  });
+  }, 60_000); // loops over every generator, so it grows with the registry; the CI runner is slower than a laptop
 });

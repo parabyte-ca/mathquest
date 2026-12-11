@@ -850,7 +850,7 @@
   "caregiver.preReaderHelp": "Pour les enfants qui ne savent pas encore lire : chaque question est d'abord lue à voix haute, avec un grand bouton pour la réécouter, et des tuiles de réponse plus grandes. Activé d'office en 1re et 2e année.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade3Money": "La littératie financière de 3e année est là : estimer et calculer la monnaie en dollars et en cents. Ajoutez un élève de 3e année pour l'essayer.",
-  "news.caregiver.grade3Money.title": "La littératie financière de 3e année est là",
-  "news.caregiver.grade3Money.body": "La 3e année a maintenant son volet Littératie financière : la monnaie à rendre sur un billet en dollars, la monnaie sur un dollar en cents, l'estimation de la monnaie en arrondissant les prix, et la somme qu'il manque. Les volets de 3e année sont maintenant tous là, sauf le codage."
+  "help.new.caregiver.grade2Number": "Les nombres de 2e année sont là, avec des questions lues à voix haute pour les enfants qui ne savent pas encore lire : dizaines et unités, faits jusqu'à 20, addition et soustraction jusqu'à 100, et partages équitables. Ajoutez un élève de 2e année pour l'essayer.",
+  "news.caregiver.grade2Number.title": "Les nombres de 2e année sont là",
+  "news.caregiver.grade2Number.body": "La 2e année a maintenant son volet Nombres : nombres jusqu'à 200, comptage de 20 en 20, de 25 en 25 et de 50 en 50, pair et impair, partages équitables, faits jusqu'à 20, addition et soustraction jusqu'à 100, et groupes égaux. Le mode prélecteur lit chaque question à voix haute. Les autres volets de 2e année suivent."
 }

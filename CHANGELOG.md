@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.52.0] - 2026-12-11
+### Added
+- Grade 2 (Ontario) Number strand: 16 micro-skills with three tiers, hints and feedback in English and Canadian French, and 3 lessons: tens and ones to 200, comparing, counting by 20s, 25s and 50s, even and odd, estimating, fair shares and thirds and sixths, facts to 20, fact families, mental maths to 50, adding and subtracting to 100, and equal groups and sharing. The Number quick check (placement) for Grade 2. Grade 2 now shows in the grade list; its other strands show as coming later.
+- A "What is new" card for Grade 2 Number (caregiver guide version 16); it replaces the Grade 3 Financial Literacy card.
+- Prerequisite chains from Grade 2 Number into Grade 3.
+
 ## [3.51.0] - 2026-12-11
 ### Added
 - Platform for Grades 1 and 2: students and allowed grades can now be Grade 1 to 12. A new caregiver setting, "Pre-reader mode", speaks each question first, shows one big replay button and bigger answer tiles; it starts on for Grades 1 and 2. Grades 1 and 2 stay hidden in the grade list until they have content.

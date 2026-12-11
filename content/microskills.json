@@ -1,7 +1,148 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.10",
+ "version": "2026.12.11",
  "microskills": [
+  {
+   "id": "MS.G2.B1.1.a",
+   "expectation": "G2.B1.1",
+   "name": "Read base-ten blocks to 200",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G2.B1.1.b",
+   "expectation": "G2.B1.1",
+   "name": "Find the tens and ones in a number",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.2.a",
+   "expectation": "G2.B1.2",
+   "name": "Compare numbers to 200",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.3.a",
+   "expectation": "G2.B1.3",
+   "name": "Estimate how many in a collection",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.4.a",
+   "expectation": "G2.B1.4",
+   "name": "Count by 20s, 25s and 50s",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.5.a",
+   "expectation": "G2.B1.5",
+   "name": "Tell if a number is even or odd",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.6.a",
+   "expectation": "G2.B1.6",
+   "name": "Share up to 10 items fairly",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B1.7.a",
+   "expectation": "G2.B1.7",
+   "name": "See that one third equals two sixths",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B1.6.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.1.a",
+   "expectation": "G2.B2.1",
+   "name": "Use addition and subtraction as opposites",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.2.a",
+   "expectation": "G2.B2.2",
+   "name": "Recall addition facts to 20",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G2.B2.2.b",
+   "expectation": "G2.B2.2",
+   "name": "Recall related subtraction facts to 20",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.3.a",
+   "expectation": "G2.B2.3",
+   "name": "Add and subtract in your head to 50",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.2.b",
+    "MS.G2.B1.1.b"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.4.a",
+   "expectation": "G2.B2.4",
+   "name": "Add to 100 in stories",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.4.b",
+   "expectation": "G2.B2.4",
+   "name": "Subtract within 100 in stories",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.5.a",
+   "expectation": "G2.B2.5",
+   "name": "Find the total of equal groups",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G2.B2.6.a",
+   "expectation": "G2.B2.6",
+   "name": "Share equally up to 12 items",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G2.B2.5.a"
+   ]
+  },
   {
    "id": "MS.G3.B1.1.a",
    "expectation": "G3.B1.1",
