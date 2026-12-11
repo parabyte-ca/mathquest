@@ -1,7 +1,7 @@
 import { Router, type Request } from 'express';
 import { z } from 'zod';
 import type { Ctx, UserRow } from '../context.js';
-import { requireUser } from '../context.js';
+import { param, requireUser } from '../context.js';
 import { audit } from '../audit.js';
 import { AiError, capMicro, PHOTO_KIND, spentThisMonth } from '../ai/anthropic.js';
 import { generateDrafts } from '../ai/pipeline.js';
@@ -68,10 +68,10 @@ export function aiRoutes(ctx: Ctx): Router {
     const ph = from.map(() => '?').join(',');
     const info = ctx.db
       .prepare(`UPDATE bank_item SET status = ?, reviewed_by = ?, reviewed_at = ?, reject_reason = ? WHERE id = ? AND status IN (${ph})`)
-      .run(to, me(req).id, new Date(ctx.now()).toISOString(), body.data.reason ?? null, Number(req.params.id), ...from);
+      .run(to, me(req).id, new Date(ctx.now()).toISOString(), body.data.reason ?? null, Number(param(req, 'id')), ...from);
     if (info.changes !== 1) return void res.status(404).json({ error: 'not_found' });
-    if (to !== 'approved') ctx.db.prepare('UPDATE item_report SET resolved = 1 WHERE bank_id = ?').run(Number(req.params.id));
-    audit(ctx.db, { kind: 'admin', id: me(req).id }, `ai.item.${to}`, req.params.id);
+    if (to !== 'approved') ctx.db.prepare('UPDATE item_report SET resolved = 1 WHERE bank_id = ?').run(Number(param(req, 'id')));
+    audit(ctx.db, { kind: 'admin', id: me(req).id }, `ai.item.${to}`, param(req, 'id'));
     res.json({ ok: true });
   };
   r.post('/admin/ai/items/:id/approve', review('approved', ['draft']));

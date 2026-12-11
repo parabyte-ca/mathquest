@@ -1,7 +1,7 @@
 import { Router, type Request } from 'express';
 import { z } from 'zod';
 import type { Ctx, UserRow } from '../context.js';
-import { requireUser } from '../context.js';
+import { param, requireUser } from '../context.js';
 import { audit } from '../audit.js';
 import { access } from './students.js';
 import { listMessages, markMessageRead, sendMessage, setGoalNote, archiveFamilyGoal, archiveGoal, createFamilyGoal, createGoal, listFamilyGoals, listGoals, localDay, redeemFamilyGoal, redeemGoal, RewardError, summary } from '../rewards/service.js';
@@ -159,7 +159,7 @@ export function rewardRoutes(ctx: Ctx): Router {
   // The code on a printed sheet leads back to it: which student, and which sheet. Only that student's own caregivers get an answer.
   r.get('/worksheets/:code', requireUser(), (req, res) => {
     if (!ctx.limits.sheetCode.take(me(req).id)) return void res.status(429).json({ error: 'too_many_requests' });
-    const code = readCode(req.params.code ?? '');
+    const code = readCode(param(req, 'code'));
     const row = code ? (ctx.db.prepare('SELECT student_id, focus, tier, count, seed FROM worksheet_sheet WHERE code = ?').get(code) as { student_id: string; focus: string; tier: string; count: number; seed: number } | undefined) : undefined;
     const a = row ? access(ctx, me(req), row.student_id) : null;
     if (!row || !a) return void res.status(404).json({ error: 'not_found' });
@@ -187,11 +187,11 @@ export function rewardRoutes(ctx: Ctx): Router {
   });
 
   const act = (what: 'redeem' | 'archive') => (req: Request, res: import('express').Response): void => {
-    const a = access(ctx, me(req), req.params.id!);
+    const a = access(ctx, me(req), param(req, 'id'));
     if (!a) return void res.status(404).json({ error: 'not_found' });
     try {
-      if (what === 'redeem') redeemGoal(ctx, a.student.id, req.params.goalId!, me(req).id);
-      else archiveGoal(ctx, a.student.id, req.params.goalId!);
+      if (what === 'redeem') redeemGoal(ctx, a.student.id, param(req, 'goalId'), me(req).id);
+      else archiveGoal(ctx, a.student.id, param(req, 'goalId'));
       audit(ctx.db, { kind: 'caregiver', id: me(req).id }, `goal.${what}`, a.student.id);
       res.json({ ok: true });
     } catch (e) {
@@ -254,9 +254,9 @@ export function rewardRoutes(ctx: Ctx): Router {
   });
   const famAct = (what: 'redeem' | 'archive') => (req: Request, res: import('express').Response): void => {
     try {
-      if (what === 'redeem') redeemFamilyGoal(ctx, me(req).id, req.params.goalId!);
-      else archiveFamilyGoal(ctx, me(req).id, req.params.goalId!);
-      audit(ctx.db, { kind: 'caregiver', id: me(req).id }, `familygoal.${what}`, req.params.goalId!);
+      if (what === 'redeem') redeemFamilyGoal(ctx, me(req).id, param(req, 'goalId'));
+      else archiveFamilyGoal(ctx, me(req).id, param(req, 'goalId'));
+      audit(ctx.db, { kind: 'caregiver', id: me(req).id }, `familygoal.${what}`, param(req, 'goalId'));
       res.json({ ok: true });
     } catch (e) {
       if (e instanceof RewardError) return void res.status(e.status).json({ error: e.code });

@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { Ctx } from '../context.js';
-import { clientIp, requireUser } from '../context.js';
+import { clientIp, param, requireUser } from '../context.js';
 import { randomDigits, randomToken, sha256 } from '../crypto.js';
 import { audit } from '../audit.js';
 import { DEFAULT_AVATAR } from '../../shared/rewards.js';
@@ -97,10 +97,10 @@ export function deviceRoutes(ctx: Ctx): Router {
     const user = (req.auth as { kind: 'user'; user: { id: string } }).user;
     const result = ctx.db
       .prepare('UPDATE devices SET revoked_at = ? WHERE id = ? AND approved_by = ? AND revoked_at IS NULL')
-      .run(ctx.now(), req.params.id, user.id);
+      .run(ctx.now(), param(req, 'id'), user.id);
     if (result.changes !== 1) return void res.status(404).json({ error: 'not_found' });
-    ctx.db.prepare('DELETE FROM sessions WHERE device_id = ?').run(req.params.id); // whoever was signed in on it is signed out
-    audit(ctx.db, { kind: 'caregiver', id: user.id }, 'device.revoke', req.params.id);
+    ctx.db.prepare('DELETE FROM sessions WHERE device_id = ?').run(param(req, 'id')); // whoever was signed in on it is signed out
+    audit(ctx.db, { kind: 'caregiver', id: user.id }, 'device.revoke', param(req, 'id'));
     res.json({ ok: true });
   });
 
