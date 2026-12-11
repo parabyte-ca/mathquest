@@ -14,6 +14,7 @@ export const LESSON_BUCKET_OF: Record<string, LessonBucket> = {
   'L.g3.solids': 'g34',
   'L.g3.measure': 'g34',
   'L.g3.area': 'g34',
+  'L.g3.money': 'g34',
   'L.g4.place-value': 'g34',
   'L.g4.compare-round': 'g34',
   'L.g4.fractions': 'g34',
