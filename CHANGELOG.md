@@ -1,5 +1,14 @@
 # Changelog
 
+## [3.49.0] - 2026-12-11
+### Added
+- Grade 3 (Ontario) Spatial Sense strand: 17 micro-skills with three tiers, hints and feedback in English and Canadian French, and 3 lessons: faces, edges and vertices of solids, the shapes inside solids and joined cubes, congruent faces, half-turns and quarter-turns, distance in movement instructions, perimeter, mm, cm, m and km with benchmarks, capacity, pan balances, unit counts, clocks and timers, comparing area by covering and rearranging, gaps and overlaps, and cm² and m². The Spatial Sense quick check (placement) and the Spatial Sense ladders for Grades 5 to 9 now start at Grade 3.
+- A "What is new" card for Grade 3 Spatial Sense (caregiver guide version 14); it replaces the Grade 3 Data card.
+- Prerequisite chains from Grade 3 Spatial Sense into Grade 4.
+
+### Notes
+- Shapes and measurements are described in words and numbers; drawn figures come later.
+
 ## [3.48.0] - 2026-12-07
 ### Added
 - Grade 3 (Ontario) Data strand: 10 micro-skills with three tiers, hints and feedback in English and Canadian French, and 1 lesson: sorting with Venn diagrams, counting the combinations in a tree diagram, frequency tables from votes, pictographs and bar graphs with a scale, the mode and the mean (sharing equally), reading graphs to decide, the five likelihood words, and predicting whether the mean and mode match. The Data quick check (placement) and the Data ladders for Grades 5 to 9 now start at Grade 3.

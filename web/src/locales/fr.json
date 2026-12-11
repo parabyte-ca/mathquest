@@ -848,7 +848,7 @@
   "caregiver.readingHelpHelp": "Des mots et des boutons plus grands, et un bouton « Lis-moi » à chaque question. Activée d'office pour les plus jeunes.",
   "caregiver.readingHelpSaved": "Enregistré.",
   "play.readToMe": "Lis-moi",
-  "help.new.caregiver.grade3Data": "La gestion de données de 3e année est là : diagrammes de Venn et en arbre, tableaux de fréquences, pictogrammes et diagrammes à bandes avec une échelle, mode et moyenne, mots de probabilité. Ajoutez un élève de 3e année pour l'essayer.",
-  "news.caregiver.grade3Data.title": "La gestion de données de 3e année est là",
-  "news.caregiver.grade3Data.body": "La 3e année a maintenant son volet Gestion de données : trier avec des diagrammes de Venn, compter les combinaisons d'un diagramme en arbre, tableaux de fréquences, pictogrammes et diagrammes à bandes avec une échelle, le mode, la moyenne comme partage égal, lire des graphiques pour prendre des décisions, les cinq mots de probabilité et prédire si la moyenne et le mode sont égaux. Le sens de l'espace et la littératie financière de 3e année suivront, un volet à la fois."
+  "help.new.caregiver.grade3Space": "Le sens de l'espace de 3e année est là : solides, virages et directions, périmètre, unités métriques, capacité et masse, temps, et aire en cm² et m². Ajoutez un élève de 3e année pour l'essayer.",
+  "news.caregiver.grade3Space.title": "Le sens de l'espace de 3e année est là",
+  "news.caregiver.grade3Space.body": "La 3e année a maintenant son volet Sens de l'espace : faces, arêtes et sommets des solides, faces isométriques, demi-tours et quarts de tour, périmètre, mm, cm, m et km, capacité et masse avec des unités non standards, horloges et minuteries, et aire en unités carrées, cm² et m². La littératie financière de 3e année est le dernier volet à venir."
 }

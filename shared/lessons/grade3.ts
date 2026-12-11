@@ -223,4 +223,72 @@ export const GRADE3_LESSONS: Lesson[] = [
     ],
     tryIt: { skill: 'MS.G3.D1.4.b', tier: 1, seed: 3 },
   },
+  {
+    id: 'L.g3.solids',
+    skills: ['MS.G3.E1.1.a', 'MS.G3.E1.2.a', 'MS.G3.E1.3.a', 'MS.G3.E1.4.a', 'MS.G3.E1.4.b'],
+    title: T('Solids, faces and turns', 'Les solides, les faces et les virages'),
+    intro: T('Solids have faces, edges and vertices. You can also give directions with turns and distances.', 'Les solides ont des faces, des arêtes et des sommets. Tu peux aussi donner des directives avec des virages et des distances.'),
+    definitions: [
+      { term: T('Face, edge, vertex', 'Face, arête, sommet'), text: T('A face is a flat side. An edge is where two faces meet. A vertex is a corner.', 'Une face est un côté plat. Une arête est l\'endroit où deux faces se rencontrent. Un sommet est un coin.') },
+      { term: T('Congruent', 'Isométrique'), text: T('The same size and the same shape.', 'De même taille et de même forme.') },
+      { term: T('Quarter-turn and half-turn', 'Quart de tour et demi-tour'), text: T('A quarter-turn is a turn to the next direction. A half-turn is two quarter-turns, so you face the opposite way.', 'Un quart de tour te tourne vers la direction suivante. Un demi-tour, ce sont deux quarts de tour : tu fais face à l\'opposé.') },
+    ],
+    examples: [
+      { title: T('Example 1: a cube', 'Exemple 1 : un cube'), steps: [
+        { text: T('How many faces, edges and vertices does a cube have?', 'Combien de faces, d\'arêtes et de sommets un cube a-t-il ?') },
+        { text: T('6 square faces, 12 edges and 8 vertices.', '6 faces carrées, 12 arêtes et 8 sommets.') },
+      ] },
+      { title: T('Example 2: turns', 'Exemple 2 : des virages'), steps: [
+        { text: T('You face north and make a half-turn, then a quarter-turn clockwise.', 'Tu fais face au nord et tu fais un demi-tour, puis un quart de tour dans le sens horaire.') },
+        { text: T('A half-turn faces south. A quarter-turn clockwise from south faces west.', 'Un demi-tour te tourne vers le sud. Un quart de tour dans le sens horaire depuis le sud te tourne vers l\'ouest.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.E1.1.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g3.measure',
+    skills: ['MS.G3.E2.1.a', 'MS.G3.E2.2.a', 'MS.G3.E2.2.b', 'MS.G3.E2.3.a', 'MS.G3.E2.3.b', 'MS.G3.E2.4.a', 'MS.G3.E2.5.a', 'MS.G3.E2.6.a'],
+    title: T('Measuring length, capacity, mass and time', 'Mesurer la longueur, la capacité, la masse et le temps'),
+    intro: T('Pick a sensible unit, know how units relate, and remember that a bigger unit gives a smaller count.', 'Choisis une unité raisonnable, sache comment les unités sont reliées et rappelle-toi qu\'une plus grande unité donne un plus petit compte.'),
+    definitions: [
+      { term: T('Perimeter', 'Périmètre'), text: T('The distance all the way around a shape.', 'La distance tout autour d\'une forme.') },
+      { term: T('Metric units', 'Unités métriques'), text: T('10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km.', '10 mm = 1 cm, 100 cm = 1 m, 1000 m = 1 km.') },
+    ],
+    examples: [
+      { title: T('Example 1: perimeter', 'Exemple 1 : le périmètre'), steps: [
+        { text: T('A rectangle is 8 cm long and 3 cm wide. Add all four sides.', 'Un rectangle mesure 8 cm de longueur et 3 cm de largeur. Additionne les quatre côtés.') },
+        { text: T('8 + 3 + 8 + 3 = 22 cm.', '8 + 3 + 8 + 3 = 22 cm.') },
+      ] },
+      { title: T('Example 2: change units', 'Exemple 2 : changer d\'unités'), steps: [
+        { text: T('How many cm are in 4 m? One metre is 100 cm.', 'Combien y a-t-il de cm dans 4 m ? Un mètre fait 100 cm.') },
+        { text: T('4 × 100 = 400 cm.', '4 × 100 = 400 cm.') },
+      ] },
+      { title: T('Example 3: time', 'Exemple 3 : le temps'), steps: [
+        { text: T('A movie starts at 1:35 and ends at 2:30. Jump to 2:00 first: that is 25 minutes.', 'Un film commence à 1:35 et se termine à 2:30. Saute d\'abord à 2:00 : cela fait 25 minutes.') },
+        { text: T('Then add 30 more minutes: 25 + 30 = 55 minutes.', 'Puis ajoute 30 minutes : 25 + 30 = 55 minutes.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.E2.2.a', tier: 1, seed: 3 },
+  },
+  {
+    id: 'L.g3.area',
+    skills: ['MS.G3.E2.7.a', 'MS.G3.E2.8.a', 'MS.G3.E2.9.a', 'MS.G3.E2.9.b'],
+    title: T('Area', 'L\'aire'),
+    intro: T('Area is how much surface a shape covers. Count square units with no gaps and no overlaps.', 'L\'aire est la quantité de surface qu\'une forme couvre. Compte des unités carrées sans espaces ni chevauchements.'),
+    definitions: [
+      { term: T('Area', 'Aire'), text: T('The number of square units that cover a surface.', 'Le nombre d\'unités carrées qui couvrent une surface.') },
+      { term: T('cm² and m²', 'cm² et m²'), text: T('A square centimetre is about a fingernail. A square metre is about a big doormat.', 'Un centimètre carré a environ la taille d\'un ongle. Un mètre carré a environ la taille d\'un grand paillasson.') },
+    ],
+    examples: [
+      { title: T('Example 1: rectangle', 'Exemple 1 : un rectangle'), steps: [
+        { text: T('A rectangle is 6 cm by 4 cm. There are 4 rows of 6 squares.', 'Un rectangle mesure 6 cm sur 4 cm. Il y a 4 rangées de 6 carrés.') },
+        { text: T('6 × 4 = 24 cm².', '6 × 4 = 24 cm².') },
+      ] },
+      { title: T('Example 2: rearranging', 'Exemple 2 : réarranger'), steps: [
+        { text: T('Cut a shape of 12 tiles in two and slide the pieces together.', 'Coupe une forme de 12 tuiles en deux et assemble les morceaux autrement.') },
+        { text: T('Nothing was added or lost, so the area is still 12 tiles.', 'Rien n\'a été ajouté ni perdu : l\'aire est toujours de 12 tuiles.') },
+      ] },
+    ],
+    tryIt: { skill: 'MS.G3.E2.9.a', tier: 1, seed: 3 },
+  },
 ];

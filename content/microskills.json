@@ -1,6 +1,6 @@
 {
  "_note": "Seed micro-skills (Phase 1 sample: Grade 5-6 number/fractions). Phase 3 extends this to every Grade 5-6 expectation. tiers = number of difficulty tiers (min 3). prereqs are micro-skill ids.",
- "version": "2026.12.8",
+ "version": "2026.12.9",
  "microskills": [
   {
    "id": "MS.G3.B1.1.a",
@@ -352,6 +352,151 @@
    "prereqs": [
     "MS.G3.D1.4.b",
     "MS.G3.D2.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E1.1.a",
+   "expectation": "G3.E1.1",
+   "name": "Count the faces, edges and vertices of a solid",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.E1.4.a",
+   "expectation": "G3.E1.4",
+   "name": "Follow half-turns and quarter-turns to find a direction",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.E2.2.a",
+   "expectation": "G3.E2.2",
+   "name": "Change between mm, cm, m and km",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.E2.3.a",
+   "expectation": "G3.E2.3",
+   "name": "Explain how overfilling and underfilling change a capacity count",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.E2.6.a",
+   "expectation": "G3.E2.6",
+   "name": "Work with minutes, seconds and hours on clocks and timers",
+   "tiers": 3,
+   "prereqs": []
+  },
+  {
+   "id": "MS.G3.E1.2.a",
+   "expectation": "G3.E1.2",
+   "name": "Find the 2D shapes in a 3D object and join cubes",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E1.3.a",
+   "expectation": "G3.E1.3",
+   "name": "Find the congruent faces of a prism",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E1.1.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E1.4.b",
+   "expectation": "G3.E1.4",
+   "name": "Find the distance in multistep movement instructions",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E1.4.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.1.a",
+   "expectation": "G3.E2.1",
+   "name": "Find a perimeter or a missing side from the perimeter",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.3.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.2.b",
+   "expectation": "G3.E2.2",
+   "name": "Choose a sensible unit or measure with benchmarks",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E2.2.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.3.b",
+   "expectation": "G3.E2.3",
+   "name": "Compare and combine capacities in non-standard units",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E2.3.a",
+    "MS.G3.B2.5.b"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.4.a",
+   "expectation": "G3.E2.4",
+   "name": "Use a pan balance with non-standard units",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.5.a",
+   "expectation": "G3.E2.5",
+   "name": "Show that bigger units give smaller counts",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.b"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.7.a",
+   "expectation": "G3.E2.7",
+   "name": "Compare areas by covering, cutting and rearranging",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.8.a",
+   "expectation": "G3.E2.8",
+   "name": "Explain how gaps and overlaps change an area count",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E2.7.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.9.a",
+   "expectation": "G3.E2.9",
+   "name": "Find the area of a shape in cm² and m²",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E2.7.a",
+    "MS.G3.B2.6.a"
+   ]
+  },
+  {
+   "id": "MS.G3.E2.9.b",
+   "expectation": "G3.E2.9",
+   "name": "Choose cm² or m² to measure an area",
+   "tiers": 3,
+   "prereqs": [
+    "MS.G3.E2.9.a"
    ]
   },
   {
