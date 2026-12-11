@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --ignore-scripts && npm rebuild better-sqlite3
+      - run: npm ci --ignore-scripts
       - name: Validate VERSION and keep every version reference in step
         run: |
           set -euo pipefail
@@ -57,7 +57,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --ignore-scripts && npm rebuild better-sqlite3
+      - run: npm ci --ignore-scripts
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: npm run e2e
@@ -76,7 +76,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci --ignore-scripts && npm rebuild better-sqlite3
+      - run: npm ci --ignore-scripts
       - name: Build the image
         run: docker build --build-arg GIT_SHA="$GITHUB_SHA" -t mathquest:ci .
       - name: The image holds no secret files, source maps or credentials
