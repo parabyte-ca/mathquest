@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.51.0] - 2026-12-11
+### Added
+- Platform for Grades 1 and 2: students and allowed grades can now be Grade 1 to 12. A new caregiver setting, "Pre-reader mode", speaks each question first, shows one big replay button and bigger answer tiles; it starts on for Grades 1 and 2. Grades 1 and 2 stay hidden in the grade list until they have content.
+
 ## [3.50.0] - 2026-12-11
 ### Added
 - Grade 3 (Ontario) Financial Literacy strand: 4 micro-skills with three tiers, hints and feedback in English and Canadian French, and 1 lesson: change from a whole-dollar bill, change from one dollar in cents, estimating change by rounding prices, and how much more money is needed. The Financial Literacy quick check (placement) and the Financial Literacy ladders for Grades 5 to 9 now start at Grade 3.

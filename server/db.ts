@@ -583,6 +583,33 @@ const MIGRATIONS: { id: number; name: string; sql: string; rebuildsReferencedTab
     CREATE INDEX idx_students_username ON students(username);
     `,
   },
+  {
+    id: 21,
+    name: 'grades-1-and-2',
+    rebuildsReferencedTable: true,
+    sql: `
+    -- Students can now be in Grade 1 or 2 (pre-reader mode). Same rebuild as before, with the grade check widened to 1 to 12.
+    CREATE TABLE students_new (
+      id TEXT PRIMARY KEY,
+      username TEXT NOT NULL COLLATE NOCASE,
+      display_name TEXT NOT NULL,
+      pin_hash TEXT NOT NULL,
+      grade INTEGER NOT NULL CHECK (grade BETWEEN 1 AND 12),
+      language TEXT NOT NULL DEFAULT 'en' CHECK (language IN ('en','fr')),
+      settings_json TEXT NOT NULL DEFAULT '{}',
+      allowed_json TEXT NOT NULL DEFAULT '{"grades":[],"courses":[]}',
+      pin_failures INTEGER NOT NULL DEFAULT 0,
+      locked_until INTEGER NOT NULL DEFAULT 0,
+      created_by TEXT NOT NULL REFERENCES users(id),
+      created_at TEXT NOT NULL
+    );
+    INSERT INTO students_new (id, username, display_name, pin_hash, grade, language, settings_json, allowed_json, pin_failures, locked_until, created_by, created_at)
+      SELECT id, username, display_name, pin_hash, grade, language, settings_json, allowed_json, pin_failures, locked_until, created_by, created_at FROM students;
+    DROP TABLE students;
+    ALTER TABLE students_new RENAME TO students;
+    CREATE INDEX idx_students_username ON students(username);
+    `,
+  },
 ];
 
 export function openDb(path: string): DB {

@@ -121,7 +121,7 @@ describe('offline practice', () => {
   it('checks the request, the grade and the content', async () => {
     const env = env0();
     const s = await makeStudent(env);
-    await post(s, '/offline/pack', { grade: 2 }).expect(400);
+    await post(s, '/offline/pack', { grade: 0 }).expect(400);
     await post(s, '/offline/pack', { grade: 12 }).expect(404); // no Grade 12 content yet
     const limited = await makeStudent(env, { allowed: { grades: [5], courses: [] } });
     await post(limited, '/offline/pack', { grade: 6 }).expect(403);

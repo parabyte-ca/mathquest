@@ -846,6 +846,8 @@
   "help.videoText": "A one-minute video tour for caregivers: adding a child, approving a device, progress, worksheets and goals.",
   "caregiver.readingHelp": "Reading help",
   "caregiver.readingHelpHelp": "Bigger words and buttons, and a Read to me button on every question. On by default for the youngest learners.",
+  "caregiver.preReader": "Pre-reader mode",
+  "caregiver.preReaderHelp": "For children who cannot read yet: each question is spoken aloud first, with one big button to hear it again, and bigger answer tiles. On by default for the youngest students.",
   "caregiver.readingHelpSaved": "Saved.",
   "play.readToMe": "Read to me",
   "help.new.caregiver.grade3Money": "Grade 3 Financial Literacy is here: estimating and finding change in dollars and cents. Add a Grade 3 student to try it.",

@@ -97,6 +97,10 @@ function StudentRow({ s, onChange, go, first }: { s: StudentInfo; onChange: () =
         <input type="checkbox" checked={!!s.settings?.readingHelp} onChange={async (e) => { await api('PATCH', `/students/${s.id}`, { settings: { readingHelp: (e.target as HTMLInputElement).checked } }); onChange(); }} />
         <span><strong>{t('caregiver.readingHelp')}</strong><span class="muted small block">{t('caregiver.readingHelpHelp')}</span></span>
       </label>
+      <label class="check switch">
+        <input type="checkbox" checked={!!s.settings?.preReader} onChange={async (e) => { await api('PATCH', `/students/${s.id}`, { settings: { preReader: (e.target as HTMLInputElement).checked } }); onChange(); }} />
+        <span><strong>{t('caregiver.preReader')}</strong><span class="muted small block">{t('caregiver.preReaderHelp')}</span></span>
+      </label>
       <Caregivers s={s} onChange={onChange} />
       <Activity s={s} />
     </li>
@@ -128,7 +132,7 @@ function AddStudent({ onAdded }: { onAdded: () => void }) {
         <input id="pn" required inputmode="numeric" pattern="[0-9]{4}" maxLength={4} value={f.pin} onInput={(e) => set('pin', (e.target as HTMLInputElement).value)} />
         <label for="gr">{t('caregiver.grade')}</label>
         <select id="gr" value={f.grade} onChange={(e) => set('grade', Number((e.target as HTMLSelectElement).value))}>
-          {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => <option value={g}>{g}</option>)}
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => <option value={g}>{g}</option>)}
         </select>
         <label for="lg">{t('caregiver.language')}</label>
         <select id="lg" value={f.language} onChange={(e) => set('language', (e.target as HTMLSelectElement).value)}>
